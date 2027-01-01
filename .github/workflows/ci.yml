@@ -10,6 +10,7 @@ on:
 jobs:
   flutter-sdk:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: packages/flutter
@@ -22,7 +23,7 @@ jobs:
       - run: flutter pub get
       - run: dart format lib test
       - run: flutter analyze
-      - run: flutter test
+      - run: flutter test --timeout 30s
 
   flutter-admin:
     runs-on: ubuntu-latest
