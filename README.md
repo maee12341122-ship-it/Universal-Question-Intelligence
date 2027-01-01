@@ -1,17 +1,31 @@
 # Universal Question Intelligence (UQI)
 
-A multi-game question content platform for culture, Islamic studies, football, puzzles and science. Target: 100,000 approved questions, Arabic/English, five difficulty levels, three progressive hints, traceable sources, review workflow and game integrations.
+UQI is a central question-content service for multiple games. It owns the content lifecycle (draft → review → verification → approval → controlled distribution) while each game keeps its own players, progress, XP, coins, purchases and account data.
 
-## Current status
+## Live Supabase project
 
-Phase 1 foundation: PostgreSQL migration, minimal HTTP API, responsive admin starter, validation utilities and automated tests. Supabase and AI provider integration are intentionally pending confirmation of a dedicated project and provider credentials. No claim is made that 100,000 questions are already available.
+- Project: `universal-question-intelligence`
+- Project ref: `tvcxlktwbfcprbiyvink`
+- Region: `ap-south-1` (Mumbai)
+- API URL: `https://tvcxlktwbfcprbiyvink.supabase.co`
+- Private database schema: `uqi`
 
-## Requirements
+## Implemented foundation
 
-- Node.js 22+
-- Dedicated Supabase project (avoid reusing a game database without explicit approval)
+- Dedicated Supabase project and private `uqi` schema.
+- Question, option, hint, source, verification, reviewer, generation, integration and analytics tables.
+- Five explicit difficulty rubrics plus observed-outcome calibration fields.
+- Server-only publishing gate: direct status changes to `approved` are blocked; `uqi.publish_question()` requires evidence, a passing verification run, difficulty assessment and human approval.
+- Islamic-category questions require primary-text/academic/official evidence and a qualified reviewer profile.
+- Football questions require an `as_of_at` timestamp.
+- Arabic text normalization, exact fingerprints and trigram near-duplicate screening.
+- Server-side game API keys stored as SHA-256 hashes; game feeds omit answer keys.
+- Atomic aggregate analytics and adaptive difficulty progression helpers.
+- Local validation API, readiness check, question feed, answer-check and admin game-registration routes.
 
 ## Local checks
+
+Node.js 22+ is required.
 
 ```bash
 npm test
@@ -19,26 +33,29 @@ npm run check
 npm run start:api
 ```
 
-API health: GET http://127.0.0.1:8080/health  
-Admin starter: apps/admin-dashboard/index.html
+## API configuration
 
-## Security
+Copy `.env.example` to `.env` and set `SUPABASE_SECRET_KEY` and a long random `API_ADMIN_KEY` in the trusted server environment only. Do not place either secret in Flutter, browser code, or GitHub.
 
-Never commit secrets. Public database roles receive no direct access to UQI tables. Privileged database operations belong on a server-side API with explicit authorization. Review migration before applying.
+Before the Node API can query the private schema through PostgREST, add `uqi` to the project's **Data API → Exposed schemas** setting. The migration grants only schema usage to `anon`/`authenticated`; it grants them no table or function privileges. The `service_role` server credential has the required privileges. Verify that anonymous and authenticated table reads remain denied after changing API settings.
 
-## Content lifecycle
+The Node API is not yet deployed to a hosting provider. Run it behind HTTPS and a trusted reverse proxy; set `TRUST_PROXY=true` only when the proxy sanitizes `X-Forwarded-For`. The in-process rate limiter is a development guard; production multi-instance deployments must also enforce distributed rate limits at the gateway.
 
-draft -> pending_review -> verified -> approved
+## Question quality policy
 
-Rejected or stale questions are never served to games. Verification is distinct from editorial approval. Religious and disputed claims require qualified human review.
+An AI-generated draft is not a verified fact. Approved factual questions need clear wording and canonical answer; exactly four unique MCQ options and one correct option where applicable; three distinct progressive hints; an explanatory rationale; traceable source evidence; a passing verification run; a rubric-consistent difficulty assessment; human editorial approval; and duplicate/freshness screening.
 
-## Planned phases
+Source verification is evidence-assisted and review-gated. A language model confidence score alone is never treated as evidence or as a substitute for a human reviewer.
 
-1. Foundation and database isolation.
-2. Domain-specific generation adapters.
-3. Evidence/source verification and reviewer workflow.
-4. Exact and semantic duplicate detection.
-5. Admin dashboard and operational controls.
-6. Flutter SDK and game integrations.
-7. Load, security, recovery and quality evaluation.
-8. Controlled production batches toward 100,000 approved items.
+## Difficulty progression
+
+New players start at level 1. The recommended game-side policy evaluates a rolling five-answer window: raise one level at ≥80% correctness; lower one level at ≤40% correctness or three consecutive misses; otherwise hold. There are no multi-level jumps. Item difficulty is separately flagged for review after at least 30 observed attempts when its success rate sits outside the rubric band. Each game must retain its own per-player progress and apply the recommended level locally.
+
+## Still required before production
+
+- Add `uqi` to the project's Data API exposed-schema setting.
+- Configure `SUPABASE_SECRET_KEY` and `API_ADMIN_KEY` in a Node hosting environment; deploy the API behind HTTPS.
+- Create qualified reviewer accounts and profiles.
+- Connect an AI provider using server-only credentials and build source retrieval/adjudication adapters; no provider key has been supplied yet, so live AI generation is not enabled.
+- Complete security, load, backup/restore, abuse and game-integration tests against a deployed API.
+- Run adjudicated pilot batches before scaling volume. The 100,000-item target is not an existing content count and must not be pursued at the expense of quality.
