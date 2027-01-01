@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -587,6 +589,11 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
             )),
             const SizedBox(height: 12),
             Wrap(spacing: 8, runSpacing: 8, children: [
+              OutlinedButton.icon(
+                onPressed: _busy ? null : () => _verifyQuestion(q),
+                icon: const Icon(Icons.fact_check_outlined),
+                label: const Text('تحقق مستقل'),
+              ),
               FilledButton(
                 onPressed: _busy ? null : () => _review(q, 'approve'),
                 child: const Text('اعتماد'),
