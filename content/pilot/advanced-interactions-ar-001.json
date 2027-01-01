@@ -73,7 +73,7 @@
     "difficulty": 2,
     "language": "ar",
     "questionText": "صل كل عملية تربيع بنتيجتها الصحيحة.",
-    "correctAnswer": "two=4,three=9,four=16",
+    "correctAnswer": "two=four,three=nine,four=sixteen",
     "explanation": "2×2=4، و3×3=9، و4×4=16؛ كل عملية تقابل ناتج ضرب العدد في نفسه.",
     "targetAudience": "children",
     "ageMin": 9,
