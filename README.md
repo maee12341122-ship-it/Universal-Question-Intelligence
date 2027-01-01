@@ -59,3 +59,7 @@ New players start at level 1. The recommended game-side policy evaluates a rolli
 - Connect an AI provider using server-only credentials and build source retrieval/adjudication adapters; no provider key has been supplied yet, so live AI generation is not enabled.
 - Complete security, load, backup/restore, abuse and game-integration tests against a deployed API.
 - Run adjudicated pilot batches before scaling volume. The 100,000-item target is not an existing content count and must not be pursued at the expense of quality.
+
+## Deployment package
+
+The repository includes a production Node 22 Docker image. Run `docker build -t uqi-api .` and use `docs/deployment.md` for required server environment variables, private schema exposure, reviewer onboarding and security boundaries. The reviewer dashboard is served from the API host at `/admin` after deployment.
