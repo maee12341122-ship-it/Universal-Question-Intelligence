@@ -96,6 +96,22 @@ void mainQualityValidationTests() {
     expect(validateQuestionDraftInput(draft), isNotEmpty);
   });
 
+  test('accepts an original logic proof without inventing an external URL', () {
+    final draft = validDraft()
+      ..['category'] = 'puzzles'
+      ..['questionType'] = 'logic_puzzle';
+    draft['sources'] = [
+      {
+        'title': 'برهان الحل الأصلي',
+        'publisher': 'UQI Original Content',
+        'type': 'other',
+        'evidenceExcerpt': 'برهان مستقل يوضح خطوات الاستدلال ويثبت أن الحل الوحيد هو القيمة المحددة.',
+        'reliabilityScore': 0.95,
+      },
+    ];
+    expect(validateQuestionDraftInput(draft), isEmpty);
+  });
+
   test('rejects batches over the RPC limit before submission', () {
     final drafts = List.generate(51, (_) => validDraft());
     expect(validateQuestionDraftInput(drafts), isEmpty);
