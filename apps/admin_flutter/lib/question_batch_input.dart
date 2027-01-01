@@ -57,6 +57,10 @@ List<String> validateQuestionDraftInput(Object decoded) {
   for (var i = 0; i < questions.length; i++) {
     final q = questions[i];
     final prefix = 'السؤال ${i + 1}: ';
+    if (q['gameTarget'] != null &&
+        !{'little_genius','world_alabqari'}.contains(q['gameTarget'])) {
+      errors.add('${prefix}gameTarget يجب أن يكون little_genius أو world_alabqari.');
+    }
     if (!categories.contains(q['category'])) {
       errors.add('${prefix}الفئة غير معروفة.');
     }
@@ -141,6 +145,11 @@ List<String> validateQuestionDraftInput(Object decoded) {
           errors.add('${prefix}questionPayload لا يجوز أن يحتوي مفاتيح الإجابة أو الحل.');
         }
         final interaction = questionPayload['interactionMode'];
+        if ((interaction == 'matching' ||
+                interaction == 'sequence' || interaction == 'word_order') &&
+            !{'short_answer','logic_puzzle'}.contains(q['questionType'])) {
+          errors.add('${prefix}أنماط المطابقة والترتيب تتطلب short_answer أو logic_puzzle.');
+        }
         if (interaction == 'matching') {
           final left = questionPayload['leftItems'];
           final right = questionPayload['rightItems'];
