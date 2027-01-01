@@ -119,6 +119,7 @@ async function handler(req,res) {
 
   if(req.method==='POST'&&u.pathname==='/api/v1/answers/check'){
     const game=await gameAuth(req),b=await body(req);
+    if(b.answer===undefined&&b.optionOrder===undefined)throw new HttpError(400,'answer_required');
     if(typeof b.ticket!=='string'||!b.ticket.startsWith('uqi_ticket_'))throw new HttpError(400,'answer_ticket_required');
     const consumedRaw=await db('rpc/consume_question_ticket',{},'POST',{p_ticket_hash:hash(b.ticket),p_game_key:game.game_key},'return=representation');
     const consumed=Array.isArray(consumedRaw)?consumedRaw[0]:consumedRaw;
