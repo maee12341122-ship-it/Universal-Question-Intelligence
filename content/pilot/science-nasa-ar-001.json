@@ -329,12 +329,13 @@
     ],
     "sources": [
       {
-        "title": "The Water Cycle",
-        "url": "https://science.nasa.gov/earth/earth-observatory/the-water-cycle/",
-        "publisher": "NASA",
+        "title": "The Hydrologic Cycle",
+        "url": "https://www.noaa.gov/jetstream/atmosphere/hydro",
+        "publisher": "NOAA JetStream",
         "type": "official",
-        "evidenceExcerpt": "تشرح ناسا أن بخار الماء يتحول من غاز إلى سائل في الهواء البارد مكوناً قطرات السحب.",
-        "reliabilityScore": 0.95
+        "evidenceExcerpt": "تعرّف NOAA التكاثف بأنه تحول بخار الماء إلى الحالة السائلة، وقد يظهر كسحب أو ندى.",
+        "reliabilityScore": 0.98,
+        "reliabilityNote": "صفحة NOAA التعليمية الرسمية عن الدورة المائية."
       }
     ],
     "difficultyAssessment": {
