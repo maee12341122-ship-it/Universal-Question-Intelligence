@@ -250,12 +250,16 @@ class UqiStageBundle {
     required this.status,
     required this.questions,
     this.targetDifficulty,
+    this.engine,
+    this.engineMode,
   });
 
   final String gameCode;
   final int stageNumber;
   final int worldNumber;
   final int? targetDifficulty;
+  final String? engine;
+  final String? engineMode;
   final String status;
   final List<UqiQuestion> questions;
 
@@ -267,6 +271,8 @@ class UqiStageBundle {
       stageNumber: (json['stageNumber'] as num?)?.toInt() ?? 0,
       worldNumber: (json['worldNumber'] as num?)?.toInt() ?? 0,
       targetDifficulty: (json['targetDifficulty'] as num?)?.toInt(),
+      engine: json['engine'] as String?,
+      engineMode: json['engineMode'] as String?,
       status: json['status'] as String? ?? '',
       questions: rows
           .whereType<Map>()
@@ -282,6 +288,7 @@ class UqiQuestion {
     required this.ticketId,
     required this.question,
     required this.type,
+    required this.interactionMode,
     required this.difficulty,
     required this.language,
     required this.options,
@@ -294,6 +301,7 @@ class UqiQuestion {
   final String ticketId;
   final String question;
   final String type;
+  final String? interactionMode;
   final int difficulty;
   final String language;
   final List<UqiOption> options;
@@ -309,6 +317,7 @@ class UqiQuestion {
       ticketId: json['ticketId'] as String? ?? '',
       question: json['question'] as String? ?? '',
       type: json['type'] as String? ?? '',
+      interactionMode: json['interactionMode'] as String?,
       difficulty: (json['difficulty'] as num?)?.toInt() ?? 1,
       language: json['language'] as String? ?? 'ar',
       options: (rawOptions is List ? rawOptions : const [])
