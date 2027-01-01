@@ -40,6 +40,56 @@ void main() {
     });
   });
 
+  group('UqiWorldSummary parsing', () {
+    test('parses the 50-world catalogue metadata', () {
+      final world = UqiWorldSummary.fromJson({
+        'worldNumber': 11,
+        'titleAr': 'العالم 11',
+        'titleEn': 'World 11',
+        'themeCode': 'world_11',
+        'difficultyTier': 2,
+        'totalStages': 100,
+        'publishedStages': 0,
+      });
+      expect(world.worldNumber, 11);
+      expect(world.totalStages, 100);
+      expect(world.publishedStages, 0);
+    });
+  });
+
+  group('UqiStageSummary parsing', () {
+    test('keeps planned stages unavailable to play', () {
+      final stage = UqiStageSummary.fromJson({
+        'stageNumber': 1001,
+        'stageInWorld': 1,
+        'status': 'planned',
+        'difficulty': 1,
+        'difficultyTier': 2,
+        'engine': 'memory',
+        'engineMode': 'matching',
+        'language': 'ar',
+        'requiredQuestions': 1,
+      });
+      expect(stage.stageNumber, 1001);
+      expect(stage.engine, 'memory');
+      expect(stage.isPlayable, isFalse);
+    });
+
+    test('only published stages are playable', () {
+      final stage = UqiStageSummary.fromJson({
+        'stageNumber': 1002,
+        'stageInWorld': 2,
+        'status': 'published',
+        'difficultyTier': 2,
+        'engine': 'choice',
+        'engineMode': 'multiple_choice',
+        'language': 'ar',
+        'requiredQuestions': 1,
+      });
+      expect(stage.isPlayable, isTrue);
+    });
+  });
+
   group('UqiAnswerResult parsing', () {
     test('parses server-side answer feedback', () {
       final result = UqiAnswerResult.fromJson({
