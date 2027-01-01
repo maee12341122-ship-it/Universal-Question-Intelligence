@@ -1029,13 +1029,14 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
             ],
             const SizedBox(height: 12),
             Wrap(spacing: 8, runSpacing: 8, children: [
-              if (q['targetAudience'] == 'children')
+              if (q['targetAudience'] == 'children' || q['targetAudience'] == 'family')
                 OutlinedButton.icon(
                   onPressed: _busy ? null : () => _reviewChildSafety(q),
                   icon: const Icon(Icons.child_care_outlined),
                   label: Text(q['contentSafety'] == 'approved' ? 'تحديث مراجعة سلامة الأطفال' : 'مراجعة سلامة الأطفال'),
                 ),
-              if (q['targetAudience'] != 'children' || q['contentSafety'] == 'approved')
+              if ((q['targetAudience'] != 'children' && q['targetAudience'] != 'family') ||
+                  q['contentSafety'] == 'approved')
                 OutlinedButton.icon(
                   onPressed: _busy ? null : () => _verifyQuestion(q),
                   icon: const Icon(Icons.fact_check_outlined),
