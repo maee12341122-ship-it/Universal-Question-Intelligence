@@ -1,0 +1,338 @@
+[
+  {
+    "contentId": "FB-AR-0001",
+    "category": "football",
+    "questionType": "multiple_choice",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "ما الحد الأقصى لعدد لاعبي الفريق داخل الملعب في مباراة كرة القدم؟",
+    "correctAnswer": "أحد عشر لاعباً",
+    "explanation": "ينص قانون اللاعبين على أن كل فريق يضم بحد أقصى أحد عشر لاعباً، ومنهم حارس المرمى.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "asOfAt": "2027-01-02T00:00:00Z",
+    "validUntil": "2027-06-30T23:59:59Z",
+    "isTimeSensitive": true,
+    "options": [
+      {
+        "order": 1,
+        "text": "تسعة لاعبين",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "عشرة لاعبين",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "أحد عشر لاعباً",
+        "isCorrect": true
+      },
+      {
+        "order": 4,
+        "text": "اثني عشر لاعباً",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "تذكر العدد المعتاد للاعبين الأساسيين."
+      },
+      {
+        "order": 2,
+        "text": "حارس المرمى محسوب ضمن العدد."
+      },
+      {
+        "order": 3,
+        "text": "العدد أكبر من عشرة بواحد."
+      }
+    ],
+    "sources": [
+      {
+        "title": "IFAB Laws of the Game 2026/27",
+        "url": "https://www.theifab.com/laws/latest/the-players/",
+        "publisher": "The International Football Association Board (IFAB)",
+        "type": "official",
+        "evidenceExcerpt": "يحدد قانون اللاعبين حداً أقصى قدره أحد عشر لاعباً لكل فريق، ويجب أن يكون أحدهم حارس المرمى.",
+        "reliabilityScore": 0.99,
+        "reliabilityNote": "النص الرسمي لقانون اللعبة 2026/27؛ يجب إعادة التحقق قبل انتهاء الصلاحية."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "استدعاء قاعدة أساسية مباشرة.",
+      "estimatedSuccessRate": 0.9
+    }
+  },
+  {
+    "contentId": "FB-AR-0002",
+    "category": "football",
+    "questionType": "true_false",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "وفق القانون العام، لا يجوز أن تبدأ المباراة أو تستمر إذا أصبح لدى أحد الفريقين أقل من سبعة لاعبين، مع مراعاة الاستثناءات المؤقتة المحددة في القانون.",
+    "correctAnswer": "صح",
+    "explanation": "يحدد القانون سبعة لاعبين كحد أدنى لاستمرار المباراة، مع استثناءات إجرائية مؤقتة موضحة في النص.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "asOfAt": "2027-01-02T00:00:00Z",
+    "validUntil": "2027-06-30T23:59:59Z",
+    "isTimeSensitive": true,
+    "hints": [
+      {
+        "order": 1,
+        "text": "الحد الأدنى ليس ستة."
+      },
+      {
+        "order": 2,
+        "text": "راجع قانون اللاعبين، الفقرة 3.1."
+      },
+      {
+        "order": 3,
+        "text": "لا تنسَ أن القانون يذكر استثناءات مؤقتة محددة."
+      }
+    ],
+    "sources": [
+      {
+        "title": "IFAB Laws of the Game 2026/27",
+        "url": "https://www.theifab.com/laws/latest/the-players/",
+        "publisher": "The International Football Association Board (IFAB)",
+        "type": "official",
+        "evidenceExcerpt": "يقرر قانون اللاعبين أن المباراة لا تبدأ أو تستمر إذا كان أحد الفريقين أقل من سبعة لاعبين، مع استثناءات مؤقتة محددة.",
+        "reliabilityScore": 0.99,
+        "reliabilityNote": "النص الرسمي لقانون اللعبة 2026/27؛ يجب إعادة التحقق قبل انتهاء الصلاحية."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "فهم قاعدة مع الانتباه إلى الاستثناءات.",
+      "estimatedSuccessRate": 0.72
+    }
+  },
+  {
+    "contentId": "FB-AR-0003",
+    "category": "football",
+    "questionType": "true_false",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "مجرد وجود لاعب في موقف تسلل يُعد مخالفة دائماً، حتى لو لم يتدخل في اللعب.",
+    "correctAnswer": "خطأ",
+    "explanation": "قانون التسلل يوضح أن الوجود في موقف تسلل ليس مخالفة بحد ذاته؛ يلزم تحقق المشاركة في اللعب النشط.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "asOfAt": "2027-01-02T00:00:00Z",
+    "validUntil": "2027-06-30T23:59:59Z",
+    "isTimeSensitive": true,
+    "hints": [
+      {
+        "order": 1,
+        "text": "ميّز بين موقف التسلل ومخالفة التسلل."
+      },
+      {
+        "order": 2,
+        "text": "وجود اللاعب في المكان وحده لا يكفي."
+      },
+      {
+        "order": 3,
+        "text": "ابحث عن شرط التدخل في اللعب."
+      }
+    ],
+    "sources": [
+      {
+        "title": "IFAB Laws of the Game 2026/27",
+        "url": "https://www.theifab.com/laws/latest/the-players/",
+        "publisher": "The International Football Association Board (IFAB)",
+        "type": "official",
+        "evidenceExcerpt": "ينص قانون التسلل صراحة على أن الوجود في موقف تسلل ليس مخالفة بحد ذاته.",
+        "reliabilityScore": 0.99,
+        "reliabilityNote": "النص الرسمي لقانون اللعبة 2026/27؛ يجب إعادة التحقق قبل انتهاء الصلاحية."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "تمييز مفهومين متقاربين.",
+      "estimatedSuccessRate": 0.88
+    }
+  },
+  {
+    "contentId": "FB-AR-0004",
+    "category": "football",
+    "questionType": "true_false",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "تُحتسب اليدان والذراعان ضمن أجزاء الجسم التي تحدد موقف التسلل للاعب.",
+    "correctAnswer": "خطأ",
+    "explanation": "قانون التسلل يستثني اليدين والذراعين عند تحديد موقف التسلل، ويحدد الحد الأعلى للذراع عند أسفل الإبط.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "asOfAt": "2027-01-02T00:00:00Z",
+    "validUntil": "2027-06-30T23:59:59Z",
+    "isTimeSensitive": true,
+    "hints": [
+      {
+        "order": 1,
+        "text": "راجع الأجزاء التي تدخل في قياس موقف التسلل."
+      },
+      {
+        "order": 2,
+        "text": "الرأس والجسم والقدمان مذكورة في القانون."
+      },
+      {
+        "order": 3,
+        "text": "اليدان والذراعان مستثناتان."
+      }
+    ],
+    "sources": [
+      {
+        "title": "IFAB Laws of the Game 2026/27",
+        "url": "https://www.theifab.com/laws/latest/the-players/",
+        "publisher": "The International Football Association Board (IFAB)",
+        "type": "official",
+        "evidenceExcerpt": "يستثني قانون التسلل اليدين والذراعين من أجزاء الجسم المستخدمة لتحديد موقف التسلل.",
+        "reliabilityScore": 0.99,
+        "reliabilityNote": "النص الرسمي لقانون اللعبة 2026/27؛ يجب إعادة التحقق قبل انتهاء الصلاحية."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "تطبيق استثناء محدد من قاعدة.",
+      "estimatedSuccessRate": 0.7
+    }
+  },
+  {
+    "contentId": "FB-AR-0005",
+    "category": "football",
+    "questionType": "multiple_choice",
+    "difficulty": 3,
+    "language": "ar",
+    "questionText": "متى يكون اللاعب في موقف تسلل وفق الشرط المكاني الأساسي في القانون؟",
+    "correctAnswer": "عندما يكون في نصف ملعب المنافس وأقرب إلى خط مرمى المنافس من الكرة وثاني آخر منافس",
+    "explanation": "يتطلب موقف التسلل اجتماع وجود اللاعب في نصف ملعب المنافس وتقدمه مكانياً على الكرة وثاني آخر منافس.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "asOfAt": "2027-01-02T00:00:00Z",
+    "validUntil": "2027-06-30T23:59:59Z",
+    "isTimeSensitive": true,
+    "options": [
+      {
+        "order": 1,
+        "text": "عندما يقف في نصف ملعبه فقط",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "عندما يكون في نصف ملعب المنافس وأقرب إلى خط مرمى المنافس من الكرة وثاني آخر منافس",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "عندما يكون خلف الكرة دائماً",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "عندما يكون أقرب إلى الحكم من زملائه",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "هناك شرطان مكانيان معاً."
+      },
+      {
+        "order": 2,
+        "text": "اللاعب يجب أن يكون في نصف ملعب المنافس."
+      },
+      {
+        "order": 3,
+        "text": "قارن موقعه بالكرة وثاني آخر منافس."
+      }
+    ],
+    "sources": [
+      {
+        "title": "IFAB Laws of the Game 2026/27",
+        "url": "https://www.theifab.com/laws/latest/the-players/",
+        "publisher": "The International Football Association Board (IFAB)",
+        "type": "official",
+        "evidenceExcerpt": "يعرف القانون موقف التسلل بوجود اللاعب في نصف ملعب المنافس وتقدمه على الكرة وثاني آخر منافس باتجاه خط المرمى.",
+        "reliabilityScore": 0.99,
+        "reliabilityNote": "النص الرسمي لقانون اللعبة 2026/27؛ يجب إعادة التحقق قبل انتهاء الصلاحية."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 3,
+      "rationale": "دمج عدة شروط مكانية في تعريف واحد.",
+      "estimatedSuccessRate": 0.55
+    }
+  },
+  {
+    "contentId": "FB-AR-0006",
+    "category": "football",
+    "questionType": "multiple_choice",
+    "difficulty": 3,
+    "language": "ar",
+    "questionText": "لاعب في موقف تسلل لحظة تمرير زميله الكرة، لكنه لم يلمسها ولم يؤثر في منافس. ما الحكم الأقرب وفق قاعدة التسلل؟",
+    "correctAnswer": "لا يعاقب لمجرد وجوده في الموقف",
+    "explanation": "لا يعاقب اللاعب لمجرد وجوده في موقف تسلل؛ يجب أن يصبح مشاركاً في اللعب النشط وفق الحالات المحددة في القانون.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "asOfAt": "2027-01-02T00:00:00Z",
+    "validUntil": "2027-06-30T23:59:59Z",
+    "isTimeSensitive": true,
+    "options": [
+      {
+        "order": 1,
+        "text": "يعاقب دائماً فوراً",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "لا يعاقب لمجرد وجوده في الموقف",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "تحتسب ركلة جزاء تلقائياً",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "يُلغى الهدف في كل الأحوال",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "وجوده في موقف تسلل ليس كافياً."
+      },
+      {
+        "order": 2,
+        "text": "اسأل هل تدخل في اللعب أو أثر في منافس؟"
+      },
+      {
+        "order": 3,
+        "text": "القانون يشترط المشاركة في اللعب النشط."
+      }
+    ],
+    "sources": [
+      {
+        "title": "IFAB Laws of the Game 2026/27",
+        "url": "https://www.theifab.com/laws/latest/the-players/",
+        "publisher": "The International Football Association Board (IFAB)",
+        "type": "official",
+        "evidenceExcerpt": "لا يعاقب اللاعب في موقف التسلل إلا عندما يصبح مشاركاً في اللعب النشط وفق الحالات المحددة.",
+        "reliabilityScore": 0.99,
+        "reliabilityNote": "النص الرسمي لقانون اللعبة 2026/27؛ يجب إعادة التحقق قبل انتهاء الصلاحية."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 3,
+      "rationale": "تطبيق تعريف التسلل على حالة مركبة.",
+      "estimatedSuccessRate": 0.52
+    }
+  }
+]
