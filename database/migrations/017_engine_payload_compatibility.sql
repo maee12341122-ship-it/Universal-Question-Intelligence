@@ -1,0 +1,128 @@
+-- 017: enforce engine/question payload compatibility before stage assignment.
+-- Additive migration; apply only after review, backup and staging validation.
+
+create or replace function uqi.uqi_admin_assign_question_to_stage(
+  p_stage_id uuid,
+  p_question_id uuid,
+  p_slot_order smallint default 1
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = pg_catalog, uqi, auth, public
+as $function$
+declare
+  v_uid uuid := auth.uid();
+  v_stage uqi.game_stages%rowtype;
+  v_question uqi.questions%rowtype;
+  v_left_count integer;
+  v_right_count integer;
+  v_left_unique integer;
+  v_right_unique integer;
+  v_item_count integer;
+  v_item_unique integer;
+begin
+  if v_uid is null or not exists(
+    select 1 from uqi.reviewer_profiles where user_id=v_uid and is_qualified=true
+  ) then raise exception 'reviewer_not_authorized'; end if;
+
+  select * into v_stage from uqi.game_stages
+  where id=p_stage_id for update;
+  if not found then raise exception 'stage_not_found'; end if;
+  if v_stage.stage_status not in ('planned','draft','pending_review') then
+    raise exception 'stage_not_editable';
+  end if;
+
+  select * into v_question from uqi.questions where id=p_question_id;
+  if not found then raise exception 'question_not_found'; end if;
+  if v_question.status<>'approved' then raise exception 'question_not_approved'; end if;
+
+  -- The player-facing payload must contain no answer-bearing keys.
+  if uqi.public_question_payload(v_question.question_payload)
+      is distinct from coalesce(v_question.question_payload,'{}'::jsonb) then
+    raise exception 'private_answer_key_in_question_payload';
+  end if;
+
+  if v_stage.engine_mode='matching' then
+    if v_question.question_type not in ('short_answer','logic_puzzle')
+      or v_question.question_payload->>'interactionMode'<>'matching'
+      or jsonb_typeof(v_question.question_payload->'leftItems')<>'array'
+      or jsonb_typeof(v_question.question_payload->'rightItems')<>'array' then
+      raise exception 'matching_payload_required';
+    end if;
+
+    select count(*),count(distinct value->>'id')
+      into v_left_count,v_left_unique
+    from jsonb_array_elements(v_question.question_payload->'leftItems');
+    select count(*),count(distinct value->>'id')
+      into v_right_count,v_right_unique
+    from jsonb_array_elements(v_question.question_payload->'rightItems');
+
+    if v_left_count<2 or v_left_count<>v_right_count
+      or v_left_count<>v_left_unique or v_right_count<>v_right_unique
+      or exists(select 1 from jsonb_array_elements(v_question.question_payload->'leftItems') x
+        where coalesce(trim(x->>'id'),'')='' or coalesce(trim(x->>'text'),'')='')
+      or exists(select 1 from jsonb_array_elements(v_question.question_payload->'rightItems') x
+        where coalesce(trim(x->>'id'),'')='' or coalesce(trim(x->>'text'),'')='') then
+      raise exception 'matching_payload_invalid';
+    end if;
+
+  elsif v_stage.engine_mode in ('sequence','word_order') then
+    if v_question.question_type not in ('short_answer','logic_puzzle')
+      or v_question.question_payload->>'interactionMode'<>v_stage.engine_mode
+      or jsonb_typeof(v_question.question_payload->'items')<>'array' then
+      raise exception 'sequence_payload_required';
+    end if;
+
+    select count(*),count(distinct value->>'id')
+      into v_item_count,v_item_unique
+    from jsonb_array_elements(v_question.question_payload->'items');
+    if v_item_count<2 or v_item_count<>v_item_unique
+      or exists(select 1 from jsonb_array_elements(v_question.question_payload->'items') x
+        where coalesce(trim(x->>'id'),'')='' or coalesce(trim(x->>'text'),'')='') then
+      raise exception 'sequence_payload_invalid';
+    end if;
+
+  elsif v_stage.engine_mode='multiple_choice' then
+    if v_question.question_type not in ('multiple_choice','true_false') then
+      raise exception 'multiple_choice_question_type_required';
+    end if;
+
+  elsif v_stage.engine_mode='short_answer' then
+    if v_question.question_type not in ('short_answer','logic_puzzle') then
+      raise exception 'short_answer_question_type_required';
+    end if;
+
+  elsif v_stage.engine_mode='logic_puzzle' then
+    if v_question.question_type not in ('logic_puzzle','short_answer') then
+      raise exception 'logic_puzzle_question_type_required';
+    end if;
+
+  else
+    raise exception 'unsupported_stage_interaction_mode';
+  end if;
+
+  insert into uqi.game_stage_questions(
+    game_code,stage_id,question_id,slot_order,interaction_mode
+  ) values(
+    v_stage.game_code,v_stage.id,v_question.id,p_slot_order,v_stage.engine_mode
+  );
+
+  update uqi.game_stages
+    set stage_status='pending_review',published_at=null,updated_at=now()
+    where id=v_stage.id;
+
+  insert into uqi.audit_logs(actor_id,action,entity_type,entity_id,details)
+  values(v_uid,'question_assigned_to_stage','game_stage',p_stage_id::text,
+    jsonb_build_object(
+      'questionId',p_question_id,'slotOrder',p_slot_order,
+      'gameCode',v_stage.game_code,'engine',v_stage.engine_code,
+      'engineMode',v_stage.engine_mode
+    ));
+
+  return jsonb_build_object(
+    'assigned',true,'stageId',p_stage_id,'questionId',p_question_id,
+    'engine',v_stage.engine_code,'engineMode',v_stage.engine_mode
+  );
+end;
+$function$;
