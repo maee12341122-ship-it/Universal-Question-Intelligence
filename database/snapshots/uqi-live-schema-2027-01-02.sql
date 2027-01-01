@@ -413,8 +413,7 @@ begin
   return jsonb_build_object('valid',true,'question_id',v_question_id);
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.get_admin_overview()
  RETURNS jsonb
  LANGUAGE sql
@@ -434,8 +433,7 @@ AS $function$
     'correct_total', coalesce((select sum(correct_count) from uqi.question_analytics),0)
   );
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.guard_approved_status()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -450,8 +448,7 @@ begin
   return new;
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.invalidate_approved_question_child_change()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -476,8 +473,7 @@ begin
   if tg_op='DELETE' then return old; else return new; end if;
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.invalidate_approved_question_content()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -514,8 +510,7 @@ begin
   return new;
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.normalize_question_text(p_text text)
  RETURNS text
  LANGUAGE sql
@@ -533,8 +528,7 @@ AS $function$
     '[^[:alnum:]]+', '', 'g'
   );
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.public_question_payload(p_payload jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -569,8 +563,7 @@ begin
   return p_payload;
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.publish_game_stage(p_stage_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -623,8 +616,7 @@ begin
   return jsonb_build_object('published',true,'stage_id',p_stage_id,'question_count',v_count);
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.publish_question(p_question_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -669,8 +661,7 @@ begin
   return jsonb_build_object('published',true,'question_id',p_question_id);
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.record_question_attempt(p_question_id uuid, p_game_key text, p_is_correct boolean, p_hint_used smallint DEFAULT 0, p_response_ms integer DEFAULT NULL::integer)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -736,8 +727,7 @@ begin
   return jsonb_build_object('recorded',true);
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.review_question(p_question_id uuid, p_reviewer_id uuid, p_decision uqi.review_decision, p_notes text DEFAULT NULL::text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -802,8 +792,7 @@ begin
   end if;
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.set_question_fingerprints()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -815,8 +804,7 @@ begin
   return new;
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.strip_private_answer_fields(p_value jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -852,8 +840,7 @@ begin
   return p_value;
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.unpublish_stages_when_question_invalidated()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -874,8 +861,7 @@ begin
   return new;
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.uqi_admin_assign_question_by_number(p_game_code text, p_stage_number integer, p_question_id uuid, p_slot_order smallint DEFAULT 1)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -899,8 +885,7 @@ begin
   );
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.uqi_admin_assign_question_to_stage(p_stage_id uuid, p_question_id uuid, p_slot_order smallint DEFAULT 1)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -950,8 +935,7 @@ begin
   );
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.uqi_admin_create_question(p_payload jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1108,8 +1092,7 @@ begin
   return jsonb_build_object('created',true,'questionId',v_question_id,'status','draft');
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.uqi_admin_create_question_batch(p_payload jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1157,8 +1140,7 @@ begin
   );
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.uqi_admin_overview()
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1191,8 +1173,7 @@ begin
   );
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.uqi_admin_queue_question(p_question_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1294,8 +1275,7 @@ begin
   return jsonb_build_object('queued',true,'questionId',p_question_id);
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.uqi_admin_record_verification(p_question_id uuid, p_verdict text, p_confidence numeric, p_findings jsonb DEFAULT '{}'::jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1346,8 +1326,7 @@ begin
   return jsonb_build_object('recorded',true,'verificationId',v_id);
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.uqi_admin_review_queue()
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1450,8 +1429,7 @@ begin
   return v_result;
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.uqi_admin_stage_plan()
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1492,8 +1470,7 @@ begin
   return v_result;
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.uqi_get_game_worlds(p_game_code text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1525,8 +1502,7 @@ begin
   return v_result;
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.uqi_get_question_hint(p_ticket_id uuid, p_hint_order smallint)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1579,8 +1555,7 @@ begin
   );
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.uqi_get_stage_bundle(p_game_code text, p_stage_number integer, p_language text DEFAULT 'ar'::text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1699,8 +1674,7 @@ begin
   );
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.uqi_get_world_stages(p_game_code text, p_world_number integer)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1736,8 +1710,7 @@ begin
   return v_result;
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.uqi_publish_stage_by_number(p_game_code text, p_stage_number integer)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1757,8 +1730,7 @@ begin
   return uqi.uqi_publish_stage_for_reviewer(v_stage_id);
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.uqi_publish_stage_for_reviewer(p_stage_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1778,8 +1750,7 @@ begin
   return uqi.publish_game_stage(p_stage_id);
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.uqi_review_question(p_question_id uuid, p_decision uqi.review_decision, p_notes text DEFAULT NULL::text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1797,8 +1768,7 @@ begin
   return uqi.review_question(p_question_id,v_uid,p_decision,p_notes);
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.uqi_submit_stage_answer(p_ticket_id uuid, p_answer text DEFAULT NULL::text, p_option_order smallint DEFAULT NULL::smallint, p_response_ms integer DEFAULT NULL::integer)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1875,8 +1845,7 @@ begin
   );
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.validate_question_for_approval(p_question_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -2015,8 +1984,7 @@ begin
   return jsonb_build_object('valid', jsonb_array_length(v_errors)=0, 'errors', v_errors);
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION uqi.validate_stage_question_placement()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -2074,113 +2042,97 @@ begin
   return new;
 end;
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION public.uqi_admin_assign_question_by_number(p_game_code text, p_stage_number integer, p_question_id uuid, p_slot_order smallint DEFAULT 1)
  RETURNS jsonb
  LANGUAGE sql
  SET search_path TO 'pg_catalog', 'public', 'uqi'
 AS $function$ select uqi.uqi_admin_assign_question_by_number(p_game_code,p_stage_number,p_question_id,p_slot_order); $function$
-
-
+;
 CREATE OR REPLACE FUNCTION public.uqi_admin_assign_question_to_stage(p_stage_id uuid, p_question_id uuid, p_slot_order smallint DEFAULT 1)
  RETURNS jsonb
  LANGUAGE sql
  SET search_path TO 'pg_catalog', 'public', 'uqi'
 AS $function$ select uqi.uqi_admin_assign_question_to_stage(p_stage_id,p_question_id,p_slot_order); $function$
-
-
+;
 CREATE OR REPLACE FUNCTION public.uqi_admin_create_question(p_payload jsonb)
  RETURNS jsonb
  LANGUAGE sql
  SET search_path TO 'pg_catalog', 'public', 'uqi'
 AS $function$ select uqi.uqi_admin_create_question(p_payload); $function$
-
-
+;
 CREATE OR REPLACE FUNCTION public.uqi_admin_create_question_batch(p_payload jsonb)
  RETURNS jsonb
  LANGUAGE sql
  SET search_path TO 'pg_catalog', 'public', 'uqi'
 AS $function$ select uqi.uqi_admin_create_question_batch(p_payload); $function$
-
-
+;
 CREATE OR REPLACE FUNCTION public.uqi_admin_overview()
  RETURNS jsonb
  LANGUAGE sql
  SET search_path TO 'pg_catalog', 'public', 'uqi'
 AS $function$ select uqi.uqi_admin_overview(); $function$
-
-
+;
 CREATE OR REPLACE FUNCTION public.uqi_admin_queue_question(p_question_id uuid)
  RETURNS jsonb
  LANGUAGE sql
  SET search_path TO 'pg_catalog', 'public', 'uqi'
 AS $function$ select uqi.uqi_admin_queue_question(p_question_id); $function$
-
-
+;
 CREATE OR REPLACE FUNCTION public.uqi_admin_record_verification(p_question_id uuid, p_verdict text, p_confidence numeric, p_findings jsonb DEFAULT '{}'::jsonb)
  RETURNS jsonb
  LANGUAGE sql
  SET search_path TO 'pg_catalog', 'public', 'uqi'
 AS $function$ select uqi.uqi_admin_record_verification(p_question_id,p_verdict,p_confidence,p_findings); $function$
-
-
+;
 CREATE OR REPLACE FUNCTION public.uqi_admin_review_queue()
  RETURNS jsonb
  LANGUAGE sql
  SET search_path TO 'pg_catalog', 'public', 'uqi'
 AS $function$ select uqi.uqi_admin_review_queue(); $function$
-
-
+;
 CREATE OR REPLACE FUNCTION public.uqi_admin_stage_plan()
  RETURNS jsonb
  LANGUAGE sql
  SET search_path TO 'pg_catalog', 'public', 'uqi'
 AS $function$ select uqi.uqi_admin_stage_plan(); $function$
-
-
+;
 CREATE OR REPLACE FUNCTION public.uqi_get_game_worlds(p_game_code text)
  RETURNS jsonb
  LANGUAGE sql
  SET search_path TO 'pg_catalog', 'public', 'uqi'
 AS $function$ select uqi.uqi_get_game_worlds(p_game_code); $function$
-
-
+;
 CREATE OR REPLACE FUNCTION public.uqi_get_question_hint(p_ticket_id uuid, p_hint_order smallint)
  RETURNS jsonb
  LANGUAGE sql
  SET search_path TO 'pg_catalog', 'public', 'uqi'
 AS $function$ select uqi.uqi_get_question_hint(p_ticket_id,p_hint_order); $function$
-
-
+;
 CREATE OR REPLACE FUNCTION public.uqi_get_stage_bundle(p_game_code text, p_stage_number integer, p_language text DEFAULT 'ar'::text)
  RETURNS jsonb
  LANGUAGE sql
  SET search_path TO 'pg_catalog', 'public', 'uqi'
 AS $function$ select uqi.uqi_get_stage_bundle(p_game_code,p_stage_number,p_language); $function$
-
-
+;
 CREATE OR REPLACE FUNCTION public.uqi_get_world_stages(p_game_code text, p_world_number integer)
  RETURNS jsonb
  LANGUAGE sql
  SET search_path TO 'pg_catalog', 'public', 'uqi'
 AS $function$ select uqi.uqi_get_world_stages(p_game_code,p_world_number); $function$
-
-
+;
 CREATE OR REPLACE FUNCTION public.uqi_publish_stage(p_stage_id uuid)
  RETURNS jsonb
  LANGUAGE sql
  SET search_path TO 'pg_catalog', 'public', 'uqi'
 AS $function$ select uqi.uqi_publish_stage_for_reviewer(p_stage_id); $function$
-
-
+;
 CREATE OR REPLACE FUNCTION public.uqi_publish_stage_by_number(p_game_code text, p_stage_number integer)
  RETURNS jsonb
  LANGUAGE sql
  SET search_path TO 'pg_catalog', 'public', 'uqi'
 AS $function$ select uqi.uqi_publish_stage_by_number(p_game_code,p_stage_number); $function$
-
-
+;
 CREATE OR REPLACE FUNCTION public.uqi_review_question(p_question_id uuid, p_decision text, p_notes text DEFAULT NULL::text)
  RETURNS jsonb
  LANGUAGE sql
@@ -2192,15 +2144,13 @@ AS $function$
     p_notes
   );
 $function$
-
-
+;
 CREATE OR REPLACE FUNCTION public.uqi_submit_stage_answer(p_ticket_id uuid, p_answer text DEFAULT NULL::text, p_option_order smallint DEFAULT NULL::smallint, p_response_ms integer DEFAULT NULL::integer)
  RETURNS jsonb
  LANGUAGE sql
  SET search_path TO 'pg_catalog', 'public', 'uqi'
 AS $function$ select uqi.uqi_submit_stage_answer(p_ticket_id,p_answer,p_option_order,p_response_ms); $function$
-
-
+;
 
 -- Constraints
 ALTER TABLE uqi.audit_logs ADD CONSTRAINT audit_logs_actor_id_fkey FOREIGN KEY (actor_id) REFERENCES auth.users(id);
