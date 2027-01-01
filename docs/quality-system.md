@@ -47,3 +47,26 @@ Only `approved` and non-expired items may be distributed. The public feed never 
 ## 8. Known limits
 
 Automated checks catch structure, exact answer-option consistency, hint duplication/leakage patterns, evidence metadata gaps and duplicate candidates. They cannot guarantee that a source actually supports a claim, prove a complex answer, or judge every ambiguity. Those require source inspection and qualified human review. AI provider integration and automated source retrieval are not yet enabled.
+
+
+## 9. Multi-game stage distribution
+
+UQI tracks two separate game catalogs: `world_alabqari` (عالم العبقري) and `little_genius` (العبقري الصغير). Each has a 5,000-stage plan arranged as 50 worlds × 100 stages. The first 1,000 stage numbers are marked legacy-preserved and are not overwritten; stages 1,001–5,000 are planned placeholders until content is reviewed and attached. Planned does not mean playable.
+
+New stage targets are distributed through five world tiers. Within a tier, the stage slots contain a controlled mixture of the five difficulty levels instead of making every question in a world identical. The exact question still needs its own rubric assessment and the live success-rate calibration. A target difficulty is a selection guide, not permission to weaken quality checks.
+
+## 10. Child-content policy
+
+The العبقري الصغير catalog accepts only questions tagged `children` or `family`, with `content_safety_status=approved` and `is_sensitive=false`. Review wording, reading load, factual context, distractors and hints for the intended child audience. A question that fails the child-content gate cannot be attached to a little-genius stage.
+
+## 11. Progressive hints
+
+- Hint 1: a direction or topic cue; it should help the player begin thinking.
+- Hint 2: a narrowing clue, relationship or removal of an obviously wrong path.
+- Hint 3: a strong clue or near-step explanation that still does not state the canonical answer.
+
+Hint order is enforced by Postgres and associated with the player's short-lived stage ticket. Both games currently use free hints. UQI records usage but does not debit either game's separate coin wallet. Paid hints must not be enabled until the relevant game's own Supabase transaction can debit its wallet atomically.
+
+## 12. Publishing and invalidation
+
+A stage stays planned/draft until it has the required number of approved, unexpired question assignments. Direct publication is only through the database publish gate. If a question is edited, unapproved, expires, or loses child-safety approval, dependent published stages are moved back to review and are no longer served.
