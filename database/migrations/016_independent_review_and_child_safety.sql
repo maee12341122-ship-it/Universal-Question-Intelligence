@@ -176,6 +176,7 @@ security definer
 set search_path = uqi, public, pg_catalog
 as $function$
 declare
+  v_uid uuid := auth.uid();
   v_question uqi.questions%rowtype;
   v_category text;
   v_expertise text[];
@@ -184,6 +185,8 @@ declare
   v_safety_reviewer uuid;
   v_publication jsonb;
 begin
+  if v_uid is null then raise exception 'authentication_required'; end if;
+  if p_reviewer_id is distinct from v_uid then raise exception 'reviewer_identity_mismatch'; end if;
   select * into v_question from uqi.questions where id=p_question_id for update;
   if not found then raise exception 'question_not_found'; end if;
   if v_question.status not in ('pending_review','verified','needs_update') then
@@ -256,6 +259,34 @@ begin
   end if;
 end;
 $function$;
+
+-- Route the existing admin RPC through the hardened review function.
+-- Reviewer identity is always derived from the authenticated JWT, never a client argument.
+create or replace function public.uqi_review_question(
+  p_question_id uuid,
+  p_decision text,
+  p_notes text default null
+)
+returns jsonb
+language plpgsql
+security invoker
+set search_path=pg_catalog,public,uqi,auth
+as $function$
+begin
+  if auth.uid() is null then raise exception 'authentication_required'; end if;
+  return uqi.review_question(
+    p_question_id,
+    auth.uid(),
+    p_decision::uqi.review_decision,
+    p_notes
+  );
+end;
+$function$;
+
+revoke all on function uqi.review_question(uuid,uuid,uqi.review_decision,text) from public,anon;
+revoke all on function public.uqi_review_question(uuid,text,text) from public,anon;
+grant execute on function uqi.review_question(uuid,uuid,uqi.review_decision,text) to authenticated;
+grant execute on function public.uqi_review_question(uuid,text,text) to authenticated;
 
 create or replace function public.uqi_admin_review_child_safety(
   p_question_id uuid,p_decision text,p_notes text
