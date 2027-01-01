@@ -1,4 +1,8 @@
 name: Flutter and Supabase CI
+
+concurrency:
+  group: uqi-ci-${{ github.ref }}
+  cancel-in-progress: true
 on:
   push:
   pull_request:
