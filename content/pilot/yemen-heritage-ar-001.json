@@ -1,0 +1,470 @@
+[
+  {
+    "contentId": "CUL-AR-0001",
+    "category": "culture",
+    "questionType": "multiple_choice",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "منذ متى تقريباً وصنعاء القديمة مأهولة بالسكان بحسب اليونسكو؟",
+    "correctAnswer": "أكثر من 2500 سنة",
+    "explanation": "تذكر صفحة اليونسكو أن صنعاء القديمة مأهولة منذ أكثر من ألفين وخمسمئة عام.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "أكثر من 2500 سنة",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "أقل من 100 سنة",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "نحو 500 سنة",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "نحو 1000 سنة",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "المدة تتجاوز ألفي سنة."
+      },
+      {
+        "order": 2,
+        "text": "أضف خمسة قرون إلى ألفي سنة."
+      },
+      {
+        "order": 3,
+        "text": "الصفحة تذكر رقماً أكبر من 2500."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Old City of Sana'a",
+        "publisher": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/385",
+        "type": "official",
+        "evidenceExcerpt": "تذكر اليونسكو أن صنعاء مأهولة منذ أكثر من 2500 سنة.",
+        "reliabilityScore": 0.99,
+        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "استدعاء مدة تاريخية مباشرة.",
+      "estimatedSuccessRate": 0.9
+    }
+  },
+  {
+    "contentId": "CUL-AR-0002",
+    "category": "culture",
+    "questionType": "multiple_choice",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "ما المادة التقليدية البارزة في أبراج بيوت صنعاء القديمة؟",
+    "correctAnswer": "الطين المدكوك",
+    "explanation": "تصف اليونسكو أبراج صنعاء المبنية من الطين المدكوك والطوب المحروق، مع زخارف هندسية.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "الزجاج فقط",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "الطين المدكوك",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "الحديد فقط",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "الخرسانة الحديثة",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "فكر في مادة البناء المحلية التقليدية."
+      },
+      {
+        "order": 2,
+        "text": "ليست مادة شفافة أو معدنية."
+      },
+      {
+        "order": 3,
+        "text": "اليونسكو تسمي rammed earth."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Old City of Sana'a",
+        "publisher": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/385",
+        "type": "official",
+        "evidenceExcerpt": "تصف اليونسكو أبراج صنعاء بأنها مبنية من الطين المدكوك والطوب المحروق.",
+        "reliabilityScore": 0.99,
+        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "ربط مصطلح معماري بمادة البناء.",
+      "estimatedSuccessRate": 0.72
+    }
+  },
+  {
+    "contentId": "CUL-AR-0003",
+    "category": "culture",
+    "questionType": "true_false",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "تصف اليونسكو مدينة شبام المسوّرة بأنها مثال بارز للتخطيط العمراني القائم على البناء الرأسي.",
+    "correctAnswer": "صح",
+    "explanation": "تشتهر شبام بمبانيها البرجية الطينية المتعددة الطوابق، وهي مثال معروف للتوسع العمراني الرأسي.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "تذكر لقب مانهاتن الصحراء."
+      },
+      {
+        "order": 2,
+        "text": "المباني ترتفع إلى عدة طوابق."
+      },
+      {
+        "order": 3,
+        "text": "الفكرة الأساسية هي البناء إلى أعلى."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Old Walled City of Shibam",
+        "publisher": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/192",
+        "type": "official",
+        "evidenceExcerpt": "تصف اليونسكو شبام بأنها من أفضل أمثلة التخطيط العمراني القائم على البناء الرأسي.",
+        "reliabilityScore": 0.99,
+        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "تمييز سمة عمرانية واضحة.",
+      "estimatedSuccessRate": 0.88
+    }
+  },
+  {
+    "contentId": "CUL-AR-0004",
+    "category": "culture",
+    "questionType": "multiple_choice",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "كم طابقاً قد تصل إليه بعض بيوت شبام التاريخية بحسب وصف اليونسكو؟",
+    "correctAnswer": "سبعة طوابق",
+    "explanation": "تذكر اليونسكو أن بعض مساكن شبام تصل إلى سبعة طوابق، وهو ما يبرز نمط البناء العمودي.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "طابق واحد",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "ثلاثة طوابق",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "سبعة طوابق",
+        "isCorrect": true
+      },
+      {
+        "order": 4,
+        "text": "عشرون طابقاً",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "المباني ليست منخفضة."
+      },
+      {
+        "order": 2,
+        "text": "العدد أقل من عشرة."
+      },
+      {
+        "order": 3,
+        "text": "الصفحة تذكر ارتفاعاً يصل إلى سبعة طوابق."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Old Walled City of Shibam",
+        "publisher": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/192",
+        "type": "official",
+        "evidenceExcerpt": "تشير اليونسكو إلى أن بعض مباني شبام تصل إلى سبعة طوابق.",
+        "reliabilityScore": 0.99,
+        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "استرجاع رقم محدد من مصدر.",
+      "estimatedSuccessRate": 0.7
+    }
+  },
+  {
+    "contentId": "CUL-AR-0005",
+    "category": "culture",
+    "questionType": "multiple_choice",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "في أي فترة تعود المدينة المسوّرة الحالية في شبام كما تصفها اليونسكو؟",
+    "correctAnswer": "القرن السادس عشر",
+    "explanation": "تصف اليونسكو شبام المسوّرة بأنها مدينة من القرن السادس عشر، مع جذور تاريخية أقدم في الوادي.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "القرن السادس عشر",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "القرن العشرين",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "القرن الخامس قبل الميلاد",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "القرن الحادي والعشرين",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "ليست مدينة حديثة."
+      },
+      {
+        "order": 2,
+        "text": "تذكر الصفحة القرن السادس عشر."
+      },
+      {
+        "order": 3,
+        "text": "هذا التاريخ يوافق بدايات العصر الحديث."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Old Walled City of Shibam",
+        "publisher": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/192",
+        "type": "official",
+        "evidenceExcerpt": "تصف اليونسكو شبام المسوّرة بأنها مدينة من القرن السادس عشر.",
+        "reliabilityScore": 0.99,
+        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "ربط الموقع بفترة تاريخية.",
+      "estimatedSuccessRate": 0.68
+    }
+  },
+  {
+    "contentId": "CUL-AR-0006",
+    "category": "culture",
+    "questionType": "multiple_choice",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "متى كانت زبيد عاصمة لليمن بحسب مركز التراث العالمي؟",
+    "correctAnswer": "من القرن الثالث عشر إلى القرن الخامس عشر",
+    "explanation": "تذكر اليونسكو أن زبيد كانت عاصمة اليمن بين القرنين الثالث عشر والخامس عشر.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "من القرن الثالث إلى الخامس",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "من القرن الثالث عشر إلى القرن الخامس عشر",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "من القرن السادس عشر إلى الثامن عشر",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "في القرن العشرين فقط",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "الفترة تمتد ثلاثة قرون تقريباً."
+      },
+      {
+        "order": 2,
+        "text": "ابدأ بالقرن الثالث عشر."
+      },
+      {
+        "order": 3,
+        "text": "تنتهي الفترة في القرن الخامس عشر."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Historic Town of Zabid",
+        "publisher": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/611",
+        "type": "official",
+        "evidenceExcerpt": "تذكر اليونسكو أن زبيد كانت عاصمة اليمن من القرن الثالث عشر إلى القرن الخامس عشر.",
+        "reliabilityScore": 0.99,
+        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "تحديد فترة زمنية من مصدر موثوق.",
+      "estimatedSuccessRate": 0.7
+    }
+  },
+  {
+    "contentId": "CUL-AR-0007",
+    "category": "culture",
+    "questionType": "true_false",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "تقع زبيد التاريخية في منطقة تهامة غرب اليمن.",
+    "correctAnswer": "صح",
+    "explanation": "تصف اليونسكو زبيد بأنها مدينة ساحلية في منطقة تهامة غرب اليمن.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "فكر في السهل الساحلي غرب البلاد."
+      },
+      {
+        "order": 2,
+        "text": "المصدر يذكر تهامة صراحة."
+      },
+      {
+        "order": 3,
+        "text": "ليست مدينة في المرتفعات الشرقية."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Historic Town of Zabid",
+        "publisher": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/611",
+        "type": "official",
+        "evidenceExcerpt": "تحدد اليونسكو موقع زبيد في منطقة تهامة الساحلية غرب اليمن.",
+        "reliabilityScore": 0.99,
+        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "تحديد موقع جغرافي مباشر.",
+      "estimatedSuccessRate": 0.9
+    }
+  },
+  {
+    "contentId": "CUL-AR-0008",
+    "category": "culture",
+    "questionType": "multiple_choice",
+    "difficulty": 3,
+    "language": "ar",
+    "questionText": "أي وصف يجمع بصورة أدق بين سبب شهرة شبام وموقعها العمراني؟",
+    "correctAnswer": "بيوت طينية برجية متعددة الطوابق داخل مدينة مسوّرة في وادي حضرموت",
+    "explanation": "تربط اليونسكو قيمة شبام ببيوتها الطينية البرجية وتخطيطها الرأسي وموقعها في وادي حضرموت.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "مبانٍ زجاجية حديثة على ساحل البحر",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "بيوت طينية برجية متعددة الطوابق داخل مدينة مسوّرة في وادي حضرموت",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "قرية خيام متنقلة في صحراء مفتوحة",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "مرفأ صناعي تحيط به مصانع",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "اجمع بين مادة البناء وشكل المباني."
+      },
+      {
+        "order": 2,
+        "text": "شبام مشهورة بالارتفاع الرأسي."
+      },
+      {
+        "order": 3,
+        "text": "الموقع في وادي حضرموت."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Old Walled City of Shibam",
+        "publisher": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/192",
+        "type": "official",
+        "evidenceExcerpt": "تربط اليونسكو قيمة شبام بمنازل الطين متعددة الطوابق وموقعها في وادي حضرموت.",
+        "reliabilityScore": 0.99,
+        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 3,
+      "rationale": "دمج ثلاث قرائن في وصف مركب.",
+      "estimatedSuccessRate": 0.55
+    }
+  }
+]
