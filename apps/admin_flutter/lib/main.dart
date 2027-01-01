@@ -1,0 +1,412 @@
+import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+const uqiSupabaseUrl = String.fromEnvironment(
+  'UQI_SUPABASE_URL',
+  defaultValue: 'https://tvcxlktwbfcprbiyvink.supabase.co',
+);
+const uqiPublishableKey = String.fromEnvironment(
+  'UQI_SUPABASE_PUBLISHABLE_KEY',
+  defaultValue: 'sb_publishable_cqPrRDVATeYXdu57-hIV1Q_b5Tw3usy',
+);
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Supabase.initialize(url: uqiSupabaseUrl, publishableKey: uqiPublishableKey);
+  runApp(UqiAdminApp(client: Supabase.instance.client));
+}
+
+class UqiAdminApp extends StatelessWidget {
+  const UqiAdminApp({super.key, required this.client});
+  final SupabaseClient client;
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    debugShowCheckedModeBanner: false,
+    title: 'UQI | إدارة بنك الأسئلة',
+    theme: ThemeData(
+      useMaterial3: true,
+      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2457A6)),
+      scaffoldBackgroundColor: const Color(0xFFF4F6FA),
+      cardTheme: CardThemeData(
+        elevation: 0,
+        color: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: const BorderSide(color: Color(0xFFE5EAF1)),
+        ),
+      ),
+    ),
+    home: UqiAdminPage(client: client),
+  );
+}
+
+class UqiAdminPage extends StatefulWidget {
+  const UqiAdminPage({super.key, required this.client});
+  final SupabaseClient client;
+
+  @override
+  State<UqiAdminPage> createState() => _UqiAdminPageState();
+}
+
+class _UqiAdminPageState extends State<UqiAdminPage> {
+  final _email = TextEditingController();
+  final _password = TextEditingController();
+  bool _busy = false;
+  String? _error;
+  Map<String, dynamic>? _overview;
+  List<Map<String, dynamic>> _queue = [];
+  List<Map<String, dynamic>> _games = [];
+
+  bool get _signedIn => widget.client.auth.currentUser != null;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_signedIn) _loadDashboard();
+  }
+
+  @override
+  void dispose() {
+    _email.dispose();
+    _password.dispose();
+    super.dispose();
+  }
+
+  Map<String, dynamic> _asMap(Object? value) {
+    if (value is Map<String, dynamic>) return value;
+    if (value is Map) return Map<String, dynamic>.from(value);
+    return <String, dynamic>{};
+  }
+
+  List<Map<String, dynamic>> _asList(Object? value) {
+    if (value is! List) return [];
+    return value.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList();
+  }
+
+  Future<void> _login() async {
+    setState(() { _busy = true; _error = null; });
+    try {
+      await widget.client.auth.signInWithPassword(
+        email: _email.text.trim(),
+        password: _password.text,
+      );
+      _password.clear();
+      await _loadDashboard();
+    } on AuthException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } catch (e) {
+      if (mounted) setState(() => _error = 'تعذر تسجيل الدخول أو تحميل لوحة الإدارة: $e');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _logout() async {
+    await widget.client.auth.signOut();
+    if (!mounted) return;
+    setState(() { _overview = null; _queue = []; _games = []; _error = null; });
+  }
+
+  Future<void> _loadDashboard() async {
+    setState(() { _busy = true; _error = null; });
+    try {
+      final results = await Future.wait([
+        widget.client.rpc('uqi_admin_overview'),
+        widget.client.rpc('uqi_admin_review_queue'),
+        widget.client.rpc('uqi_admin_stage_plan'),
+      ]);
+      if (!mounted) return;
+      setState(() {
+        _overview = _asMap(results[0]);
+        _queue = _asList(results[1]);
+        _games = _asList(results[2]);
+      });
+    } on PostgrestException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } catch (e) {
+      if (mounted) setState(() => _error = 'تعذر تحديث لوحة الإدارة: $e');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _review(Map<String, dynamic> question, String decision) async {
+    final id = question['id']?.toString();
+    if (id == null || id.isEmpty) return;
+    setState(() { _busy = true; _error = null; });
+    try {
+      await widget.client.rpc('uqi_review_question', params: {
+        'p_question_id': id,
+        'p_decision': decision,
+        'p_notes': '',
+      });
+      await _loadDashboard();
+    } on PostgrestException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } catch (e) {
+      if (mounted) setState(() => _error = 'تعذر حفظ المراجعة: $e');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('UQI · مركز ذكاء الأسئلة'),
+          actions: [
+            if (_signedIn) ...[
+              IconButton(
+                tooltip: 'تحديث',
+                onPressed: _busy ? null : _loadDashboard,
+                icon: const Icon(Icons.refresh),
+              ),
+              TextButton(onPressed: _logout, child: const Text('خروج')),
+            ],
+            const SizedBox(width: 12),
+          ],
+        ),
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1440),
+            child: _signedIn ? _dashboard(width) : _loginPanel(),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _loginPanel() => Padding(
+    padding: const EdgeInsets.all(24),
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 440),
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Icon(Icons.psychology_alt, size: 52),
+              const SizedBox(height: 12),
+              Text('دخول المراجع والإدارة',
+                style: Theme.of(context).textTheme.headlineSmall,
+                textAlign: TextAlign.center),
+              const SizedBox(height: 20),
+              TextField(
+                controller: _email,
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(labelText: 'البريد الإلكتروني', border: OutlineInputBorder()),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _password,
+                obscureText: true,
+                decoration: const InputDecoration(labelText: 'كلمة المرور', border: OutlineInputBorder()),
+                onSubmitted: (_) => _busy ? null : _login(),
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: 12),
+                _errorBanner(_error!),
+              ],
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: _busy ? null : _login,
+                child: Text(_busy ? 'جارٍ الاتصال...' : 'تسجيل الدخول'),
+              ),
+              const SizedBox(height: 12),
+              const Text('يلزم حساب Supabase Auth وملف مراجع مؤهل في قاعدة بيانات UQI.',
+                textAlign: TextAlign.center),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+
+  Widget _dashboard(double width) => ListView(
+    padding: const EdgeInsets.all(18),
+    children: [
+      if (_error != null) _errorBanner(_error!),
+      if (_busy) const LinearProgressIndicator(),
+      _metrics(width),
+      const SizedBox(height: 18),
+      _gamesPanel(),
+      const SizedBox(height: 18),
+      _reviewQueue(),
+      const SizedBox(height: 28),
+    ],
+  );
+
+  Widget _metrics(double width) {
+    final items = <(String, String, IconData)>[
+      ('الألعاب', 'games', Icons.videogame_asset_outlined),
+      ('العوالم', 'worlds', Icons.public),
+      ('كل المراحل', 'stages_total', Icons.flag_outlined),
+      ('المراحل المنشورة', 'stages_published', Icons.check_circle_outline),
+      ('المراحل المخططة', 'stages_planned', Icons.pending_actions),
+      ('الأسئلة المعتمدة', 'questions_approved', Icons.verified_outlined),
+    ];
+    final columns = width < 650 ? 2 : 3;
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: items.length,
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: columns,
+        crossAxisSpacing: 10,
+        mainAxisSpacing: 10,
+        childAspectRatio: width < 650 ? 1.8 : 2.6,
+      ),
+      itemBuilder: (context, index) {
+        final item = items[index];
+        return Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(children: [
+              Icon(item.$3, size: 30),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(item.$1),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${_overview?[item.$2] ?? 0}',
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                  ],
+                ),
+              ),
+            ]),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _gamesPanel() => Card(
+    child: Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('خطة المراحل', style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 12),
+          if (_games.isEmpty)
+            const Text('لا توجد بيانات ألعاب.')
+          else
+            ..._games.map((game) {
+              final worlds = _asList(game['worlds']);
+              return ExpansionTile(
+                title: Text(game['nameAr']?.toString() ?? game['gameCode'].toString()),
+                subtitle: Text(
+                  'الهدف ${game['targetStages']} مرحلة · '
+                  'المراحل القديمة المحفوظة ${game['legacyStages']}',
+                ),
+                children: worlds.map((world) => ListTile(
+                  dense: true,
+                  title: Text('العالم ${world['worldNumber']} · ${world['title']}'),
+                  subtitle: Text(
+                    'إجمالي ${world['totalStages']} · قديم ${world['preserved']} · '
+                    'مخطط ${world['planned']} · منشور ${world['published']}',
+                  ),
+                  trailing: Text('مستوى ${world['tier']}'),
+                )).toList(),
+              );
+            }),
+        ],
+      ),
+    ),
+  );
+
+  Widget _reviewQueue() => Card(
+    child: Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('مراجعة الأسئلة', style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 12),
+          if (_queue.isEmpty)
+            const Text('لا توجد أسئلة بانتظار المراجعة ضمن صلاحياتك.')
+          else
+            ..._queue.map(_reviewCard),
+        ],
+      ),
+    ),
+  );
+
+  Widget _reviewCard(Map<String, dynamic> q) {
+    final sources = q['sources'] is List ? q['sources'] as List : const [];
+    final options = q['options'] is List ? q['options'] as List : const [];
+    final hints = q['hints'] is List ? q['hints'] as List : const [];
+    return Card(
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              Chip(label: Text(q['category']?.toString() ?? '')),
+              Chip(label: Text('الصعوبة ${q['difficulty']}/5')),
+              Chip(label: Text(q['status']?.toString() ?? '')),
+            ]),
+            Text(q['question']?.toString() ?? '',
+              style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            Text('الإجابة: ${q['correctAnswer'] ?? ''}'),
+            if (q['explanation'] != null) Text('التفسير: ${q['explanation']}'),
+            const SizedBox(height: 8),
+            const Text('الخيارات'),
+            ...options.map((o) => Text(
+              '${o['order']}. ${o['text']} ${o['isCorrect'] == true ? '✓' : ''}',
+            )),
+            const SizedBox(height: 8),
+            const Text('التلميحات'),
+            ...hints.map((h) => Text('${h['order']}. ${h['text']}')),
+            const SizedBox(height: 8),
+            const Text('المصادر'),
+            ...sources.map((s) => Text(
+              '${s['title']} · ${s['type']} · موثوقية ${s['reliability']}',
+            )),
+            const SizedBox(height: 12),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              FilledButton(
+                onPressed: _busy ? null : () => _review(q, 'approve'),
+                child: const Text('اعتماد'),
+              ),
+              OutlinedButton(
+                onPressed: _busy ? null : () => _review(q, 'request_changes'),
+                child: const Text('طلب تعديل'),
+              ),
+              FilledButton.tonal(
+                onPressed: _busy ? null : () => _review(q, 'reject'),
+                child: const Text('رفض'),
+              ),
+            ]),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _errorBanner(String text) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(12),
+    margin: const EdgeInsets.only(bottom: 12),
+    decoration: BoxDecoration(
+      color: const Color(0xFFFFEEEE),
+      borderRadius: BorderRadius.circular(10),
+    ),
+    child: Text(text, style: const TextStyle(color: Color(0xFF982D36))),
+  );
+}
