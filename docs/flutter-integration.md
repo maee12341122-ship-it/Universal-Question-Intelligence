@@ -31,6 +31,8 @@ await uqi.ensurePlayerSession();
 
 The UQI project must have Anonymous Sign-Ins enabled for this automatic guest session. Alternatively, authenticate a dedicated UQI user. This session is separate from the game's existing login.
 
+The current game wrappers save the UQI session JSON in each app's local preferences under a game-specific key and restore it on the next launch. This keeps the UQI guest identity stable on the same installation without replacing or clearing the game's own Supabase session. A local app-data reset or reinstall can still remove the anonymous identity; cross-device continuity requires linking the UQI identity to a durable sign-in method. Retryable network failures do not intentionally clear the saved session.
+
 ## Game codes
 
 - عالم العبقري: `world_alabqari`
