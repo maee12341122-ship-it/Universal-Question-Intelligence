@@ -58,6 +58,9 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
   String? _error;
   String? _notice;
   String? _lastDraftId;
+  String? _lastApprovedQuestionId;
+  String _assignmentGameCode = 'world_alabqari';
+  final _stageNumberController = TextEditingController();
   final _draftJson = TextEditingController(text: _draftTemplate);
 
   static const _draftTemplate = '''{
@@ -114,6 +117,7 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
     _email.dispose();
     _password.dispose();
     _draftJson.dispose();
+    _stageNumberController.dispose();
     super.dispose();
   }
 
@@ -294,16 +298,86 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
     if (id == null || id.isEmpty) return;
     setState(() { _busy = true; _error = null; });
     try {
-      await widget.client.rpc('uqi_review_question', params: {
+      final result = _asMap(await widget.client.rpc('uqi_review_question', params: {
         'p_question_id': id,
         'p_decision': decision,
         'p_notes': '',
-      });
+      }));
+      if (decision == 'approve' && mounted) {
+        setState(() {
+          _lastApprovedQuestionId = id;
+          _notice = result['publication']?['published'] == true
+              ? 'اعتمد السؤال. يمكنك الآن تعيينه إلى مرحلة.'
+              : 'سُجل قرار الاعتماد، لكن بوابة النشر أعادت: ${result['publication']}';
+        });
+      }
       await _loadDashboard();
     } on PostgrestException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } catch (e) {
       if (mounted) setState(() => _error = 'تعذر حفظ المراجعة: $e');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _assignApprovedQuestion() async {
+    final id = _lastApprovedQuestionId;
+    final stageNumber = int.tryParse(_stageNumberController.text.trim());
+    if (id == null || stageNumber == null || stageNumber < 1 || stageNumber > 5000) {
+      setState(() => _error = 'اختر سؤالاً معتمداً وأدخل رقم مرحلة بين 1 و5000.');
+      return;
+    }
+    setState(() { _busy = true; _error = null; _notice = null; });
+    try {
+      final result = _asMap(await widget.client.rpc(
+        'uqi_admin_assign_question_by_number',
+        params: {
+          'p_game_code': _assignmentGameCode,
+          'p_stage_number': stageNumber,
+          'p_question_id': id,
+          'p_slot_order': 1,
+        },
+      ));
+      if (mounted) {
+        setState(() => _notice =
+            'تم تعيين السؤال إلى المرحلة $stageNumber بمحرك ${result['engine']} (${result['engineMode']}).');
+      }
+      await _loadDashboard();
+    } on PostgrestException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } catch (e) {
+      if (mounted) setState(() => _error = 'تعذر تعيين السؤال: $e');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _publishAssignedStage() async {
+    final stageNumber = int.tryParse(_stageNumberController.text.trim());
+    if (stageNumber == null || stageNumber < 1 || stageNumber > 5000) {
+      setState(() => _error = 'أدخل رقم مرحلة صحيحاً.');
+      return;
+    }
+    setState(() { _busy = true; _error = null; _notice = null; });
+    try {
+      final result = _asMap(await widget.client.rpc(
+        'uqi_publish_stage_by_number',
+        params: {
+          'p_game_code': _assignmentGameCode,
+          'p_stage_number': stageNumber,
+        },
+      ));
+      if (mounted) {
+        setState(() => _notice = result['published'] == true
+            ? 'تم نشر المرحلة $stageNumber.'
+            : 'لم تُنشر المرحلة: ${result['errors']}');
+      }
+      await _loadDashboard();
+    } on PostgrestException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } catch (e) {
+      if (mounted) setState(() => _error = 'تعذر نشر المرحلة: $e');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -398,6 +472,8 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
       _metrics(width),
       const SizedBox(height: 18),
       _gamesPanel(),
+      const SizedBox(height: 18),
+      _stageAssignmentPanel(),
       const SizedBox(height: 18),
       _reviewQueue(),
       const SizedBox(height: 28),
@@ -531,6 +607,61 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
                 )).toList(),
               );
             }),
+        ],
+      ),
+    ),
+  );
+
+  Widget _stageAssignmentPanel() => Card(
+    child: Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('تعيين السؤال ونشر المرحلة', style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 6),
+          const Text('بعد اعتماد السؤال، أدخل رقم المرحلة. قاعدة البيانات تتحقق من محرك المرحلة وصعوبتها وملاءمة محتواها قبل التعيين.'),
+          const SizedBox(height: 12),
+          DropdownButtonFormField<String>(
+            value: _assignmentGameCode,
+            decoration: const InputDecoration(labelText: 'اللعبة', border: OutlineInputBorder()),
+            items: const [
+              DropdownMenuItem(value: 'world_alabqari', child: Text('عالم العبقري')),
+              DropdownMenuItem(value: 'little_genius', child: Text('العبقري الصغير')),
+            ],
+            onChanged: _busy ? null : (value) {
+              if (value != null) setState(() => _assignmentGameCode = value);
+            },
+          ),
+          const SizedBox(height: 10),
+          TextField(
+            controller: _stageNumberController,
+            keyboardType: TextInputType.number,
+            decoration: const InputDecoration(
+              labelText: 'رقم المرحلة (1–5000)',
+              border: OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 10),
+          if (_lastApprovedQuestionId != null)
+            SelectableText('السؤال المعتمد: $_lastApprovedQuestionId')
+          else
+            const Text('اعتمد سؤالاً من قائمة المراجعة أولاً.'),
+          const SizedBox(height: 10),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            FilledButton.icon(
+              onPressed: _busy || _lastApprovedQuestionId == null
+                  ? null
+                  : _assignApprovedQuestion,
+              icon: const Icon(Icons.playlist_add),
+              label: const Text('تعيين السؤال للمرحلة'),
+            ),
+            OutlinedButton.icon(
+              onPressed: _busy ? null : _publishAssignedStage,
+              icon: const Icon(Icons.publish),
+              label: const Text('فحص ونشر المرحلة'),
+            ),
+          ]),
         ],
       ),
     ),
