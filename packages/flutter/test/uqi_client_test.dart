@@ -10,13 +10,16 @@ void main() {
         'stageNumber': 1001,
         'worldNumber': 11,
         'targetDifficulty': 1,
+        'engine': 'sequence',
+        'engineMode': 'sequence',
         'status': 'published',
         'questions': [
           {
             'questionId': 'q-1',
             'ticketId': 't-1',
             'question': 'ما لون السماء في النهار؟',
-            'type': 'multiple_choice',
+            'type': 'short_answer',
+            'interactionMode': 'sequence',
             'difficulty': 1,
             'language': 'ar',
             'hintCount': 3,
@@ -33,9 +36,12 @@ void main() {
       expect(bundle.gameCode, 'little_genius');
       expect(bundle.stageNumber, 1001);
       expect(bundle.worldNumber, 11);
+      expect(bundle.engine, 'sequence');
+      expect(bundle.engineMode, 'sequence');
       expect(bundle.questions, hasLength(1));
       expect(bundle.questions.single.options.first.text, 'أزرق');
       expect(bundle.questions.single.ticketId, 't-1');
+      expect(bundle.questions.single.interactionMode, 'sequence');
       expect(bundle.questions.single.payload['illustration'], 'sky');
     });
   });
