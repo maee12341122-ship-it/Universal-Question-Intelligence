@@ -1,0 +1,261 @@
+[
+  {
+    "contentId": "PUZ-WA-0011",
+    "category": "puzzles",
+    "questionType": "multiple_choice",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "ما العدد الذي يأتي بعد 14 مباشرة؟",
+    "correctAnswer": "15",
+    "explanation": "العدد التالي بعد 14 عند العد تصاعدياً هو 15.",
+    "targetAudience": "family",
+    "ageMin": 6,
+    "ageMax": 8,
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "13",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "15",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "16",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "24",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "ابدأ بالعد من 14."
+      },
+      {
+        "order": 2,
+        "text": "تحرك خطوة واحدة إلى الأمام."
+      },
+      {
+        "order": 3,
+        "text": "العدد التالي هو 15."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "العدد التالي بعد 14 عند العد تصاعدياً هو 15.",
+        "reliabilityScore": 0.95,
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
+      "estimatedSuccessRate": 0.92
+    }
+  },
+  {
+    "contentId": "PUZ-WA-0012",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "في مكتبة 27 كتاباً. أضيفت 8 كتب ثم استعيرت 6 كتب. كم كتاباً بقي؟",
+    "correctAnswer": "29",
+    "explanation": "27 + 8 = 35، ثم 35 − 6 = 29.",
+    "targetAudience": "family",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "احسب الكتب بعد الإضافة."
+      },
+      {
+        "order": 2,
+        "text": "بعدها اطرح الكتب المستعارة."
+      },
+      {
+        "order": 3,
+        "text": "راجع العملية بالترتيب."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "27 + 8 = 35، ثم 35 − 6 = 29.",
+        "reliabilityScore": 0.95,
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
+      "estimatedSuccessRate": 0.78
+    }
+  },
+  {
+    "contentId": "PUZ-WA-0013",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 3,
+    "language": "ar",
+    "questionText": "ثلاثة أعداد متتالية مجموعها  thirty-six. ما العدد الأوسط؟",
+    "correctAnswer": "12",
+    "explanation": "في ثلاثة أعداد متتالية يكون العدد الأوسط هو المتوسط؛ 36 ÷ 3 = 12، والأعداد هي 11 و12 و13.",
+    "targetAudience": "family",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "الأعداد متتالية بفارق واحد."
+      },
+      {
+        "order": 2,
+        "text": "العدد الأوسط يساوي المتوسط."
+      },
+      {
+        "order": 3,
+        "text": "اقسم المجموع على 3."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "في ثلاثة أعداد متتالية يكون العدد الأوسط هو المتوسط؛ 36 ÷ 3 = 12، والأعداد هي 11 و12 و13.",
+        "reliabilityScore": 0.95,
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
+      "estimatedSuccessRate": 0.65
+    }
+  },
+  {
+    "contentId": "PUZ-WA-0014",
+    "category": "puzzles",
+    "questionType": "multiple_choice",
+    "difficulty": 4,
+    "language": "ar",
+    "questionText": "في مسابقة، حصل فريق على ضعف نقاط الفريق الثاني. حصل الفريقان معاً على 36 نقطة. كم نقطة حصل الفريق صاحب النقاط الأقل؟",
+    "correctAnswer": "12",
+    "explanation": "إذا كانت نقاط الأقل x فالأعلى 2x؛ إذن 3x=36، وبالتالي x=12.",
+    "targetAudience": "family",
+    "ageMin": 12,
+    "ageMax": 14,
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "9",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "12",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "18",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "24",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "عبّر عن نقاط الفريق الأقل بالرمز x."
+      },
+      {
+        "order": 2,
+        "text": "الفريق الآخر لديه 2x."
+      },
+      {
+        "order": 3,
+        "text": "اجمعهما واجعل الناتج 36."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "إذا كانت نقاط الأقل x فالأعلى 2x؛ إذن 3x=36، وبالتالي x=12.",
+        "reliabilityScore": 0.95,
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 3,
+      "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
+      "estimatedSuccessRate": 0.48
+    }
+  },
+  {
+    "contentId": "PUZ-WA-0015",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 5,
+    "language": "ar",
+    "questionText": "ثلاثة أعداد صحيحة موجبة مختلفة مجموعها 12. إذا كان حاصل ضربها أكبر ما يمكن، فما الأعداد؟",
+    "correctAnswer": "3، 4، 5",
+    "explanation": "لزيادة حاصل الضرب مع ثبات المجموع نختار أعداداً متقاربة قدر الإمكان؛ الأعداد الصحيحة المختلفة الأقرب إلى بعضها التي مجموعها 12 هي 3 و4 و5، وحاصل ضربها 60.",
+    "targetAudience": "family",
+    "ageMin": 12,
+    "ageMax": 14,
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "الأعداد المتباعدة تقلل حاصل الضرب عادةً عند ثبات المجموع."
+      },
+      {
+        "order": 2,
+        "text": "ابدأ بأعداد متقاربة ومختلفة."
+      },
+      {
+        "order": 3,
+        "text": "تحقق من مجموع 3 و4 و5 وقارن بالتوزيعات الأبعد."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "لزيادة حاصل الضرب مع ثبات المجموع نختار أعداداً متقاربة قدر الإمكان؛ الأعداد الصحيحة المختلفة الأقرب إلى بعضها التي مجموعها 12 هي 3 و4 و5، وحاصل ضربها 60.",
+        "reliabilityScore": 0.95,
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 4,
+      "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
+      "estimatedSuccessRate": 0.28
+    }
+  }
+]
