@@ -34,6 +34,7 @@
 (() => {
  const $=id=>document.getElementById(id),s={accessToken:null,user:null};
  const api=()=>$('api').value.trim().replace(/\/$/,'');
+ if(location.protocol!=='file:') $('api').value=location.origin;
  const sb=()=>$('sb').value.trim().replace(/\/$/,'');
  const setStatus=(m,t='')=>{$('status').textContent=m;$('status').className='status '+t;};
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
