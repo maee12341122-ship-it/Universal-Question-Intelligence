@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'question_batch_input.dart';
+
 const uqiSupabaseUrl = String.fromEnvironment(
   'UQI_SUPABASE_URL',
   defaultValue: 'https://tvcxlktwbfcprbiyvink.supabase.co',
@@ -182,7 +184,7 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
   Future<void> _createDraft() async {
     setState(() { _busy = true; _error = null; _notice = null; });
     try {
-      final decoded = jsonDecode(_draftJson.text);
+      final decoded = parseQuestionDraftInput(_draftJson.text);
       if (decoded is List) {
         final result = _asMap(await widget.client.rpc(
           'uqi_admin_create_question_batch',
