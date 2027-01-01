@@ -167,6 +167,23 @@ List<String> validateQuestionDraftInput(Object decoded) {
           if (!validItems(left) || !validItems(right) ||
               (left is List && right is List && left.length != right.length)) {
             errors.add('${prefix}نمط المطابقة يتطلب قائمتين متساويتين بعناصر ومعرفات فريدة.');
+          } else {
+            final leftIds = (left as List).map((item) => item['id'].toString()).toSet();
+            final rightIds = (right as List).map((item) => item['id'].toString()).toSet();
+            final pairs = q['correctAnswer'].toString().split(',')
+                .map((pair) => pair.split('=')).toList();
+            final answerLeft = pairs.where((pair) => pair.length == 2)
+                .map((pair) => pair[0].trim()).toSet();
+            final answerRight = pairs.where((pair) => pair.length == 2)
+                .map((pair) => pair[1].trim()).toSet();
+            if (pairs.length != leftIds.length ||
+                pairs.any((pair) => pair.length != 2) ||
+                answerLeft.length != leftIds.length ||
+                answerRight.length != rightIds.length ||
+                !answerLeft.containsAll(leftIds) ||
+                !answerRight.containsAll(rightIds)) {
+              errors.add('${prefix}الإجابة المعيارية للمطابقة يجب أن تربط كل معرف أيسر بمعرف أيمن مرة واحدة.');
+            }
           }
         } else if (interaction == 'sequence' || interaction == 'word_order') {
           final items = questionPayload['items'];
@@ -179,6 +196,15 @@ List<String> validateQuestionDraftInput(Object decoded) {
                 (item['text']?.toString().trim().isEmpty ?? true) ||
                 !ids.add(item['id'].toString()))) {
               errors.add('${prefix}عناصر الترتيب يجب أن تملك معرفات ونصوصاً فريدة.');
+            } else {
+              final expected = ids;
+              final ordered = q['correctAnswer'].toString().split(',')
+                  .map((id) => id.trim()).toList();
+              if (ordered.length != expected.length ||
+                  ordered.toSet().length != expected.length ||
+                  !ordered.toSet().containsAll(expected)) {
+                errors.add('${prefix}الإجابة المعيارية للترتيب يجب أن تكون تسلسلاً كاملاً لمعرفات العناصر.');
+              }
             }
           }
         } else if (interaction != null &&
