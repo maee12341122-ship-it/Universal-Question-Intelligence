@@ -9,7 +9,7 @@ UQI is a **Flutter/Dart + Supabase** content and stage platform. It has no Node.
 | عالم العبقري | `world_alabqari` | 1,000 | 5,000 | 50 worlds × 100 stages |
 | العبقري الصغير | `little_genius` | 1,000 | 5,000 | 50 worlds × 100 stages |
 
-The Supabase project currently contains 10,000 stage-plan records: 1,000 legacy-preserved slots and 4,000 planned slots per game. The 4,000 new slots are **not playable or published yet**; each must be filled with approved, non-duplicate, age-appropriate questions before the stage can be published. Each game has 50 named worlds and five world-difficulty tiers. «عالم العبقري» uses its 17 active LUGHZ puzzle engines; «العبقري الصغير» uses its 11 engines. Each game's engine sequence rotates without adjacent repeats. Existing player progress and game-specific coins/XP remain in each game's own database.
+The Supabase project currently contains 10,000 stage-plan records: 1,000 legacy-preserved slots and 4,000 planned slots per game. The 4,000 new slots are **not playable or published yet**; each must be filled with approved, non-duplicate, age-appropriate questions before the stage can be published. Legacy mapping follows each existing game: «عالم العبقري» keeps its first 20 worlds × 50 existing stages, then adds 50 new slots to those worlds and 30 new worlds × 100; «العبقري الصغير» keeps its 10 worlds × 100 existing stages, then adds 40 new worlds × 100. Each game has 50 named worlds and five world-difficulty tiers. «عالم العبقري» uses its 17 active LUGHZ puzzle engines; «العبقري الصغير» uses its 11 engines. Each game's engine sequence rotates without adjacent repeats. Existing player progress and game-specific coins/XP remain in each game's own database.
 
 ## Live Supabase project
 
