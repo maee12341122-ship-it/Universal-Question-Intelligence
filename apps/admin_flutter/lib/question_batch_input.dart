@@ -122,10 +122,15 @@ List<String> validateQuestionDraftInput(Object decoded) {
           errors.add('${prefix}صيغة المصدر غير صحيحة.');
           continue;
         }
+        final originalProof = q['category'] == 'puzzles' &&
+            source['type'] == 'other' &&
+            source['publisher'] == 'UQI Original Content' &&
+            (source['evidenceExcerpt']?.toString().trim().length ?? 0) >= 20;
         final uri = Uri.tryParse(source['url']?.toString() ?? '');
-        if (uri == null || uri.scheme != 'https' || uri.host.isEmpty ||
-            uri.host == 'example.org' || uri.host.endsWith('.example.org')) {
-          errors.add('${prefix}رابط المصدر يجب أن يكون HTTPS حقيقياً وليس رابطاً تجريبياً.');
+        if (!originalProof &&
+            (uri == null || uri.scheme != 'https' || uri.host.isEmpty ||
+                uri.host == 'example.org' || uri.host.endsWith('.example.org'))) {
+          errors.add('${prefix}رابط المصدر يجب أن يكون HTTPS حقيقياً، أو برهاناً أصلياً موثقاً للغز.');
         }
         if ((source['title']?.toString().trim().isEmpty ?? true) ||
             (source['publisher']?.toString().trim().isEmpty ?? true) ||
