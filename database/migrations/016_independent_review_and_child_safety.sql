@@ -41,7 +41,7 @@ begin
 
   select * into v_question from uqi.questions where id=p_question_id for update;
   if not found then raise exception 'question_not_found'; end if;
-  if v_question.target_audience <> 'children' then raise exception 'child_safety_review_not_applicable'; end if;
+  if v_question.target_audience not in ('children','family') then raise exception 'child_safety_review_not_applicable'; end if;
 
   select expertise_categories into v_expertise
   from uqi.reviewer_profiles
@@ -139,7 +139,7 @@ begin
     raise exception 'reviewer_not_qualified_for_category';
   end if;
 
-  if v_question.target_audience='children' and p_verdict='pass' then
+  if v_question.target_audience in ('children','family') and p_verdict='pass' then
     if v_question.content_safety_status<>'approved' or not exists (
       select 1 from uqi.question_safety_reviews s
       where s.question_id=p_question_id and s.decision='approve'
