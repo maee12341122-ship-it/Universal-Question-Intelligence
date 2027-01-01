@@ -70,3 +70,12 @@ Hint order is enforced by Postgres and associated with the player's short-lived 
 ## 12. Publishing and invalidation
 
 A stage stays planned/draft until it has the required number of approved, unexpired question assignments. Direct publication is only through the database publish gate. If a question is edited, unapproved, expires, or loses child-safety approval, dependent published stages are moved back to review and are no longer served.
+
+
+## Authoring and independent verification
+
+The Flutter Web reviewer console can create a single question draft or import a JSON batch of up to 50. Import creates drafts only; it does not publish. Before a draft can enter the review queue, deterministic checks require the correct answer, four distinct MCQ choices with one correct choice, three distinct hints, traceable evidence, a reliability score of at least 0.65, and a difficulty assessment that fits the rubric. Potential duplicates are flagged for review.
+
+A qualified reviewer records an independent verification result (pass/fail/uncertain) with findings. Passing verification requires at least 0.90 confidence. If verification is manual, the person who performed it cannot be the person who approves the question. A separate qualified reviewer must approve. AI confidence is not proof and the current Flutter/Supabase-only setup does not run a model provider inside the mobile client.
+
+For child-targeted questions, a qualified child-safety reviewer must approve the safety status. The younger game only accepts child/family content marked safety-approved and not sensitive. Never treat an example source URL in the JSON template as evidence; replace it with a real source and a meaningful excerpt.
