@@ -1,213 +1,273 @@
-import 'dart:convert';
-import 'package:http/http.dart' as http;
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Thin client for UQI. The game key is an app identifier, not a secret:
-/// any value shipped in an APK/IPA can be extracted.
+/// Direct Flutter ↔ Supabase client. No Node API or service-role key is used.
 class UqiClient {
-  UqiClient({
-    required String apiBaseUrl,
-    required this.gameApiKey,
-    http.Client? client,
-  })  : _base = Uri.parse(apiBaseUrl.endsWith('/') ? apiBaseUrl : '$apiBaseUrl/'),
-        _client = client ?? http.Client(),
-        _ownsClient = client == null;
+  UqiClient({required this.supabase});
 
-  final Uri _base;
-  final String gameApiKey;
-  final http.Client _client;
-  final bool _ownsClient;
+  final SupabaseClient supabase;
 
-  Map<String, String> get _headers => {
-        'accept': 'application/json',
-        'content-type': 'application/json',
-        'x-uqi-game-key': gameApiKey,
-      };
-
-  Future<UqiQuestionPage> fetchQuestions({
-    String? category,
-    int? difficulty,
-    String language = 'ar',
-    int limit = 10,
-    int offset = 0,
-  }) async {
-    if (difficulty != null && (difficulty < 1 || difficulty > 5)) {
-      throw ArgumentError.value(difficulty, 'difficulty', 'Must be 1..5');
+  /// Use the same UQI Auth project for a short-lived anonymous player identity
+  /// when the game does not sign the player into UQI directly.
+  Future<void> ensurePlayerSession({bool allowAnonymous = true}) async {
+    if (supabase.auth.currentUser != null) return;
+    if (!allowAnonymous) {
+      throw const UqiException('authentication_required');
     }
-    if (limit < 1 || limit > 50 || offset < 0) {
-      throw ArgumentError('Invalid pagination values.');
+    await supabase.auth.signInAnonymously();
+    if (supabase.auth.currentUser == null) {
+      throw const UqiException('anonymous_auth_not_enabled');
     }
-    final query = <String, String>{
-      'language': language,
-      'limit': '$limit',
-      'offset': '$offset',
-      if (category != null) 'category': category,
-      if (difficulty != null) 'difficulty': '$difficulty',
-    };
-    final uri = _base.resolve('api/v1/questions').replace(queryParameters: query);
-    final response = await _client
-        .get(uri, headers: _headers)
-        .timeout(const Duration(seconds: 15));
-    final data = _decode(response);
-    final rows = (data['data'] as List<dynamic>? ?? const []);
-    return UqiQuestionPage(
-      questions: rows
-          .map((row) => UqiQuestion.fromJson(row as Map<String, dynamic>))
-          .toList(growable: false),
-      nextOffset: (data['page'] as Map<String, dynamic>?)?['nextOffset'] as int?,
-    );
   }
 
-  /// The ticket returned with the question can be used once and expires after
-  /// ten minutes. Never replace it with a client-supplied question ID.
-  Future<UqiAnswerResult> checkAnswer({
-    required String ticket,
+  Future<UqiStageBundle> getStage({
+    required String gameCode,
+    required int stageNumber,
+    String language = 'ar',
+  }) async {
+    _validateGameCode(gameCode);
+    if (stageNumber < 1 || stageNumber > 5000) {
+      throw RangeError.range(stageNumber, 1, 5000, 'stageNumber');
+    }
+    _validateLanguage(language);
+    await ensurePlayerSession();
+
+    final response = await supabase.rpc(
+      'uqi_get_stage_bundle',
+      params: {
+        'p_game_code': gameCode,
+        'p_stage_number': stageNumber,
+        'p_language': language,
+      },
+    );
+    return UqiStageBundle.fromJson(_map(response));
+  }
+
+  Future<UqiAnswerResult> submitAnswer({
+    required String ticketId,
     String? answer,
     int? optionOrder,
-    int hintUsed = 0,
     int? responseMs,
   }) async {
-    if (ticket.isEmpty) throw ArgumentError.value(ticket, 'ticket');
-    if (answer == null && optionOrder == null) {
-      throw ArgumentError('Supply answer or optionOrder.');
+    if (ticketId.isEmpty) throw ArgumentError.value(ticketId, 'ticketId');
+    if ((answer == null || answer.trim().isEmpty) && optionOrder == null) {
+      throw ArgumentError('Supply either answer or optionOrder.');
     }
-    final response = await _client
-        .post(
-          _base.resolve('api/v1/answers/check'),
-          headers: _headers,
-          body: jsonEncode({
-            'ticket': ticket,
-            if (answer != null) 'answer': answer,
-            if (optionOrder != null) 'optionOrder': optionOrder,
-            'hintUsed': hintUsed,
-            if (responseMs != null) 'responseMs': responseMs,
-          }),
-        )
-        .timeout(const Duration(seconds: 15));
-    final data = _decode(response);
-    return UqiAnswerResult.fromJson(data);
+    if (optionOrder != null && (optionOrder < 1 || optionOrder > 4)) {
+      throw RangeError.range(optionOrder, 1, 4, 'optionOrder');
+    }
+    if (responseMs != null && (responseMs < 0 || responseMs > 3600000)) {
+      throw RangeError.range(responseMs, 0, 3600000, 'responseMs');
+    }
+    await ensurePlayerSession();
+
+    final response = await supabase.rpc(
+      'uqi_submit_stage_answer',
+      params: {
+        'p_ticket_id': ticketId,
+        'p_answer': answer,
+        'p_option_order': optionOrder,
+        'p_response_ms': responseMs,
+      },
+    );
+    return UqiAnswerResult.fromJson(_map(response));
   }
 
-  Map<String, dynamic> _decode(http.Response response) {
-    dynamic decoded;
-    try {
-      decoded = jsonDecode(utf8.decode(response.bodyBytes));
-    } catch (_) {
-      throw UqiApiException(response.statusCode, 'invalid_server_response');
+  /// Hints are progressive: request 1, then 2, then 3.
+  /// Current database defaults are free. If a game's policy is later changed
+  /// to coins or ads, the game must debit/verify that in its own Supabase
+  /// transaction before showing the hint.
+  Future<UqiHintResult> getHint({
+    required String ticketId,
+    required int hintOrder,
+  }) async {
+    if (ticketId.isEmpty) throw ArgumentError.value(ticketId, 'ticketId');
+    if (hintOrder < 1 || hintOrder > 3) {
+      throw RangeError.range(hintOrder, 1, 3, 'hintOrder');
     }
-    if (response.statusCode < 200 || response.statusCode >= 300) {
-      final code = decoded is Map ? decoded['error']?.toString() : null;
-      throw UqiApiException(response.statusCode, code ?? 'request_failed');
-    }
-    if (decoded is! Map<String, dynamic>) {
-      throw UqiApiException(response.statusCode, 'unexpected_response_shape');
-    }
-    return decoded;
+    await ensurePlayerSession();
+    final response = await supabase.rpc(
+      'uqi_get_question_hint',
+      params: {
+        'p_ticket_id': ticketId,
+        'p_hint_order': hintOrder,
+      },
+    );
+    return UqiHintResult.fromJson(_map(response));
   }
 
-  void close() {
-    if (_ownsClient) _client.close();
+  static void _validateGameCode(String value) {
+    const allowed = {'world_alabqari', 'little_genius'};
+    if (!allowed.contains(value)) {
+      throw ArgumentError.value(value, 'gameCode', 'Unsupported UQI game');
+    }
+  }
+
+  static void _validateLanguage(String value) {
+    if (value != 'ar' && value != 'en') {
+      throw ArgumentError.value(value, 'language', 'Only ar/en are supported');
+    }
+  }
+
+  static Map<String, dynamic> _map(Object? value) {
+    if (value is Map<String, dynamic>) return value;
+    if (value is Map) return Map<String, dynamic>.from(value);
+    throw const UqiException('invalid_server_response');
   }
 }
 
-class UqiQuestionPage {
-  const UqiQuestionPage({required this.questions, this.nextOffset});
+class UqiStageBundle {
+  const UqiStageBundle({
+    required this.gameCode,
+    required this.stageNumber,
+    required this.worldNumber,
+    required this.status,
+    required this.questions,
+    this.targetDifficulty,
+  });
+
+  final String gameCode;
+  final int stageNumber;
+  final int worldNumber;
+  final int? targetDifficulty;
+  final String status;
   final List<UqiQuestion> questions;
-  final int? nextOffset;
+
+  factory UqiStageBundle.fromJson(Map<String, dynamic> json) {
+    final rawQuestions = json['questions'];
+    final rows = rawQuestions is List ? rawQuestions : const [];
+    return UqiStageBundle(
+      gameCode: json['gameCode'] as String? ?? '',
+      stageNumber: (json['stageNumber'] as num?)?.toInt() ?? 0,
+      worldNumber: (json['worldNumber'] as num?)?.toInt() ?? 0,
+      targetDifficulty: (json['targetDifficulty'] as num?)?.toInt(),
+      status: json['status'] as String? ?? '',
+      questions: rows
+          .whereType<Map>()
+          .map((row) => UqiQuestion.fromJson(Map<String, dynamic>.from(row)))
+          .toList(growable: false),
+    );
+  }
 }
 
 class UqiQuestion {
   const UqiQuestion({
-    required this.id,
-    required this.category,
+    required this.questionId,
+    required this.ticketId,
+    required this.question,
     required this.type,
     required this.difficulty,
     required this.language,
-    required this.question,
-    required this.ticket,
-    required this.ticketExpiresAt,
     required this.options,
-    required this.hints,
-    this.asOf,
+    required this.hintCount,
+    required this.maxAttempts,
+    this.payload = const {},
   });
 
-  final String id;
-  final String category;
+  final String questionId;
+  final String ticketId;
+  final String question;
   final String type;
   final int difficulty;
   final String language;
-  final String question;
-  final String ticket;
-  final String ticketExpiresAt;
-  final String? asOf;
-  final List<UqiQuestionOption> options;
-  final List<UqiQuestionHint> hints;
+  final List<UqiOption> options;
+  final int hintCount;
+  final int maxAttempts;
+  final Map<String, dynamic> payload;
 
-  factory UqiQuestion.fromJson(Map<String, dynamic> json) => UqiQuestion(
-        id: json['id'] as String,
-        category: json['category'] as String? ?? '',
-        type: json['type'] as String? ?? '',
-        difficulty: (json['difficulty'] as num).toInt(),
-        language: json['language'] as String? ?? 'ar',
-        question: json['question'] as String? ?? '',
-        ticket: json['ticket'] as String,
-        ticketExpiresAt: json['ticketExpiresAt'] as String,
-        asOf: json['asOf'] as String?,
-        options: (json['options'] as List<dynamic>? ?? const [])
-            .map((item) => UqiQuestionOption.fromJson(item as Map<String, dynamic>))
-            .toList(growable: false),
-        hints: (json['hints'] as List<dynamic>? ?? const [])
-            .map((item) => UqiQuestionHint.fromJson(item as Map<String, dynamic>))
-            .toList(growable: false),
-      );
+  factory UqiQuestion.fromJson(Map<String, dynamic> json) {
+    final rawOptions = json['options'];
+    final rawPayload = json['payload'];
+    return UqiQuestion(
+      questionId: json['questionId'] as String? ?? '',
+      ticketId: json['ticketId'] as String? ?? '',
+      question: json['question'] as String? ?? '',
+      type: json['type'] as String? ?? '',
+      difficulty: (json['difficulty'] as num?)?.toInt() ?? 1,
+      language: json['language'] as String? ?? 'ar',
+      options: (rawOptions is List ? rawOptions : const [])
+          .whereType<Map>()
+          .map((row) => UqiOption.fromJson(Map<String, dynamic>.from(row)))
+          .toList(growable: false),
+      hintCount: (json['hintCount'] as num?)?.toInt() ?? 0,
+      maxAttempts: (json['maxAttempts'] as num?)?.toInt() ?? 3,
+      payload: rawPayload is Map
+          ? Map<String, dynamic>.from(rawPayload)
+          : const {},
+    );
+  }
 }
 
-class UqiQuestionOption {
-  const UqiQuestionOption({required this.order, required this.text});
+class UqiOption {
+  const UqiOption({required this.order, required this.text});
+
   final int order;
   final String text;
 
-  factory UqiQuestionOption.fromJson(Map<String, dynamic> json) =>
-      UqiQuestionOption(
-        order: (json['order'] as num).toInt(),
-        text: json['text'] as String? ?? '',
-      );
-}
-
-class UqiQuestionHint {
-  const UqiQuestionHint({required this.order, required this.text});
-  final int order;
-  final String text;
-
-  factory UqiQuestionHint.fromJson(Map<String, dynamic> json) =>
-      UqiQuestionHint(
-        order: (json['order'] as num).toInt(),
+  factory UqiOption.fromJson(Map<String, dynamic> json) => UqiOption(
+        order: (json['order'] as num?)?.toInt() ?? 0,
         text: json['text'] as String? ?? '',
       );
 }
 
 class UqiAnswerResult {
   const UqiAnswerResult({
-    required this.questionId,
-    required this.isCorrect,
+    required this.correct,
+    required this.attemptsUsed,
+    required this.attemptsRemaining,
+    required this.completed,
     this.explanation,
   });
-  final String questionId;
-  final bool isCorrect;
+
+  final bool correct;
+  final int attemptsUsed;
+  final int attemptsRemaining;
+  final bool completed;
   final String? explanation;
 
   factory UqiAnswerResult.fromJson(Map<String, dynamic> json) =>
       UqiAnswerResult(
-        questionId: json['questionId'] as String,
-        isCorrect: json['isCorrect'] as bool,
+        correct: json['correct'] == true,
+        attemptsUsed: (json['attemptsUsed'] as num?)?.toInt() ?? 0,
+        attemptsRemaining:
+            (json['attemptsRemaining'] as num?)?.toInt() ?? 0,
+        completed: json['completed'] == true,
         explanation: json['explanation'] as String?,
       );
 }
 
-class UqiApiException implements Exception {
-  const UqiApiException(this.statusCode, this.code);
-  final int statusCode;
+class UqiHintResult {
+  const UqiHintResult({
+    required this.hintOrder,
+    required this.hintText,
+    required this.billingMode,
+    required this.coinCost,
+    this.payload = const {},
+  });
+
+  final int hintOrder;
+  final String hintText;
+  final String billingMode;
+  final int coinCost;
+  final Map<String, dynamic> payload;
+
+  factory UqiHintResult.fromJson(Map<String, dynamic> json) {
+    final rawPayload = json['hintPayload'];
+    return UqiHintResult(
+      hintOrder: (json['hintOrder'] as num?)?.toInt() ?? 0,
+      hintText: json['hintText'] as String? ?? '',
+      billingMode: json['billingMode'] as String? ?? 'free',
+      coinCost: (json['coinCost'] as num?)?.toInt() ?? 0,
+      payload: rawPayload is Map
+          ? Map<String, dynamic>.from(rawPayload)
+          : const {},
+    );
+  }
+}
+
+class UqiException implements Exception {
+  const UqiException(this.code);
   final String code;
 
   @override
-  String toString() => 'UqiApiException($statusCode, $code)';
+  String toString() => 'UqiException($code)';
 }
