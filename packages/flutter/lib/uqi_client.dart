@@ -19,6 +19,41 @@ class UqiClient {
     }
   }
 
+  Future<List<UqiWorldSummary>> getWorlds({
+    required String gameCode,
+  }) async {
+    _validateGameCode(gameCode);
+    await ensurePlayerSession();
+    final response = await supabase.rpc(
+      'uqi_get_game_worlds',
+      params: {'p_game_code': gameCode},
+    );
+    return _list(response)
+        .map(UqiWorldSummary.fromJson)
+        .toList(growable: false);
+  }
+
+  Future<List<UqiStageSummary>> getWorldStages({
+    required String gameCode,
+    required int worldNumber,
+  }) async {
+    _validateGameCode(gameCode);
+    if (worldNumber < 1 || worldNumber > 50) {
+      throw RangeError.range(worldNumber, 1, 50, 'worldNumber');
+    }
+    await ensurePlayerSession();
+    final response = await supabase.rpc(
+      'uqi_get_world_stages',
+      params: {
+        'p_game_code': gameCode,
+        'p_world_number': worldNumber,
+      },
+    );
+    return _list(response)
+        .map(UqiStageSummary.fromJson)
+        .toList(growable: false);
+  }
+
   Future<UqiStageBundle> getStage({
     required String gameCode,
     required int stageNumber,
@@ -113,11 +148,92 @@ class UqiClient {
     }
   }
 
+  static List<Map<String, dynamic>> _list(Object? value) {
+    if (value is! List) {
+      throw const UqiException('invalid_server_response');
+    }
+    return value
+        .whereType<Map>()
+        .map((row) => Map<String, dynamic>.from(row))
+        .toList(growable: false);
+  }
+
   static Map<String, dynamic> _map(Object? value) {
     if (value is Map<String, dynamic>) return value;
     if (value is Map) return Map<String, dynamic>.from(value);
     throw const UqiException('invalid_server_response');
   }
+}
+
+class UqiWorldSummary {
+  const UqiWorldSummary({
+    required this.worldNumber,
+    required this.titleAr,
+    required this.titleEn,
+    required this.themeCode,
+    required this.difficultyTier,
+    required this.totalStages,
+    required this.publishedStages,
+  });
+
+  final int worldNumber;
+  final String titleAr;
+  final String titleEn;
+  final String themeCode;
+  final int difficultyTier;
+  final int totalStages;
+  final int publishedStages;
+
+  factory UqiWorldSummary.fromJson(Map<String, dynamic> json) =>
+      UqiWorldSummary(
+        worldNumber: (json['worldNumber'] as num?)?.toInt() ?? 0,
+        titleAr: json['titleAr'] as String? ?? '',
+        titleEn: json['titleEn'] as String? ?? '',
+        themeCode: json['themeCode'] as String? ?? '',
+        difficultyTier: (json['difficultyTier'] as num?)?.toInt() ?? 1,
+        totalStages: (json['totalStages'] as num?)?.toInt() ?? 0,
+        publishedStages: (json['publishedStages'] as num?)?.toInt() ?? 0,
+      );
+}
+
+class UqiStageSummary {
+  const UqiStageSummary({
+    required this.stageNumber,
+    required this.stageInWorld,
+    required this.status,
+    required this.difficultyTier,
+    required this.engine,
+    required this.engineMode,
+    required this.language,
+    required this.requiredQuestions,
+    this.difficulty,
+  });
+
+  final int stageNumber;
+  final int stageInWorld;
+  final String status;
+  final int? difficulty;
+  final int difficultyTier;
+  final String? engine;
+  final String? engineMode;
+  final String language;
+  final int requiredQuestions;
+
+  bool get isPlayable => status == 'published';
+
+  factory UqiStageSummary.fromJson(Map<String, dynamic> json) =>
+      UqiStageSummary(
+        stageNumber: (json['stageNumber'] as num?)?.toInt() ?? 0,
+        stageInWorld: (json['stageInWorld'] as num?)?.toInt() ?? 0,
+        status: json['status'] as String? ?? 'planned',
+        difficulty: (json['difficulty'] as num?)?.toInt(),
+        difficultyTier: (json['difficultyTier'] as num?)?.toInt() ?? 1,
+        engine: json['engine'] as String?,
+        engineMode: json['engineMode'] as String?,
+        language: json['language'] as String? ?? 'ar',
+        requiredQuestions:
+            (json['requiredQuestions'] as num?)?.toInt() ?? 1,
+      );
 }
 
 class UqiStageBundle {
