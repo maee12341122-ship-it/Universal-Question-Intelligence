@@ -301,6 +301,7 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
                     labelText: 'ملاحظات المراجع (20 حرفاً على الأقل)',
                     border: OutlineInputBorder(),
                   ),
+                  onChanged: (_) => setDialogState(() {}),
                 ),
               ],
             ),
