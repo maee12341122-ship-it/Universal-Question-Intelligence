@@ -714,10 +714,38 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
             const Text('التلميحات'),
             ...hints.map((h) => Text('${h['order']}. ${h['text']}')),
             const SizedBox(height: 8),
-            const Text('المصادر'),
-            ...sources.map((s) => Text(
-              '${s['title']} · ${s['type']} · موثوقية ${s['reliability']}',
+            const Text('المصادر والأدلة'),
+            ...sources.map((s) => Padding(
+              padding: const EdgeInsets.symmetric(vertical: 5),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('${s['title']} · ${s['publisher'] ?? ''} · ${s['type']}'),
+                  if ((s['url']?.toString() ?? '').isNotEmpty)
+                    SelectableText(s['url'].toString()),
+                  if ((s['excerpt']?.toString() ?? '').isNotEmpty)
+                    Text('الدليل: ${s['excerpt']}'),
+                  Text('درجة الموثوقية: ${s['reliability']} · ${s['reliabilityNote'] ?? ''}'),
+                ],
+              ),
             )),
+            if (q['difficultyAssessment'] is Map) ...[
+              const SizedBox(height: 8),
+              const Text('تقييم الصعوبة'),
+              Text(
+                'خطوات التفكير: ${q['difficultyAssessment']['steps']} · '
+                'نسبة النجاح المتوقعة: ${q['difficultyAssessment']['estimatedSuccess']} · '
+                '${q['difficultyAssessment']['rationale']}',
+              ),
+            ],
+            if (q['verification'] is List) ...[
+              const SizedBox(height: 8),
+              const Text('سجل التحقق'),
+              ...((q['verification'] as List).map((v) => Text(
+                '${v['verifier'] ?? 'نظام التحقق'} · ${v['verdict']} · '
+                'الثقة ${v['confidence']} · ${v['checkedAt']}',
+              ))),
+            ],
             const SizedBox(height: 12),
             Wrap(spacing: 8, runSpacing: 8, children: [
               OutlinedButton.icon(
