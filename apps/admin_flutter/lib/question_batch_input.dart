@@ -17,3 +17,123 @@ Object parseQuestionDraftInput(String source) {
   }
   throw const FormatException('يجب إدخال كائن سؤال أو مصفوفة أسئلة.');
 }
+
+/// Structural preflight only. It never claims that a source or answer is true;
+/// human domain and child-safety review remain mandatory.
+List<String> validateQuestionDraftInput(Object decoded) {
+  final questions = decoded is List
+      ? decoded.cast<Map<String, dynamic>>()
+      : <Map<String, dynamic>>[Map<String, dynamic>.from(decoded as Map)];
+  final errors = <String>[];
+  const categories = {'culture', 'islamic', 'football', 'puzzles', 'science'};
+  const types = {
+    'multiple_choice',
+    'true_false',
+    'short_answer',
+    'logic_puzzle',
+  };
+  const audiences = {'children', 'family', 'general'};
+  const sourceTypes = {'official', 'academic', 'primary_text', 'reference', 'other'};
+
+  for (var i = 0; i < questions.length; i++) {
+    final q = questions[i];
+    final prefix = 'السؤال ${i + 1}: ';
+    if (!categories.contains(q['category'])) {
+      errors.add('${prefix}الفئة غير معروفة.');
+    }
+    if (!types.contains(q['questionType'])) {
+      errors.add('${prefix}نوع السؤال غير مدعوم.');
+    }
+    final difficulty = q['difficulty'];
+    if (difficulty is! num || difficulty % 1 != 0 || difficulty < 1 || difficulty > 5) {
+      errors.add('${prefix}الصعوبة يجب أن تكون من 1 إلى 5.');
+    }
+    if ((q['language'] ?? 'ar') != 'ar' && q['language'] != 'en') {
+      errors.add('${prefix}اللغة يجب أن تكون ar أو en.');
+    }
+    if ((q['questionText']?.toString().trim().length ?? 0) < 8) {
+      errors.add('${prefix}نص السؤال قصير أو مفقود.');
+    }
+    if ((q['correctAnswer']?.toString().trim().length ?? 0) < 1) {
+      errors.add('${prefix}الإجابة المعيارية مفقودة.');
+    }
+    if ((q['explanation']?.toString().trim().length ?? 0) < 15) {
+      errors.add('${prefix}الشرح قصير؛ أضف سبب صحة الإجابة.');
+    }
+    if (!audiences.contains(q['targetAudience'])) {
+      errors.add('${prefix}حدد الجمهور: children أو family أو general.');
+    }
+    if (q['contentSafetyStatus'] != 'unreviewed') {
+      errors.add('${prefix}يجب أن تبقى حالة السلامة unreviewed حتى يراجعها مختص.');
+    }
+
+    final hints = q['hints'];
+    if (hints is! List || hints.length != 3) {
+      errors.add('${prefix}يلزم ثلاثة تلميحات متدرجة.');
+    } else {
+      final texts = hints.map((h) => h is Map ? h['text']?.toString().trim() ?? '' : '').toList();
+      if (texts.any((t) => t.isEmpty || t.length > 240) ||
+          texts.map((t) => t.toLowerCase()).toSet().length != 3) {
+        errors.add('${prefix}التلميحات الثلاثة يجب أن تكون فريدة وغير فارغة وأقل من 240 حرفاً.');
+      }
+    }
+
+    if (q['questionType'] == 'multiple_choice') {
+      final options = q['options'];
+      if (options is! List || options.length != 4) {
+        errors.add('${prefix}الاختيار المتعدد يتطلب أربعة خيارات بالضبط.');
+      } else {
+        final optionTexts = options.map((o) => o is Map ? o['text']?.toString().trim() ?? '' : '').toList();
+        final correct = options.where((o) => o is Map && o['isCorrect'] == true).length;
+        if (optionTexts.any((t) => t.isEmpty) ||
+            optionTexts.map((t) => t.toLowerCase()).toSet().length != 4 ||
+            correct != 1) {
+          errors.add('${prefix}الخيارات يجب أن تكون فريدة مع إجابة صحيحة واحدة فقط.');
+        } else {
+          final answer = q['correctAnswer']?.toString().trim().toLowerCase();
+          final marked = options.firstWhere((o) => o['isCorrect'] == true)['text']
+              .toString().trim().toLowerCase();
+          if (answer != marked) errors.add('${prefix}الإجابة لا تطابق الخيار الصحيح المحدد.');
+        }
+      }
+    }
+
+    final sources = q['sources'];
+    if (sources is! List || sources.isEmpty) {
+      errors.add('${prefix}أضف مصدراً ودليلاً قابلاً للفحص؛ لا تستخدم مصادر مختلقة.');
+    } else {
+      for (final source in sources) {
+        if (source is! Map) {
+          errors.add('${prefix}صيغة المصدر غير صحيحة.');
+          continue;
+        }
+        final uri = Uri.tryParse(source['url']?.toString() ?? '');
+        if (uri == null || uri.scheme != 'https' || uri.host.isEmpty ||
+            uri.host == 'example.org' || uri.host.endsWith('.example.org')) {
+          errors.add('${prefix}رابط المصدر يجب أن يكون HTTPS حقيقياً وليس رابطاً تجريبياً.');
+        }
+        if ((source['title']?.toString().trim().isEmpty ?? true) ||
+            (source['publisher']?.toString().trim().isEmpty ?? true) ||
+            (source['evidenceExcerpt']?.toString().trim().length ?? 0) < 20 ||
+            !sourceTypes.contains(source['type'])) {
+          errors.add('${prefix}أكمل عنوان المصدر والناشر ونوعه ومقتطف الدليل (20 حرفاً على الأقل).');
+        }
+        final score = source['reliabilityScore'];
+        if (score is! num || score < 0.65 || score > 1) {
+          errors.add('${prefix}درجة موثوقية المصدر يجب أن تكون بين 0.65 و1، ويؤكدها المراجع.');
+        }
+      }
+    }
+
+    final assessment = q['difficultyAssessment'];
+    if (assessment is! Map ||
+        assessment['reasoningSteps'] is! num ||
+        (assessment['rationale']?.toString().trim().length ?? 0) < 20 ||
+        assessment['estimatedSuccessRate'] is! num ||
+        (assessment['estimatedSuccessRate'] as num) < 0 ||
+        (assessment['estimatedSuccessRate'] as num) > 1) {
+      errors.add('${prefix}أكمل تقييم الصعوبة: خطوات التفكير ومبرر واضح ونسبة نجاح تقديرية.');
+    }
+  }
+  return errors;
+}
