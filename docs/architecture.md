@@ -20,7 +20,7 @@ Question reuse is prevented inside the same game. A question assigned to a stage
 
 ## Difficulty progression
 
-Five difficulty levels are stored in `uqi.difficulty_rubrics`. New planned stages are distributed across five world tiers with changing target difficulty proportions. This is a stage target, not a substitute for question-level assessment. The question must still pass the independent rubric and observed performance calibration.
+Five difficulty levels are stored in `uqi.difficulty_rubrics`. New planned stages are distributed across five world tiers with changing target difficulty proportions. Engine rotation is per game: `world_alabqari` uses 17 active LUGHZ engines, while `little_genius` uses 11 engines. The rotation is deterministic and has no adjacent repeats. This is a stage target, not a substitute for question-level assessment. The question must still pass the independent rubric and observed performance calibration.
 
 Player adaptation remains in each game. The shared Dart helper evaluates a five-answer window, increases one level at 80%+ correctness and reduces one level at 40% or lower (or three consecutive misses). It never jumps several levels after one streak.
 
