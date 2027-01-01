@@ -69,10 +69,12 @@ A generated question is not an approved question. Publication requires source ev
 
 No AI provider key is embedded in Flutter. With the current no-Node/no-Edge-Function requirement, live AI generation is intentionally not enabled in the client. Content can be prepared in controlled batches, imported and reviewed, then published by database gates.
 
-## Current integration boundary
+## Current integration status
 
-UQI's database and Flutter client/dashboard are in place. The existing game repositories have not yet been modified by this change. Integration into the actual game screens, migration of their local 1,000-stage content, offline pack/cache and player-specific progress mapping require reviewing each game's source and its own Supabase schema. The old 1,000 stages are preserved and never overwritten by the UQI plan.
+Both game repositories now contain a separate UQI player screen and a game-specific persisted UQI Auth session. LUGHZ and Little Genius merge only UQI stages whose database status is `published`; their original bundled/local levels and account sessions remain on the existing paths. UQI answer tickets are checked by Postgres, hints are requested in order, and the current client integration records local completion without awarding game-specific XP/coins.
+
+This is an additive integration path, not a migration of the old levels. The 1,000 original slots for each game remain preserved and the original local player progress is not rewritten. Since the live question bank is currently empty and no stage is published, the UQI screens are dormant until qualified reviewers approve real content. Specialized rendering for every engine payload, offline answer packs and a trusted cross-project reward-claim bridge remain future work; do not present those features as completed.
 
 ## Migration reproducibility status
 
-The live Supabase project currently has 32 applied migrations, while this repository tracks 15 SQL files. Seventeen applied migration definitions are not yet mirrored into the repository. The live project remains active, but a clean rebuild from this repository alone is not yet reproducible. See [migration reconciliation](docs/migration-reconciliation.md) before attempting a fresh database deployment.
+The live project has 32 applied historical migrations and the repository still tracks 15 chronological migration files; 17 historical SQL files remain missing. A separately reviewed live recovery snapshot now captures the current schema and all 10,000 blueprint stage rows. GitHub Actions run [UQI Recovery Snapshot Validation](https://github.com/maee12341122-ship-it/Universal-Question-Intelligence/actions/runs/53209951183), which successfully restored the snapshot to clean PostgreSQL 17 and checked its counts and security boundaries. This makes the current baseline reproducible, but it does not recreate the exact historical migration sequence. See [migration reconciliation](docs/migration-reconciliation.md) and [snapshot restore instructions](database/snapshots/README.md).
