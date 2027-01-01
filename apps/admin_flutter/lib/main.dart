@@ -54,6 +54,47 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
   final _password = TextEditingController();
   bool _busy = false;
   String? _error;
+  String? _notice;
+  String? _lastDraftId;
+  final _draftJson = TextEditingController(text: _draftTemplate);
+
+  static const _draftTemplate = '''{
+  "category": "puzzles",
+  "questionType": "multiple_choice",
+  "difficulty": 1,
+  "language": "ar",
+  "questionText": "اكتب نص السؤال هنا",
+  "correctAnswer": "الإجابة الصحيحة",
+  "explanation": "اكتب شرحاً واضحاً يوضح سبب صحة الإجابة.",
+  "targetAudience": "general",
+  "contentSafetyStatus": "unreviewed",
+  "options": [
+    {"order": 1, "text": "الخيار الأول", "isCorrect": true},
+    {"order": 2, "text": "الخيار الثاني", "isCorrect": false},
+    {"order": 3, "text": "الخيار الثالث", "isCorrect": false},
+    {"order": 4, "text": "الخيار الرابع", "isCorrect": false}
+  ],
+  "hints": [
+    {"order": 1, "text": "تلميح توجيهي لا يكشف الإجابة"},
+    {"order": 2, "text": "تلميح يضيّق نطاق التفكير"},
+    {"order": 3, "text": "تلميح أقوى دون ذكر الإجابة"}
+  ],
+  "sources": [
+    {
+      "title": "اسم المصدر الحقيقي",
+      "url": "https://example.org",
+      "publisher": "الجهة الناشرة",
+      "type": "official",
+      "evidenceExcerpt": "اقتباس قصير أو دليل محدد من المصدر",
+      "reliabilityScore": 0.8
+    }
+  ],
+  "difficultyAssessment": {
+    "reasoningSteps": 1,
+    "rationale": "اشرح لماذا يناسب السؤال مستوى الصعوبة المحدد.",
+    "estimatedSuccessRate": 0.85
+  }
+}''';
   Map<String, dynamic>? _overview;
   List<Map<String, dynamic>> _queue = [];
   List<Map<String, dynamic>> _games = [];
@@ -70,6 +111,7 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
   void dispose() {
     _email.dispose();
     _password.dispose();
+    _draftJson.dispose();
     super.dispose();
   }
 
@@ -126,6 +168,88 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
       if (mounted) setState(() => _error = e.message);
     } catch (e) {
       if (mounted) setState(() => _error = 'تعذر تحديث لوحة الإدارة: $e');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _createDraft() async {
+    setState(() { _busy = true; _error = null; _notice = null; });
+    try {
+      final decoded = jsonDecode(_draftJson.text);
+      if (decoded is! Map) throw const FormatException('يجب أن يكون JSON كائناً.');
+      final result = _asMap(await widget.client.rpc(
+        'uqi_admin_create_question',
+        params: {'p_payload': Map<String, dynamic>.from(decoded)},
+      ));
+      final id = result['questionId']?.toString();
+      if (!mounted) return;
+      setState(() {
+        _lastDraftId = id;
+        _notice = id == null ? 'تم تنفيذ الطلب.' : 'تم إنشاء المسودة: $id';
+      });
+    } on FormatException catch (e) {
+      if (mounted) setState(() => _error = 'صيغة JSON غير صحيحة: ${e.message}');
+    } on PostgrestException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } catch (e) {
+      if (mounted) setState(() => _error = 'تعذر إنشاء المسودة: $e');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _queueDraft() async {
+    final id = _lastDraftId;
+    if (id == null) return;
+    setState(() { _busy = true; _error = null; _notice = null; });
+    try {
+      final result = _asMap(await widget.client.rpc(
+        'uqi_admin_queue_question',
+        params: {'p_question_id': id},
+      ));
+      if (result['queued'] == true) {
+        setState(() => _notice = 'أُرسلت المسودة إلى طابور المراجعة.');
+        await _loadDashboard();
+      } else {
+        final errors = result['errors'];
+        setState(() => _error = 'لم تجتز المسودة الفحوص: $errors');
+      }
+    } on PostgrestException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } catch (e) {
+      if (mounted) setState(() => _error = 'تعذر إرسال المسودة: $e');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _verifyQuestion(Map<String, dynamic> question) async {
+    final id = question['id']?.toString();
+    if (id == null || id.isEmpty) return;
+    setState(() { _busy = true; _error = null; _notice = null; });
+    try {
+      await widget.client.rpc(
+        'uqi_admin_record_verification',
+        params: {
+          'p_question_id': id,
+          'p_verdict': 'pass',
+          'p_confidence': 0.95,
+          'p_findings': {
+            'method': 'manual_independent_review',
+            'answerChecked': true,
+            'sourceChecked': true,
+            'hintsChecked': true,
+            'difficultyChecked': true,
+          },
+        },
+      );
+      if (mounted) setState(() => _notice = 'سُجل التحقق. يجب أن يعتمد السؤال مراجع آخر غير المتحقق.');
+      await _loadDashboard();
+    } on PostgrestException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } catch (e) {
+      if (mounted) setState(() => _error = 'تعذر تسجيل التحقق: $e');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -233,7 +357,10 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
     padding: const EdgeInsets.all(18),
     children: [
       if (_error != null) _errorBanner(_error!),
+      if (_notice != null) _noticeBanner(_notice!),
       if (_busy) const LinearProgressIndicator(),
+      _authoringPanel(),
+      const SizedBox(height: 18),
       _metrics(width),
       const SizedBox(height: 18),
       _gamesPanel(),
@@ -241,6 +368,54 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
       _reviewQueue(),
       const SizedBox(height: 28),
     ],
+  );
+
+  Widget _authoringPanel() => Card(
+    child: Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('إنشاء مسودة سؤال', style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 6),
+          const Text(
+            'أدخل السؤال مع أربعة خيارات وثلاثة تلميحات ومصدر حقيقي وتقييم صعوبة. '
+            'المسودة لا تصبح منشورة تلقائياً.',
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _draftJson,
+            minLines: 12,
+            maxLines: 24,
+            keyboardType: TextInputType.multiline,
+            decoration: const InputDecoration(
+              labelText: 'Question JSON',
+              alignLabelWithHint: true,
+              border: OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              FilledButton.icon(
+                onPressed: _busy ? null : _createDraft,
+                icon: const Icon(Icons.save_outlined),
+                label: const Text('إنشاء المسودة'),
+              ),
+              OutlinedButton.icon(
+                onPressed: _busy || _lastDraftId == null ? null : _queueDraft,
+                icon: const Icon(Icons.send_outlined),
+                label: const Text('إرسال للمراجعة'),
+              ),
+            ],
+          ),
+          if (_lastDraftId != null)
+            SelectableText('آخر مسودة: $_lastDraftId'),
+        ],
+      ),
+    ),
   );
 
   Widget _metrics(double width) {
@@ -398,6 +573,17 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
       ),
     );
   }
+
+  Widget _noticeBanner(String text) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(12),
+    margin: const EdgeInsets.only(bottom: 12),
+    decoration: BoxDecoration(
+      color: const Color(0xFFEAF7EF),
+      borderRadius: BorderRadius.circular(10),
+    ),
+    child: Text(text, style: const TextStyle(color: Color(0xFF17633B))),
+  );
 
   Widget _errorBanner(String text) => Container(
     width: double.infinity,
