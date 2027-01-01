@@ -1,13 +1,13 @@
 {
   "name": "universal-question-intelligence",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Reusable AI question generation, verification and publishing platform",
+  "description": "Multi-game question platform with evidence, review and calibrated difficulty gates",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "start:api": "node apps/api/src/server.js",
-    "check": "node --check packages/core/src/question.js && node --check apps/api/src/server.js"
+    "start:api": "node apps/api/src/server-v2.js",
+    "check": "node --check packages/core/src/question.js && node --check packages/core/src/question-quality.js && node --check packages/core/src/difficulty.js && node --check apps/api/src/server-v2.js"
   },
   "engines": { "node": ">=22" }
 }
