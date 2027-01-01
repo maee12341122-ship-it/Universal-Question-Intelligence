@@ -1,0 +1,142 @@
+[
+  {
+    "contentId": "ENG-LG-SEQ-0001",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "رتب الأعداد التالية من الأصغر إلى الأكبر.",
+    "correctAnswer": "five,seven,twelve,nineteen",
+    "explanation": "بالمقارنة العددية يكون الترتيب 5 ثم 7 ثم 12 ثم 19.",
+    "targetAudience": "children",
+    "ageMin": 6,
+    "ageMax": 8,
+    "contentSafetyStatus": "unreviewed",
+    "questionPayload": {
+      "interactionMode": "sequence",
+      "instructionAr": "اسحب العناصر لترتيبها تصاعدياً.",
+      "items": [
+        {
+          "id": "twelve",
+          "text": "12"
+        },
+        {
+          "id": "five",
+          "text": "5"
+        },
+        {
+          "id": "nineteen",
+          "text": "19"
+        },
+        {
+          "id": "seven",
+          "text": "7"
+        }
+      ]
+    },
+    "hints": [
+      {
+        "order": 1,
+        "text": "ابدأ بتحديد المطلوب في التعليمات."
+      },
+      {
+        "order": 2,
+        "text": "افحص العناصر واحداً واحداً قبل ترتيبها أو مطابقتها."
+      },
+      {
+        "order": 3,
+        "text": "راجع أن كل عنصر استُخدم مرة واحدة وأن الناتج يحقق المطلوب."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "بالمقارنة العددية يكون الترتيب 5 ثم 7 ثم 12 ثم 19.",
+        "reliabilityScore": 0.95,
+        "reliabilityNote": "تفاعل أصلي؛ يلزم اختبار الإجابة والترتيب أو المطابقة مستقلاً."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "ترتيب أربعة أعداد صحيحة تصاعدياً.",
+      "estimatedSuccessRate": 0.9
+    }
+  },
+  {
+    "contentId": "ENG-LG-MATCH-0001",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "صل كل عملية تربيع بنتيجتها الصحيحة.",
+    "correctAnswer": "two=four,three=nine,four=sixteen",
+    "explanation": "2×2=4، و3×3=9، و4×4=16؛ كل عملية تقابل ناتج ضرب العدد في نفسه.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "questionPayload": {
+      "interactionMode": "matching",
+      "instructionAr": "اختر ناتج كل عملية.",
+      "leftItems": [
+        {
+          "id": "two",
+          "text": "2 × 2"
+        },
+        {
+          "id": "three",
+          "text": "3 × 3"
+        },
+        {
+          "id": "four",
+          "text": "4 × 4"
+        }
+      ],
+      "rightItems": [
+        {
+          "id": "sixteen",
+          "text": "16"
+        },
+        {
+          "id": "four",
+          "text": "4"
+        },
+        {
+          "id": "nine",
+          "text": "9"
+        }
+      ]
+    },
+    "hints": [
+      {
+        "order": 1,
+        "text": "ابدأ بتحديد المطلوب في التعليمات."
+      },
+      {
+        "order": 2,
+        "text": "افحص العناصر واحداً واحداً قبل ترتيبها أو مطابقتها."
+      },
+      {
+        "order": 3,
+        "text": "راجع أن كل عنصر استُخدم مرة واحدة وأن الناتج يحقق المطلوب."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "2×2=4، و3×3=9، و4×4=16؛ كل عملية تقابل ناتج ضرب العدد في نفسه.",
+        "reliabilityScore": 0.95,
+        "reliabilityNote": "تفاعل أصلي؛ يلزم اختبار الإجابة والترتيب أو المطابقة مستقلاً."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "حساب ثلاث عمليات ثم مطابقة كل ناتج.",
+      "estimatedSuccessRate": 0.75
+    }
+  }
+]
