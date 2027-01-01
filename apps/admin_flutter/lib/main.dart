@@ -623,7 +623,7 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
           const Text('بعد اعتماد السؤال، أدخل رقم المرحلة. قاعدة البيانات تتحقق من محرك المرحلة وصعوبتها وملاءمة محتواها قبل التعيين.'),
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
-            value: _assignmentGameCode,
+            initialValue: _assignmentGameCode,
             decoration: const InputDecoration(labelText: 'اللعبة', border: OutlineInputBorder()),
             items: const [
               DropdownMenuItem(value: 'world_alabqari', child: Text('عالم العبقري')),
