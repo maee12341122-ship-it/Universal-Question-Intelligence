@@ -74,13 +74,16 @@ Publish the generated `build/web` directory to any static Flutter Web host. The 
 3. Insert a reviewer profile in the SQL Editor, granting only the reviewer’s verified expertise:
 
 ```sql
+-- Example only: grant one verified category, not broad access.
+-- Replace the values only after checking the person's actual credentials.
 insert into uqi.reviewer_profiles
-  (user_id, display_name, expertise_categories, is_qualified)
+  (user_id, display_name, expertise_categories, is_qualified, qualification_note)
 values
-  ('AUTH_USER_UUID', 'Reviewer name', array['science','culture','puzzles'], true);
+  ('AUTH_USER_UUID', 'Reviewer name', array['science'], true,
+   'Verified science qualification: [record the evidence checked]');
 ```
 
-Only genuinely qualified reviewers should receive `islamic` or `islamic_studies` expertise. Child-content reviewers should be qualified to review child safety and reading level as well.
+Grant the narrowest category list supported by evidence. The active category codes are `culture`, `football`, `islamic`, `puzzles`, and `science`. Add `child_safety` only when the reviewer has been specifically qualified for child-safety and age-appropriateness review; do not use `all` as a shortcut. Islamic content requires a reviewer with verified Islamic-studies competence (the review gate accepts `islamic` or `islamic_studies`). Do not set `is_qualified=true` until qualifications have been independently checked.
 
 ## 5. Hint and coin policy
 
