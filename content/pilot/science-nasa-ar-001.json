@@ -1,0 +1,578 @@
+{
+  "schemaVersion": 1,
+  "language": "ar",
+  "status": "draft_unreviewed",
+  "gameTargets": [
+    "world_alabqari",
+    "little_genius"
+  ],
+  "category": "science",
+  "batchLabel": "pilot-science-nasa-001",
+  "sourcePolicy": "Official NASA educational/science pages; reviewer must re-open each source and verify the answer and excerpt.",
+  "questions": [
+    {
+      "contentId": "SCI-AR-0001",
+      "category": "science",
+      "questionType": "multiple_choice",
+      "difficulty": 1,
+      "language": "ar",
+      "questionText": "كم عدد الكواكب في المجموعة الشمسية؟",
+      "correctAnswer": "ثمانية",
+      "explanation": "تعد ناسا ثمانية كواكب تدور حول الشمس، بينما يصنف بلوتو ضمن الكواكب القزمة.",
+      "targetAudience": "children",
+      "contentSafetyStatus": "unreviewed",
+      "options": [
+        {
+          "order": 1,
+          "text": "ثمانية",
+          "isCorrect": true
+        },
+        {
+          "order": 2,
+          "text": "سبعة",
+          "isCorrect": false
+        },
+        {
+          "order": 3,
+          "text": "تسعة",
+          "isCorrect": false
+        },
+        {
+          "order": 4,
+          "text": "عشرة",
+          "isCorrect": false
+        }
+      ],
+      "hints": [
+        {
+          "order": 1,
+          "text": "فكر في العدد المعتمد حالياً للكواكب الرئيسية."
+        },
+        {
+          "order": 2,
+          "text": "بلوتو لا يدخل ضمن الكواكب الثمانية."
+        },
+        {
+          "order": 3,
+          "text": "العدد يبدأ من عطارد وينتهي بنبتون."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Solar System Facts",
+          "url": "https://science.nasa.gov/solar-system/solar-system-facts/",
+          "publisher": "NASA",
+          "type": "official",
+          "evidenceExcerpt": "تذكر ناسا أن المجموعة الشمسية تضم ثمانية كواكب وخمسة كواكب قزمة.",
+          "reliabilityScore": 0.95
+        }
+      ],
+      "difficultyAssessment": {
+        "reasoningSteps": 1,
+        "rationale": "استدعاء حقيقة واحدة مباشرة من مصدر رسمي.",
+        "estimatedSuccessRate": 0.9
+      }
+    },
+    {
+      "contentId": "SCI-AR-0002",
+      "category": "science",
+      "questionType": "multiple_choice",
+      "difficulty": 1,
+      "language": "ar",
+      "questionText": "ما ترتيب الأرض من حيث القرب من الشمس؟",
+      "correctAnswer": "الثالث",
+      "explanation": "الأرض هي الكوكب الثالث من الشمس؛ يسبقها عطارد والزهرة.",
+      "targetAudience": "children",
+      "contentSafetyStatus": "unreviewed",
+      "options": [
+        {
+          "order": 1,
+          "text": "الأول",
+          "isCorrect": false
+        },
+        {
+          "order": 2,
+          "text": "الثاني",
+          "isCorrect": false
+        },
+        {
+          "order": 3,
+          "text": "الثالث",
+          "isCorrect": true
+        },
+        {
+          "order": 4,
+          "text": "الرابع",
+          "isCorrect": false
+        }
+      ],
+      "hints": [
+        {
+          "order": 1,
+          "text": "حدد الكوكبين الأقرب إلى الشمس."
+        },
+        {
+          "order": 2,
+          "text": "عطارد ثم الزهرة يسبقان الأرض."
+        },
+        {
+          "order": 3,
+          "text": "الأرض تأتي بعد الزهرة مباشرة."
+        }
+      ],
+      "sources": [
+        {
+          "title": "What Is Earth? (Grades K-4)",
+          "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-earth-grades-k-4/",
+          "publisher": "NASA",
+          "type": "official",
+          "evidenceExcerpt": "توضح ناسا أن الأرض هي الكوكب الثالث الأقرب إلى الشمس، ولا يسبقها إلا عطارد والزهرة.",
+          "reliabilityScore": 0.95
+        }
+      ],
+      "difficultyAssessment": {
+        "reasoningSteps": 1,
+        "rationale": "تذكر ترتيب مباشر دون خطوات استدلال متعددة.",
+        "estimatedSuccessRate": 0.88
+      }
+    },
+    {
+      "contentId": "SCI-AR-0003",
+      "category": "science",
+      "questionType": "true_false",
+      "difficulty": 1,
+      "language": "ar",
+      "questionText": "يحدث تعاقب الليل والنهار بسبب دوران الأرض حول محورها.",
+      "correctAnswer": "صح",
+      "explanation": "عندما يواجه مكان ما الشمس يكون نهاراً، وعندما يبتعد عنها بسبب دوران الأرض يكون ليلاً.",
+      "targetAudience": "children",
+      "contentSafetyStatus": "unreviewed",
+      "hints": [
+        {
+          "order": 1,
+          "text": "تذكر أن الأرض تدور باستمرار."
+        },
+        {
+          "order": 2,
+          "text": "الجهة المواجهة للشمس تتلقى ضوءها."
+        },
+        {
+          "order": 3,
+          "text": "الدوران حول المحور هو السبب المباشر."
+        }
+      ],
+      "sources": [
+        {
+          "title": "What Is Earth? (Grades K-4)",
+          "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-earth-grades-k-4/",
+          "publisher": "NASA",
+          "type": "official",
+          "evidenceExcerpt": "تشرح ناسا أن الليل والنهار يحدثان بسبب دوران الأرض، فالجهة المواجهة للشمس تكون نهاراً.",
+          "reliabilityScore": 0.95
+        }
+      ],
+      "difficultyAssessment": {
+        "reasoningSteps": 1,
+        "rationale": "تمييز سبب علمي أساسي واحد.",
+        "estimatedSuccessRate": 0.9
+      }
+    },
+    {
+      "contentId": "SCI-AR-0004",
+      "category": "science",
+      "questionType": "multiple_choice",
+      "difficulty": 2,
+      "language": "ar",
+      "questionText": "أي تفسير يوضح سبب تعاقب الفصول على الأرض؟",
+      "correctAnswer": "ميل محور الأرض",
+      "explanation": "تتغير الفصول لأن محور الأرض مائل؛ فيميل نصف الكرة نحو الشمس أو بعيداً عنها خلال المدار.",
+      "targetAudience": "children",
+      "contentSafetyStatus": "unreviewed",
+      "options": [
+        {
+          "order": 1,
+          "text": "تغير حجم الشمس",
+          "isCorrect": false
+        },
+        {
+          "order": 2,
+          "text": "ميل محور الأرض",
+          "isCorrect": true
+        },
+        {
+          "order": 3,
+          "text": "توقف دوران الأرض",
+          "isCorrect": false
+        },
+        {
+          "order": 4,
+          "text": "تغير عدد الكواكب",
+          "isCorrect": false
+        }
+      ],
+      "hints": [
+        {
+          "order": 1,
+          "text": "ابحث عن عامل ثابت في اتجاه محور الأرض."
+        },
+        {
+          "order": 2,
+          "text": "الفصول ترتبط باتجاه ميل النصف بالنسبة للشمس."
+        },
+        {
+          "order": 3,
+          "text": "لا يتوقف دوران الأرض خلال الفصول."
+        }
+      ],
+      "sources": [
+        {
+          "title": "What Is Earth? (Grades K-4)",
+          "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-earth-grades-k-4/",
+          "publisher": "NASA",
+          "type": "official",
+          "evidenceExcerpt": "تربط ناسا الفصول بميل الأرض، ويعتمد الفصل على ميل المكان نحو الشمس أو بعيداً عنها.",
+          "reliabilityScore": 0.95
+        }
+      ],
+      "difficultyAssessment": {
+        "reasoningSteps": 2,
+        "rationale": "ربط سبب ونتيجة وفهم اتجاه الميل.",
+        "estimatedSuccessRate": 0.72
+      }
+    },
+    {
+      "contentId": "SCI-AR-0005",
+      "category": "science",
+      "questionType": "multiple_choice",
+      "difficulty": 1,
+      "language": "ar",
+      "questionText": "ماذا تسمى عملية تحول الماء السائل إلى غاز؟",
+      "correctAnswer": "التبخر",
+      "explanation": "التبخر هو تحول الماء من الحالة السائلة إلى بخار، وتدفع طاقة الشمس هذه العملية في دورة الماء.",
+      "targetAudience": "children",
+      "contentSafetyStatus": "unreviewed",
+      "options": [
+        {
+          "order": 1,
+          "text": "التجمد",
+          "isCorrect": false
+        },
+        {
+          "order": 2,
+          "text": "التكاثف",
+          "isCorrect": false
+        },
+        {
+          "order": 3,
+          "text": "التبخر",
+          "isCorrect": true
+        },
+        {
+          "order": 4,
+          "text": "الهطول",
+          "isCorrect": false
+        }
+      ],
+      "hints": [
+        {
+          "order": 1,
+          "text": "فكر فيما يحدث للماء عندما يكتسب حرارة."
+        },
+        {
+          "order": 2,
+          "text": "العملية تنقل الماء من السائل إلى الهواء."
+        },
+        {
+          "order": 3,
+          "text": "ليست تكاثفاً ولا تجمداً."
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Water Cycle",
+          "url": "https://science.nasa.gov/earth/earth-observatory/the-water-cycle/",
+          "publisher": "NASA",
+          "type": "official",
+          "evidenceExcerpt": "تعرف ناسا التبخر بأنه تحول الماء من سائل إلى غاز، وتصفه كجزء من دورة الماء.",
+          "reliabilityScore": 0.95
+        }
+      ],
+      "difficultyAssessment": {
+        "reasoningSteps": 1,
+        "rationale": "تمييز مصطلح علمي مباشر.",
+        "estimatedSuccessRate": 0.9
+      }
+    },
+    {
+      "contentId": "SCI-AR-0006",
+      "category": "science",
+      "questionType": "short_answer",
+      "difficulty": 2,
+      "language": "ar",
+      "questionText": "ما اسم العملية التي يتحول فيها بخار الماء إلى قطرات سائلة تساعد على تكوّن السحب؟",
+      "correctAnswer": "التكاثف",
+      "explanation": "عندما يبرد الهواء يصبح بخار الماء أكثر ميلاً للتحول من غاز إلى سائل، فتتكون قطرات السحب.",
+      "targetAudience": "children",
+      "contentSafetyStatus": "unreviewed",
+      "hints": [
+        {
+          "order": 1,
+          "text": "تحدث بعد صعود بخار الماء إلى هواء أبرد."
+        },
+        {
+          "order": 2,
+          "text": "ينتج عنها قطرات صغيرة."
+        },
+        {
+          "order": 3,
+          "text": "اسمها يبدأ بحرف التاء."
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Water Cycle",
+          "url": "https://science.nasa.gov/earth/earth-observatory/the-water-cycle/",
+          "publisher": "NASA",
+          "type": "official",
+          "evidenceExcerpt": "تشرح ناسا أن بخار الماء يتحول من غاز إلى سائل في الهواء البارد مكوناً قطرات السحب.",
+          "reliabilityScore": 0.95
+        }
+      ],
+      "difficultyAssessment": {
+        "reasoningSteps": 2,
+        "rationale": "تحديد مرحلة من دورة الماء اعتماداً على وصفها.",
+        "estimatedSuccessRate": 0.72
+      }
+    },
+    {
+      "contentId": "SCI-AR-0007",
+      "category": "science",
+      "questionType": "multiple_choice",
+      "difficulty": 2,
+      "language": "ar",
+      "questionText": "ما الكواكب الأربعة الداخلية التي تصفها ناسا بأنها صخرية؟",
+      "correctAnswer": "عطارد والزهرة والأرض والمريخ",
+      "explanation": "تسمي ناسا عطارد والزهرة والأرض والمريخ كواكب أرضية داخلية ذات أسطح صخرية.",
+      "targetAudience": "children",
+      "contentSafetyStatus": "unreviewed",
+      "options": [
+        {
+          "order": 1,
+          "text": "عطارد والزهرة والأرض والمريخ",
+          "isCorrect": true
+        },
+        {
+          "order": 2,
+          "text": "المشتري وزحل وأورانوس ونبتون",
+          "isCorrect": false
+        },
+        {
+          "order": 3,
+          "text": "الأرض والمشتري وزحل ونبتون",
+          "isCorrect": false
+        },
+        {
+          "order": 4,
+          "text": "الزهرة والمريخ والمشتري وأورانوس",
+          "isCorrect": false
+        }
+      ],
+      "hints": [
+        {
+          "order": 1,
+          "text": "ابدأ من أقرب كوكب إلى الشمس."
+        },
+        {
+          "order": 2,
+          "text": "الكواكب الأربعة الأولى هي المقصودة."
+        },
+        {
+          "order": 3,
+          "text": "الكواكب العملاقة تقع في المناطق الخارجية."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Solar System Facts",
+          "url": "https://science.nasa.gov/solar-system/solar-system-facts/",
+          "publisher": "NASA",
+          "type": "official",
+          "evidenceExcerpt": "تصف ناسا عطارد والزهرة والأرض والمريخ بأنها الكواكب الأرضية الأربعة الداخلية ذات الأسطح الصخرية.",
+          "reliabilityScore": 0.95
+        }
+      ],
+      "difficultyAssessment": {
+        "reasoningSteps": 2,
+        "rationale": "جمع أربع عناصر في ترتيب معروف.",
+        "estimatedSuccessRate": 0.68
+      }
+    },
+    {
+      "contentId": "SCI-AR-0008",
+      "category": "science",
+      "questionType": "multiple_choice",
+      "difficulty": 3,
+      "language": "ar",
+      "questionText": "وفق وصف ناسا، ما المادة التي بدأ منها تشكل المجموعة الشمسية قبل نحو 4.6 مليار سنة؟",
+      "correctAnswer": "سحابة كثيفة من الغاز والغبار بين النجوم",
+      "explanation": "تصف ناسا انهيار سحابة كثيفة من الغاز والغبار، ثم تشكل قرص دوار نتج عنه الشمس والأجسام المحيطة.",
+      "targetAudience": "children",
+      "contentSafetyStatus": "unreviewed",
+      "options": [
+        {
+          "order": 1,
+          "text": "سحابة كثيفة من الغاز والغبار بين النجوم",
+          "isCorrect": true
+        },
+        {
+          "order": 2,
+          "text": "محيط مائي قديم",
+          "isCorrect": false
+        },
+        {
+          "order": 3,
+          "text": "طبقة صخرية من الأرض",
+          "isCorrect": false
+        },
+        {
+          "order": 4,
+          "text": "مجموعة من النجوم المكتملة",
+          "isCorrect": false
+        }
+      ],
+      "hints": [
+        {
+          "order": 1,
+          "text": "فكر في المادة المنتشرة بين النجوم."
+        },
+        {
+          "order": 2,
+          "text": "السحابة انهارت ثم كونت قرصاً دواراً."
+        },
+        {
+          "order": 3,
+          "text": "ليست بداية من كوكب موجود أو محيط."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Solar System Facts",
+          "url": "https://science.nasa.gov/solar-system/solar-system-facts/",
+          "publisher": "NASA",
+          "type": "official",
+          "evidenceExcerpt": "تذكر ناسا أن المجموعة الشمسية تشكلت قبل نحو 4.6 مليار سنة من سحابة كثيفة من الغاز والغبار.",
+          "reliabilityScore": 0.95
+        }
+      ],
+      "difficultyAssessment": {
+        "reasoningSteps": 3,
+        "rationale": "يتطلب ربط مرحلة التكوين بالمادة الأولية.",
+        "estimatedSuccessRate": 0.58
+      }
+    },
+    {
+      "contentId": "SCI-AR-0009",
+      "category": "science",
+      "questionType": "true_false",
+      "difficulty": 2,
+      "language": "ar",
+      "questionText": "الشمس هي النجم الوحيد في مجموعتنا الشمسية.",
+      "correctAnswer": "صح",
+      "explanation": "تصف ناسا الشمس بأنها نجم المجموعة الشمسية، بينما الكواكب والأجرام الأخرى تدور حولها.",
+      "targetAudience": "children",
+      "contentSafetyStatus": "unreviewed",
+      "hints": [
+        {
+          "order": 1,
+          "text": "ميّز بين النجم والكوكب."
+        },
+        {
+          "order": 2,
+          "text": "الأجرام التي تدور حول الشمس ليست نجوماً."
+        },
+        {
+          "order": 3,
+          "text": "المجموعة الشمسية لها نجم مركزي واحد."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Our Sun: Facts",
+          "url": "https://science.nasa.gov/sun/facts/",
+          "publisher": "NASA",
+          "type": "official",
+          "evidenceExcerpt": "تذكر ناسا أن الشمس هي النجم الوحيد في مجموعتنا الشمسية.",
+          "reliabilityScore": 0.95
+        }
+      ],
+      "difficultyAssessment": {
+        "reasoningSteps": 2,
+        "rationale": "تمييز تصنيف الشمس عن الكواكب.",
+        "estimatedSuccessRate": 0.75
+      }
+    },
+    {
+      "contentId": "SCI-AR-0010",
+      "category": "science",
+      "questionType": "multiple_choice",
+      "difficulty": 3,
+      "language": "ar",
+      "questionText": "أي ترتيب يصف المراحل الأساسية لتكوّن السحب في دورة الماء؟",
+      "correctAnswer": "تبخر ثم تكاثف ثم تكوّن قطرات وهطول",
+      "explanation": "يتبخر الماء، ثم يبرد بخاره ويتكاثف إلى قطرات، وقد تنمو القطرات لتنتج الهطول.",
+      "targetAudience": "children",
+      "contentSafetyStatus": "unreviewed",
+      "options": [
+        {
+          "order": 1,
+          "text": "تبخر ثم تكاثف ثم تكوّن قطرات وهطول",
+          "isCorrect": true
+        },
+        {
+          "order": 2,
+          "text": "تجمد ثم احتراق ثم تبخر",
+          "isCorrect": false
+        },
+        {
+          "order": 3,
+          "text": "هطول ثم احتراق ثم تكاثف",
+          "isCorrect": false
+        },
+        {
+          "order": 4,
+          "text": "تكاثف ثم تجمد ثم اختفاء الماء",
+          "isCorrect": false
+        }
+      ],
+      "hints": [
+        {
+          "order": 1,
+          "text": "ابدأ بانتقال الماء من سطح الأرض إلى الجو."
+        },
+        {
+          "order": 2,
+          "text": "بعد صعوده يبرد ويتحول إلى قطرات."
+        },
+        {
+          "order": 3,
+          "text": "عندما تكبر القطرات يمكن أن تهطل."
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Water Cycle",
+          "url": "https://science.nasa.gov/earth/earth-observatory/the-water-cycle/",
+          "publisher": "NASA",
+          "type": "official",
+          "evidenceExcerpt": "تصف ناسا التبخر ثم تكاثف بخار الماء إلى قطرات سحابية ثم الهطول كمسار أساسي في الدورة.",
+          "reliabilityScore": 0.95
+        }
+      ],
+      "difficultyAssessment": {
+        "reasoningSteps": 3,
+        "rationale": "ترتيب ثلاث مراحل مترابطة في دورة الماء.",
+        "estimatedSuccessRate": 0.55
+      }
+    }
+  ]
+}
