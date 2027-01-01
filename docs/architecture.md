@@ -1,57 +1,47 @@
-# UQI architecture and delivery gates
+# UQI architecture: Flutter/Dart + Supabase only
 
-## Separation of responsibilities
+## Components
 
-- **UQI:** reusable question content, evidence records, review state, difficulty metadata, game registrations and aggregated question analytics.
-- **Each game:** players, identities, progress, XP, coins, purchases, sessions and per-player adaptive state. These are never moved into UQI.
-- **Node API:** trusted server boundary. It uses the server-only Supabase secret key; clients never receive it.
-- **Supabase:** private `uqi` schema, RLS enabled, no table or routine grants for browser/mobile roles.
+- **Player clients:** Flutter/Dart packages embedded in عالم العبقري and العبقري الصغير.
+- **Admin:** Flutter Web reviewer console.
+- **Database:** one dedicated Supabase project. Question and game-stage tables live in the private `uqi` schema.
+- **Client gateway:** public Postgres RPC functions with `SECURITY INVOKER`; their private implementations live in `uqi` and validate `auth.uid()`.
+- **No Node.js, no Express API and no Edge Functions.** Supabase Postgres functions provide answer checking, stage issuance, hint sequencing and review gates.
 
-## Content lifecycle
+## Game/data separation
 
-`draft → pending_review → verified → approved`
+UQI owns reusable question content, sources, review state, difficulty rubrics, stage blueprints and aggregated stage attempts. Each game continues to own its players, account identity, progress, XP, coins, purchases, ads and local cache. UQI does not rewrite the old 1,000-stage progress records.
 
-Rejected or expired items are never served. Verification and editorial approval are separate records. `approved` is protected by a database trigger and the `uqi.publish_question()` function; server code cannot skip the quality gate by updating status directly.
+## Stage structure
 
-## Publication invariants
+Each game is planned as 50 worlds with 100 stages each. Stage numbers 1–1,000 are flagged `legacy_preserved`; 1,001–5,000 are `planned`. A planned stage is not delivered to players until it has the required approved question assignments and passes `uqi.publish_game_stage`.
 
-1. Question must have an active category and a canonical answer.
-2. MCQ must contain four unique non-empty options and exactly one correct option matching the canonical answer.
-3. Exactly three distinct, non-empty hints are required. A deterministic check catches exact answer leakage; reviewers check whether hints are genuinely progressive and not misleading.
-4. Explanation must explain the fact or reasoning, not merely repeat the answer.
-5. At least one traceable source must include a URL or a meaningful evidence excerpt with a human-assessed reliability score.
-6. Latest verification run must pass with the configured confidence threshold. Model confidence is only a gate signal, not proof.
-7. Difficulty assessment must match its level rubric and explain the reasoning-step estimate and expected success band.
-8. Latest human review must approve. Islamic-category items also require a qualified Islamic reviewer and primary-text or academic/official evidence.
-9. Football/time-sensitive facts require `as_of_at`; expired content is not served.
-10. Exact and near-duplicate candidates require manual resolution before publication.
+Question reuse is prevented inside the same game. A question assigned to a stage must be approved, in the stage language, unexpired and compatible with the game's audience. The child game accepts only `children` or `family` content with safety status `approved` and `is_sensitive=false`.
 
-## Difficulty model
+## Difficulty progression
 
-- Level 1: direct recall / one clear step.
-- Level 2: familiar knowledge / one or two steps.
-- Level 3: connect concepts / two or three steps.
-- Level 4: multi-clue analysis / three to five steps.
-- Level 5: advanced or multi-constraint reasoning / four to eight steps.
+Five difficulty levels are stored in `uqi.difficulty_rubrics`. New planned stages are distributed across five world tiers with changing target difficulty proportions. This is a stage target, not a substitute for question-level assessment. The question must still pass the independent rubric and observed performance calibration.
 
-Initial success-rate bands are overlapping calibration targets, not universal truths. Content experts assess reasoning steps and assumptions. Real performance data calibrates an item after at least 30 attempts; out-of-band performance triggers review, not automatic relabelling.
+Player adaptation remains in each game. The shared Dart helper evaluates a five-answer window, increases one level at 80%+ correctness and reduces one level at 40% or lower (or three consecutive misses). It never jumps several levels after one streak.
 
-## Player progression
+## Gameplay RPC flow
 
-The game owns per-player skill state. The shared helper uses a five-answer window and changes at most one level at a time: increase at 80% or better, decrease at 40% or worse or after three consecutive misses, otherwise hold. Response time is collected as a diagnostic measure but does not independently punish a player or trigger a level change.
+1. Flutter ensures a UQI Auth session (normal or anonymous).
+2. `uqi_get_stage_bundle(game_code, stage_number, language)` returns only a published stage, question text, option text and a player-owned ticket. It never returns the canonical answer.
+3. `uqi_get_question_hint(ticket_id, hint_order)` returns the next hint only, in sequence.
+4. `uqi_submit_stage_answer(ticket_id, answer/option_order)` checks the answer inside Postgres, records attempts and returns the result.
+5. A changed, expired, unsafe or no-longer-approved question automatically moves any dependent published stage back to review.
 
-## Duplicate detection
+Public RPC entry points are invoker functions. Privileged implementations are kept in the unexposed `uqi` schema, validate the active Auth user and check that tickets belong to that user. Anonymous REST roles cannot execute player or reviewer RPCs.
 
-Arabic normalization removes diacritics, standardizes common letter variants and canonicalizes punctuation/spacing for exact hashes. PostgreSQL trigram similarity provides near-duplicate candidates. Similarity is a review signal, not a claim that two questions have identical meaning; semantic embedding search can be added when an approved embedding provider is configured.
+## Hints and economy
 
-## Scale and resilience
+Hints are ordered: (1) direction, (2) narrowing clue, (3) stronger clue that still does not disclose the answer. Both games currently have free hint policies. UQI does not debit game-specific coins because those wallets remain in separate game databases. Coin billing must be implemented as an atomic transaction inside the relevant game's Supabase database before enabling paid hints.
 
-Use bounded generation batches, durable job records, idempotency keys, retry limits, backoff, pagination and atomic aggregate analytics. Never generate or publish 100,000 questions in a single request. Separate provider calls from content validation and approval.
+## Offline mode
 
-## Security and operations
+Games may cache approved question text/options for display, but a secure online answer check requires connectivity. Do not ship the answer key in a cache used for competitive rewards. Offline rewards need a separate signed/reconciliation design; they must not be trusted from a modified client.
 
-- Store only hashed game API keys; display a generated game key once.
-- Never return correct answers in the normal question feed.
-- Use server-side checking for online answers and aggregate analytics.
-- `uqi` must be added to Data API Exposed schemas to use PostgREST. Schema usage for public roles does not grant table/function privileges; verify this after configuration.
-- Use HTTPS, production secret storage, gateway rate limiting, observability, backup/restore drills and least-privilege reviewer roles.
+## No client secrets
+
+The Flutter apps use a Supabase publishable key only. Never put a secret/service-role key in Dart source, build defines, web bundles, APKs or AABs. Review and authoring writes occur through authenticated reviewer RPC gates, not direct table writes.
