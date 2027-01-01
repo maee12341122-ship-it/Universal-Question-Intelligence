@@ -42,6 +42,8 @@ Map<String, dynamic> validDraft() => {
   'correctAnswer': 'ثمانية',
   'explanation': 'تضم المجموعة الشمسية ثمانية كواكب تدور حول الشمس.',
   'targetAudience': 'children',
+  'ageMin': 9,
+  'ageMax': 11,
   'contentSafetyStatus': 'unreviewed',
   'options': [
     {'order': 1, 'text': 'ثمانية', 'isCorrect': true},
