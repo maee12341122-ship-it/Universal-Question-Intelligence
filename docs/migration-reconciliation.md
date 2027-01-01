@@ -31,16 +31,16 @@ The newest migration `uqi_foreign_key_supporting_indexes` is tracked as `015_sup
 
 ## Impact
 
-The current live database is active and healthy. This is a **source-control/reproducibility gap**, not an indication that the deployed database has lost those changes. However, the repository alone is not yet a complete, replayable migration history for rebuilding an equivalent database from zero.
+The current live database is active and healthy. This is a **historical migration-source gap**, not an indication that the deployed database has lost those changes. A separate live recovery snapshot now reconstructs the current schema, permissions, routines, triggers, constraints, indexes, catalog data and all 10,000 stage-plan records on a clean PostgreSQL 17 instance.
 
-Do not create replacement SQL by guessing, and do not treat a fresh project as equivalent by applying only the 15 tracked files. Several later migrations add player RPCs, reviewer gates, stage assignments, engines, and content safety behavior.
+The recovery validation workflow passed on 2027-01-02: [run #3](https://github.com/maee12341122-ship-it/Universal-Question-Intelligence/actions/runs/53209951183). The snapshot establishes a tested current baseline, but it does not reproduce the exact sequence or timestamps of the 17 missing historical migrations. Keep the chronological gap visible; do not pretend the snapshot is the missing history.
 
-## Required remediation before claiming reproducible deployment
+## Remaining migration-history work
 
-1. Export or reconstruct the exact current schema definitions, functions, triggers, constraints, grants, RLS policies, and seed/catalog data from the live database.
-2. Compare the export against a clean Supabase branch/project before deciding whether to restore the missing migration files or adopt a reviewed baseline snapshot.
-3. Preserve the original applied migration history. Do not rewrite or delete already-applied migrations.
-4. Add a CI check that validates a clean database bootstrap and compares the resulting schema to the expected live schema.
+1. Keep the tested recovery baseline in `database/snapshots/` and rerun its CI validation whenever the schema changes.
+2. If the exact 17 historical SQL sources become available, add them under their original identifiers after review; do not guess their original contents from names.
+3. Preserve the live migration history. Do not rewrite or delete already-applied migrations.
+4. Consider adopting a documented baseline migration for future clean environments, while retaining the historical run list as an audit record.
 
 ## Current content readiness snapshot
 
