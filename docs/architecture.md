@@ -14,7 +14,7 @@ UQI owns reusable question content, sources, review state, difficulty rubrics, s
 
 ## Stage structure
 
-Each game is planned as 50 worlds with 100 stages each. Stage numbers 1–1,000 are flagged `legacy_preserved`; 1,001–5,000 are `planned`. A planned stage is not delivered to players until it has the required approved question assignments and passes `uqi.publish_game_stage`.
+Each game is planned as 50 worlds with 100 stages each. Stage numbers 1–1,000 are flagged `legacy_preserved`; 1,001–5,000 are `planned`. The `world_id` mapping preserves each app's current layout rather than assuming identical world sizes: «عالم العبقري» has 20 existing worlds with 50 legacy stages each and fills slots 51–100 in those worlds before opening worlds 21–50; «العبقري الصغير» has 10 existing worlds with 100 legacy stages each and opens worlds 11–50 for the new stages. `stage_number` is the stable global UQI stage key; `stage_in_world` is the displayed position. A planned stage is not delivered to players until it has the required approved question assignments and passes `uqi.publish_game_stage`.
 
 Question reuse is prevented inside the same game. A question assigned to a stage must be approved, in the stage language, unexpired and compatible with the game's audience. The child game accepts only `children` or `family` content with safety status `approved` and `is_sensitive=false`.
 
