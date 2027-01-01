@@ -288,7 +288,7 @@ class UqiQuestion {
     required this.ticketId,
     required this.question,
     required this.type,
-    required this.interactionMode,
+    this.interactionMode,
     required this.difficulty,
     required this.language,
     required this.options,
