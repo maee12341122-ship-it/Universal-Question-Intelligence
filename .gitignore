@@ -1,12 +1,11 @@
-.env
-.env.*
-!.env.example
 .dart_tool/
 .packages
 .pub-cache/
-.flutter-plugins
-.flutter-plugins-dependencies
 build/
 coverage/
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
 .DS_Store
-*.log
