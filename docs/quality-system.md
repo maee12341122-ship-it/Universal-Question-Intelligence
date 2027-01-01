@@ -1,0 +1,49 @@
+# Question quality and trust system
+
+## 1. The non-negotiable rule
+
+Generation never equals publication. Generated material stays `draft` until it passes deterministic validation, evidence review, independent verification, difficulty assessment and human approval.
+
+## 2. Answer correctness
+
+- Store one canonical answer and, for short-answer items, accepted variants.
+- MCQ: exactly four distinct options; exactly one option marked correct; the canonical answer must equal that option.
+- True/false: the canonical answer must be one of the accepted true/false values.
+- Logic questions: retain a reproducible reasoning explanation/proof and have a reviewer solve the item independently.
+- Record verification runs separately from human reviews. A high model confidence score is not proof.
+
+## 3. Evidence standard
+
+Each published question needs at least one traceable source URL or a meaningful evidence excerpt. Prefer primary and official sources; use academic references for scientific and historical material. Record publisher, access date, publication date where available, evidence excerpt and a human-assessed reliability score.
+
+For Islamic content, require a primary text or qualified academic/official reference and a reviewer whose profile is marked qualified for Islamic studies. Questions asking for disputed rulings are not auto-approved. Distinguish clear scriptural text from interpretation and record the relevant school/context when applicable.
+
+Football facts are date-sensitive. Store `as_of_at` and refresh or expire content when squad, table, score, record or competition information changes.
+
+## 4. Difficulty rubric
+
+| Level | Label | Reasoning expectation | Initial target success rate |
+|---|---|---|---:|
+| 1 | Very easy | Direct recall / 0–1 step | 80–97% |
+| 2 | Easy | Familiar knowledge / 1–2 steps | 68–88% |
+| 3 | Medium | Connect facts / 2–3 steps | 48–72% |
+| 4 | Hard | Multi-clue analysis / 3–5 steps | 28–55% |
+| 5 | Very hard | Advanced / multi-constraint / 4–8 steps | 10–35% |
+
+Bands overlap intentionally; the rubric is an initial operating hypothesis. Content experts assess the reasoning steps and assumptions. Real performance data calibrates the item after a meaningful sample (minimum 30 attempts in the first pass). High success outside the band means review for an item that is too easy or mislabelled. Low success means review for excessive difficulty, ambiguity, bad answer key, language mismatch or poor hints. Do not automatically relabel an item without review.
+
+## 5. Progressive hints
+
+Hint 1 should orient the player without naming the answer. Hint 2 should narrow the method, relation or knowledge area. Hint 3 should provide a strong clue but still require the player to produce the answer. Hints must be distinct, ordered, factually valid and must not contradict one another. Deterministic validation catches exact answer leakage; a human reviewer must check semantic leakage and progression.
+
+## 6. Duplicate and ambiguity checks
+
+Normalize Arabic diacritics and common orthographic variants for exact hashes. Use trigram similarity to queue likely paraphrases for review. Reviewers should also look for two possible correct answers, missing context, undefined time periods, ambiguous pronouns, translation drift and distractors that are obviously invalid.
+
+## 7. Release policy
+
+Only `approved` and non-expired items may be distributed. The public feed never returns canonical answers, explanations or evidence. Answer checking happens server-side for online play. Offline packs are a separate game integration decision because any answer key shipped to a device can be extracted; online reward/economy decisions must not trust an unverified client result.
+
+## 8. Known limits
+
+Automated checks catch structure, exact answer-option consistency, hint duplication/leakage patterns, evidence metadata gaps and duplicate candidates. They cannot guarantee that a source actually supports a claim, prove a complex answer, or judge every ambiguity. Those require source inspection and qualified human review. AI provider integration and automated source retrieval are not yet enabled.
