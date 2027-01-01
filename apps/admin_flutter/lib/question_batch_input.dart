@@ -18,6 +18,25 @@ Object parseQuestionDraftInput(String source) {
   throw const FormatException('يجب إدخال كائن سؤال أو مصفوفة أسئلة.');
 }
 
+bool _containsPrivateAnswerKey(Object? value) {
+  const forbidden = {
+    'answer', 'correctanswer', 'correct_answer', 'solution', 'answer_key',
+    'iscorrect', 'is_correct', 'correctoption', 'correct_option',
+    'correctorder', 'correct_order', 'answerindex', 'answer_index',
+  };
+  if (value is Map) {
+    for (final entry in value.entries) {
+      if (forbidden.contains(entry.key.toString().toLowerCase()) ||
+          _containsPrivateAnswerKey(entry.value)) {
+        return true;
+      }
+    }
+  } else if (value is List) {
+    return value.any(_containsPrivateAnswerKey);
+  }
+  return false;
+}
+
 /// Structural preflight only. It never claims that a source or answer is true;
 /// human domain and child-safety review remain mandatory.
 List<String> validateQuestionDraftInput(Object decoded) {
@@ -109,6 +128,54 @@ List<String> validateQuestionDraftInput(Object decoded) {
           final marked = options.firstWhere((o) => o['isCorrect'] == true)['text']
               .toString().trim().toLowerCase();
           if (answer != marked) errors.add('${prefix}الإجابة لا تطابق الخيار الصحيح المحدد.');
+        }
+      }
+    }
+
+    final questionPayload = q['questionPayload'];
+    if (questionPayload != null) {
+      if (questionPayload is! Map) {
+        errors.add('${prefix}questionPayload يجب أن يكون كائناً.');
+      } else {
+        if (_containsPrivateAnswerKey(questionPayload)) {
+          errors.add('${prefix}questionPayload لا يجوز أن يحتوي مفاتيح الإجابة أو الحل.');
+        }
+        final interaction = questionPayload['interactionMode'];
+        if (interaction == 'matching') {
+          final left = questionPayload['leftItems'];
+          final right = questionPayload['rightItems'];
+          bool validItems(Object? raw) {
+            if (raw is! List || raw.length < 2) return false;
+            final ids = <String>{};
+            for (final item in raw) {
+              if (item is! Map ||
+                  (item['id']?.toString().trim().isEmpty ?? true) ||
+                  (item['text']?.toString().trim().isEmpty ?? true) ||
+                  !ids.add(item['id'].toString())) return false;
+            }
+            return true;
+          }
+          if (!validItems(left) || !validItems(right) ||
+              (left is List && right is List && left.length != right.length)) {
+            errors.add('${prefix}نمط المطابقة يتطلب قائمتين متساويتين بعناصر ومعرفات فريدة.');
+          }
+        } else if (interaction == 'sequence' || interaction == 'word_order') {
+          final items = questionPayload['items'];
+          if (items is! List || items.length < 2) {
+            errors.add('${prefix}نمط الترتيب يتطلب عنصرين على الأقل.');
+          } else {
+            final ids = <String>{};
+            if (items.any((item) => item is! Map ||
+                (item['id']?.toString().trim().isEmpty ?? true) ||
+                (item['text']?.toString().trim().isEmpty ?? true) ||
+                !ids.add(item['id'].toString()))) {
+              errors.add('${prefix}عناصر الترتيب يجب أن تملك معرفات ونصوصاً فريدة.');
+            }
+          }
+        } else if (interaction != null &&
+            !{'multiple_choice','true_false','short_answer','logic_puzzle','arithmetic'}
+                .contains(interaction)) {
+          errors.add('${prefix}نمط التفاعل غير مدعوم في عقد UQI الحالي.');
         }
       }
     }
