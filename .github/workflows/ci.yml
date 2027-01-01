@@ -36,3 +36,9 @@ jobs:
       - run: flutter analyze
       - run: flutter test
       - run: flutter build web --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uqi-admin-web
+          path: apps/admin_flutter/build/web
+          if-no-files-found: error
+          retention-days: 14
