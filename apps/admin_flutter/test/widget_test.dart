@@ -7,9 +7,11 @@ void main() {
     final client = SupabaseClient(
       'https://example.supabase.co',
       'test-publishable-key',
+      authOptions: const AuthClientOptions(autoRefreshToken: false),
     );
     await tester.pumpWidget(UqiAdminApp(client: client));
     expect(find.text('دخول المراجع والإدارة'), findsOneWidget);
     expect(find.text('تسجيل الدخول'), findsOneWidget);
+    await client.dispose();
   });
 }
