@@ -1,0 +1,278 @@
+[
+  {
+    "contentId": "ENG-LG-SEQ-0001",
+    "gameTarget": "little_genius",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "رتب الأعداد التالية من الأصغر إلى الأكبر.",
+    "correctAnswer": "five,seven,twelve,nineteen",
+    "explanation": "بالمقارنة العددية يكون الترتيب 5 ثم 7 ثم 12 ثم 19.",
+    "targetAudience": "children",
+    "ageMin": 6,
+    "ageMax": 8,
+    "contentSafetyStatus": "unreviewed",
+    "questionPayload": {
+      "interactionMode": "sequence",
+      "instructionAr": "اسحب العناصر لترتيبها تصاعدياً.",
+      "items": [
+        {
+          "id": "twelve",
+          "text": "12"
+        },
+        {
+          "id": "five",
+          "text": "5"
+        },
+        {
+          "id": "nineteen",
+          "text": "19"
+        },
+        {
+          "id": "seven",
+          "text": "7"
+        }
+      ]
+    },
+    "hints": [
+      {
+        "order": 1,
+        "text": "ابدأ بتحديد المطلوب في التعليمات."
+      },
+      {
+        "order": 2,
+        "text": "افحص العناصر واحداً واحداً قبل ترتيبها أو مطابقتها."
+      },
+      {
+        "order": 3,
+        "text": "راجع أن كل عنصر استُخدم مرة واحدة وأن الناتج يحقق المطلوب."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "بالمقارنة العددية يكون الترتيب 5 ثم 7 ثم 12 ثم 19.",
+        "reliabilityScore": 0.95,
+        "reliabilityNote": "تفاعل أصلي؛ يلزم اختبار الإجابة والترتيب أو المطابقة مستقلاً."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "ترتيب أربعة أعداد صحيحة تصاعدياً.",
+      "estimatedSuccessRate": 0.9
+    }
+  },
+  {
+    "contentId": "ENG-LG-MATCH-0001",
+    "gameTarget": "little_genius",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "صل كل عملية تربيع بنتيجتها الصحيحة.",
+    "correctAnswer": "two=4,three=9,four=16",
+    "explanation": "2×2=4، و3×3=9، و4×4=16؛ كل عملية تقابل ناتج ضرب العدد في نفسه.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "questionPayload": {
+      "interactionMode": "matching",
+      "instructionAr": "اختر ناتج كل عملية.",
+      "leftItems": [
+        {
+          "id": "two",
+          "text": "2 × 2"
+        },
+        {
+          "id": "three",
+          "text": "3 × 3"
+        },
+        {
+          "id": "four",
+          "text": "4 × 4"
+        }
+      ],
+      "rightItems": [
+        {
+          "id": "sixteen",
+          "text": "16"
+        },
+        {
+          "id": "four",
+          "text": "4"
+        },
+        {
+          "id": "nine",
+          "text": "9"
+        }
+      ]
+    },
+    "hints": [
+      {
+        "order": 1,
+        "text": "ابدأ بتحديد المطلوب في التعليمات."
+      },
+      {
+        "order": 2,
+        "text": "افحص العناصر واحداً واحداً قبل ترتيبها أو مطابقتها."
+      },
+      {
+        "order": 3,
+        "text": "راجع أن كل عنصر استُخدم مرة واحدة وأن الناتج يحقق المطلوب."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "2×2=4، و3×3=9، و4×4=16؛ كل عملية تقابل ناتج ضرب العدد في نفسه.",
+        "reliabilityScore": 0.95,
+        "reliabilityNote": "تفاعل أصلي؛ يلزم اختبار الإجابة والترتيب أو المطابقة مستقلاً."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "حساب ثلاث عمليات ثم مطابقة كل ناتج.",
+      "estimatedSuccessRate": 0.75
+    }
+  },
+  {
+    "contentId": "ENG-WA-SEQ-0001",
+    "gameTarget": "world_alabqari",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 3,
+    "language": "ar",
+    "questionText": "رتب خطوات حل المعادلة 2س + 3 = 11.",
+    "correctAnswer": "subtract_three,divide_two,solution_four",
+    "explanation": "نطرح 3 من الطرفين فنحصل على 2س=8، ثم نقسم الطرفين على 2 فنجد س=4.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "questionPayload": {
+      "interactionMode": "sequence",
+      "instructionAr": "رتب خطوات الحل من البداية إلى النتيجة.",
+      "items": [
+        {
+          "id": "solution_four",
+          "text": "إذن س = 4"
+        },
+        {
+          "id": "subtract_three",
+          "text": "اطرح 3 من الطرفين"
+        },
+        {
+          "id": "divide_two",
+          "text": "اقسم الطرفين على 2"
+        }
+      ]
+    },
+    "hints": [
+      {
+        "order": 1,
+        "text": "ابدأ بتحديد المطلوب في التعليمات."
+      },
+      {
+        "order": 2,
+        "text": "افحص العناصر واحداً واحداً قبل ترتيبها أو مطابقتها."
+      },
+      {
+        "order": 3,
+        "text": "راجع أن كل عنصر استُخدم مرة واحدة وأن الناتج يحقق المطلوب."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "نطرح 3 من الطرفين فنحصل على 2س=8، ثم نقسم الطرفين على 2 فنجد س=4.",
+        "reliabilityScore": 0.95,
+        "reliabilityNote": "تفاعل أصلي؛ يلزم اختبار الإجابة والترتيب أو المطابقة مستقلاً."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 3,
+      "rationale": "تسلسل ثلاث عمليات جبرية مترابطة.",
+      "estimatedSuccessRate": 0.6
+    }
+  },
+  {
+    "contentId": "ENG-WA-MATCH-0001",
+    "gameTarget": "world_alabqari",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "صل كل شكل بعدد أضلاعه.",
+    "correctAnswer": "triangle=three,square=four,pentagon=five",
+    "explanation": "المثلث له 3 أضلاع، والمربع 4، والخماسي 5؛ لذلك تكون المطابقات محددة بلا تداخل.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "questionPayload": {
+      "interactionMode": "matching",
+      "instructionAr": "طابق اسم الشكل مع عدد أضلاعه.",
+      "leftItems": [
+        {
+          "id": "triangle",
+          "text": "مثلث"
+        },
+        {
+          "id": "square",
+          "text": "مربع"
+        },
+        {
+          "id": "pentagon",
+          "text": "خماسي"
+        }
+      ],
+      "rightItems": [
+        {
+          "id": "five",
+          "text": "5 أضلاع"
+        },
+        {
+          "id": "three",
+          "text": "3 أضلاع"
+        },
+        {
+          "id": "four",
+          "text": "4 أضلاع"
+        }
+      ]
+    },
+    "hints": [
+      {
+        "order": 1,
+        "text": "ابدأ بتحديد المطلوب في التعليمات."
+      },
+      {
+        "order": 2,
+        "text": "افحص العناصر واحداً واحداً قبل ترتيبها أو مطابقتها."
+      },
+      {
+        "order": 3,
+        "text": "راجع أن كل عنصر استُخدم مرة واحدة وأن الناتج يحقق المطلوب."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "المثلث له 3 أضلاع، والمربع 4، والخماسي 5؛ لذلك تكون المطابقات محددة بلا تداخل.",
+        "reliabilityScore": 0.95,
+        "reliabilityNote": "تفاعل أصلي؛ يلزم اختبار الإجابة والترتيب أو المطابقة مستقلاً."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "مطابقة خصائص هندسية مباشرة مع التحقق من عدد الأضلاع.",
+      "estimatedSuccessRate": 0.75
+    }
+  }
+]
