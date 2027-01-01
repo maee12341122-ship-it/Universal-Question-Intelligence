@@ -63,6 +63,9 @@ begin
   v_status := case when p_decision='approve' then 'approved' else 'blocked' end;
   update uqi.questions
   set content_safety_status=v_status,
+      status=case when p_decision='block' and status='approved' then 'needs_update' else status end,
+      approved_at=case when p_decision='block' then null else approved_at end,
+      verified_at=case when p_decision='block' then null else verified_at end,
       updated_at=now()
   where id=p_question_id;
 
