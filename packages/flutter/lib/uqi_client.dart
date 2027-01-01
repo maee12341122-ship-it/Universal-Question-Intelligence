@@ -39,7 +39,12 @@ class UqiClient {
         'p_language': language,
       },
     );
-    return UqiStageBundle.fromJson(_map(response));
+    final payload = _map(response);
+    final error = payload['error']?.toString();
+    if (error != null && error.isNotEmpty) {
+      throw UqiException(error);
+    }
+    return UqiStageBundle.fromJson(payload);
   }
 
   Future<UqiAnswerResult> submitAnswer({
