@@ -102,7 +102,9 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
 }''';
   Map<String, dynamic>? _overview;
   List<Map<String, dynamic>> _queue = [];
+  List<Map<String, dynamic>> _safetyQueue = [];
   List<Map<String, dynamic>> _games = [];
+  bool _isSafetyReviewer = false;
 
   bool get _signedIn => widget.client.auth.currentUser != null;
 
@@ -153,7 +155,7 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
   Future<void> _logout() async {
     await widget.client.auth.signOut();
     if (!mounted) return;
-    setState(() { _overview = null; _queue = []; _games = []; _error = null; });
+    setState(() { _overview = null; _queue = []; _safetyQueue = []; _games = []; _isSafetyReviewer = false; _error = null; });
   }
 
   Future<void> _loadDashboard() async {
@@ -164,11 +166,23 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
         widget.client.rpc('uqi_admin_review_queue'),
         widget.client.rpc('uqi_admin_stage_plan'),
       ]);
+      List<Map<String, dynamic>> safetyQueue = [];
+      var isSafetyReviewer = false;
+      try {
+        safetyQueue = _asList(
+          await widget.client.rpc('uqi_admin_child_safety_queue'),
+        );
+        isSafetyReviewer = true;
+      } on PostgrestException catch (e) {
+        if (!e.message.contains('child_safety_reviewer_required')) rethrow;
+      }
       if (!mounted) return;
       setState(() {
         _overview = _asMap(results[0]);
         _queue = _asList(results[1]);
         _games = _asList(results[2]);
+        _safetyQueue = safetyQueue;
+        _isSafetyReviewer = isSafetyReviewer;
       });
     } on PostgrestException catch (e) {
       if (mounted) setState(() => _error = e.message);
@@ -661,6 +675,10 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
       if (_notice != null) _noticeBanner(_notice!),
       if (_busy) const LinearProgressIndicator(),
       _authoringPanel(),
+      if (_isSafetyReviewer) ...[
+        const SizedBox(height: 18),
+        _safetyReviewQueue(),
+      ],
       const SizedBox(height: 18),
       _metrics(width),
       const SizedBox(height: 18),
@@ -716,6 +734,64 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
           ),
           if (_lastDraftId != null)
             SelectableText('آخر مسودة: $_lastDraftId'),
+        ],
+      ),
+    ),
+  );
+
+  Widget _safetyReviewQueue() => Card(
+    child: Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('طابور سلامة الأطفال قبل المراجعة العامة',
+            style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 6),
+          const Text('تظهر هنا المسودات الموجهة للأطفال أو العائلة قبل إرسالها إلى طابور مراجعة المجال. لا تنتقل إلى المراجعة العامة حتى تعتمد سلامتها.'),
+          const SizedBox(height: 12),
+          if (_safetyQueue.isEmpty)
+            const Text('لا توجد مسودات تنتظر مراجعة سلامة الأطفال.')
+          else
+            ..._safetyQueue.map((q) => Card(
+              margin: const EdgeInsets.symmetric(vertical: 7),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(spacing: 8, children: [
+                      Chip(label: Text(q['category']?.toString() ?? '')),
+                      Chip(label: Text('الجمهور: ${q['targetAudience'] ?? ''}')),
+                      Chip(label: Text('العمر: ${q['ageMin'] ?? '—'}–${q['ageMax'] ?? '—'}')),
+                      Chip(label: Text('السلامة: ${q['contentSafety'] ?? 'unreviewed'}')),
+                    ]),
+                    Text(q['question']?.toString() ?? '',
+                      style: Theme.of(context).textTheme.titleMedium),
+                    const SizedBox(height: 6),
+                    Text('الإجابة: ${q['correctAnswer'] ?? ''}'),
+                    if ((q['explanation']?.toString() ?? '').isNotEmpty)
+                      Text('الشرح: ${q['explanation']}'),
+                    const SizedBox(height: 6),
+                    const Text('المصادر'),
+                    ..._asList(q['sources']).map((source) => Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('${source['title'] ?? ''} · ${source['publisher'] ?? ''}'),
+                        if ((source['url']?.toString() ?? '').isNotEmpty)
+                          SelectableText(source['url'].toString()),
+                      ],
+                    )),
+                    const SizedBox(height: 8),
+                    FilledButton.icon(
+                      onPressed: _busy ? null : () => _reviewChildSafety(q),
+                      icon: const Icon(Icons.child_care_outlined),
+                      label: const Text('مراجعة سلامة هذا السؤال'),
+                    ),
+                  ],
+                ),
+              ),
+            )),
         ],
       ),
     ),
