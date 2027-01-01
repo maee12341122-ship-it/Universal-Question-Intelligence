@@ -51,15 +51,21 @@ begin
   if abs(v_question.difficulty-v_stage.target_difficulty)>1 then
     raise exception 'question_difficulty_out_of_stage_range';
   end if;
-  if v_game.target_audience='children' and (
-    v_question.target_audience not in ('children','family')
-    or v_question.content_safety_status<>'approved'
-    or v_question.is_sensitive
-    or v_question.age_min is null or v_question.age_max is null
+  if v_game.target_audience='children'
+    and v_question.target_audience not in ('children','family') then
+    raise exception 'game_audience_mismatch';
+  end if;
+  if v_question.target_audience in ('children','family') and (
+    v_question.content_safety_status<>'approved' or v_question.is_sensitive
+  ) then
+    raise exception 'child_safety_approval_required';
+  end if;
+  if v_question.target_audience='children' and (
+    v_question.age_min is null or v_question.age_max is null
     or v_question.age_min<6 or v_question.age_max>14
     or v_question.age_min>v_question.age_max
   ) then
-    raise exception 'child_safety_or_age_gate_failed';
+    raise exception 'child_age_band_required';
   end if;
 
   -- The player-facing payload must contain no answer-bearing keys.
