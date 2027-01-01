@@ -45,3 +45,10 @@ Games may cache approved question text/options for display, but a secure online 
 ## No client secrets
 
 The Flutter apps use a Supabase publishable key only. Never put a secret/service-role key in Dart source, build defines, web bundles, APKs or AABs. Review and authoring writes occur through authenticated reviewer RPC gates, not direct table writes.
+
+
+## Content authoring
+
+Question drafts are authored through Flutter Web as JSON, singly or in batches up to 50. Import stores source evidence, answer, explanation, hints, target audience and difficulty assessment. A deterministic queue gate rejects incomplete questions. Verification is a separate record; manual verification and final approval must be performed by different qualified reviewers. Child-content safety requires a qualified child-safety reviewer.
+
+The admin console can inspect stage plans and question review queue, create drafts, queue them, record independent verification and approve/reject/request changes. No draft becomes playable just because it was imported.
