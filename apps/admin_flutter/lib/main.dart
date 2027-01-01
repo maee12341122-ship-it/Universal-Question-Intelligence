@@ -266,6 +266,225 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
     }
   }
 
+  Future<void> _reviewChildSafety(Map<String, dynamic> question) async {
+    final id = question['id']?.toString();
+    if (id == null || id.isEmpty) return;
+    final notes = TextEditingController();
+    String decision = 'approve';
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: const Text('مراجعة سلامة الأطفال'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text('راجع العمر واللغة والسياق، وخلو المحتوى من العنف أو الإيذاء أو التمييز أو البيانات الشخصية أو الإرشادات الخطرة. لا تعتمد سؤالاً لم تفحصه.'),
+                const SizedBox(height: 12),
+                DropdownButtonFormField<String>(
+                  initialValue: decision,
+                  decoration: const InputDecoration(labelText: 'القرار'),
+                  items: const [
+                    DropdownMenuItem(value: 'approve', child: Text('مناسب للأطفال')),
+                    DropdownMenuItem(value: 'block', child: Text('حظر المحتوى')),
+                  ],
+                  onChanged: (value) => setDialogState(() => decision = value ?? 'approve'),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: notes,
+                  minLines: 3,
+                  maxLines: 5,
+                  decoration: const InputDecoration(
+                    labelText: 'ملاحظات المراجع (20 حرفاً على الأقل)',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('إلغاء')),
+            FilledButton(
+              onPressed: notes.text.trim().length >= 20
+                  ? () => Navigator.pop(dialogContext, true)
+                  : null,
+              child: const Text('تسجيل مراجعة السلامة'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (confirmed != true) {
+      notes.dispose();
+      return;
+    }
+
+    setState(() { _busy = true; _error = null; _notice = null; });
+    try {
+      final result = _asMap(await widget.client.rpc(
+        'uqi_admin_review_child_safety',
+        params: {
+          'p_question_id': id,
+          'p_decision': decision,
+          'p_notes': notes.text.trim(),
+        },
+      ));
+      if (mounted) {
+        setState(() => _notice = 'سُجلت مراجعة سلامة الأطفال: ${result['contentSafetyStatus'] ?? decision}.');
+      }
+      await _loadDashboard();
+    } on PostgrestException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } catch (e) {
+      if (mounted) setState(() => _error = 'تعذر تسجيل مراجعة السلامة: $e');
+    } finally {
+      notes.dispose();
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _verifyQuestion(Map<String, dynamic> question) async {
+    final id = question['id']?.toString();
+    if (id == null || id.isEmpty) return;
+    final answerChecked = ValueNotifier<bool>(false);
+    final sourceChecked = ValueNotifier<bool>(false);
+    final hintsChecked = ValueNotifier<bool>(false);
+    final difficultyChecked = ValueNotifier<bool>(false);
+    final notes = TextEditingController();
+    double confidence = 0.90;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) {
+          final ready = answerChecked.value && sourceChecked.value &&
+              hintsChecked.value && difficultyChecked.value &&
+              notes.text.trim().length >= 20;
+          return AlertDialog(
+            title: const Text('تحقق مستقل من السؤال'),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Text('افتح المصدر واقرأه، ثم تحقق من كل عنصر بنفسك. لا تضع علامة إلا بعد الفحص الفعلي.'),
+                  const SizedBox(height: 8),
+                  ValueListenableBuilder<bool>(
+                    valueListenable: answerChecked,
+                    builder: (_, value, __) => CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      value: value,
+                      title: const Text('تحققت من الإجابة وأنها وحيدة وغير ملتبسة'),
+                      onChanged: (v) => setDialogState(() => answerChecked.value = v ?? false),
+                    ),
+                  ),
+                  ValueListenableBuilder<bool>(
+                    valueListenable: sourceChecked,
+                    builder: (_, value, __) => CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      value: value,
+                      title: const Text('فتحت المصدر وتأكدت أنه يدعم الإجابة مباشرة'),
+                      onChanged: (v) => setDialogState(() => sourceChecked.value = v ?? false),
+                    ),
+                  ),
+                  ValueListenableBuilder<bool>(
+                    valueListenable: hintsChecked,
+                    builder: (_, value, __) => CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      value: value,
+                      title: const Text('راجعت التلميحات وتدرجها وعدم كشف الحل'),
+                      onChanged: (v) => setDialogState(() => hintsChecked.value = v ?? false),
+                    ),
+                  ),
+                  ValueListenableBuilder<bool>(
+                    valueListenable: difficultyChecked,
+                    builder: (_, value, __) => CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      value: value,
+                      title: const Text('راجعت الصعوبة ومدى مناسبتها للمستوى'),
+                      onChanged: (v) => setDialogState(() => difficultyChecked.value = v ?? false),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text('درجة الثقة التي يحددها المراجع: ${confidence.toStringAsFixed(2)}'),
+                  Slider(
+                    value: confidence,
+                    min: 0.90,
+                    max: 1.0,
+                    divisions: 10,
+                    label: confidence.toStringAsFixed(2),
+                    onChanged: (v) => setDialogState(() => confidence = v),
+                  ),
+                  TextField(
+                    controller: notes,
+                    minLines: 3,
+                    maxLines: 5,
+                    decoration: const InputDecoration(
+                      labelText: 'ملاحظات وأدلة التحقق (20 حرفاً على الأقل)',
+                      border: OutlineInputBorder(),
+                    ),
+                    onChanged: (_) => setDialogState(() {}),
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('إلغاء')),
+              FilledButton(
+                onPressed: ready ? () => Navigator.pop(dialogContext, true) : null,
+                child: const Text('تسجيل نجاح التحقق'),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+
+    if (confirmed != true) {
+      answerChecked.dispose();
+      sourceChecked.dispose();
+      hintsChecked.dispose();
+      difficultyChecked.dispose();
+      notes.dispose();
+      return;
+    }
+
+    setState(() { _busy = true; _error = null; _notice = null; });
+    try {
+      await widget.client.rpc(
+        'uqi_admin_record_verification',
+        params: {
+          'p_question_id': id,
+          'p_verdict': 'pass',
+          'p_confidence': confidence,
+          'p_findings': {
+            'answerChecked': answerChecked.value,
+            'sourceChecked': sourceChecked.value,
+            'hintsChecked': hintsChecked.value,
+            'difficultyChecked': difficultyChecked.value,
+            'reviewNotes': notes.text.trim(),
+            'method': 'human_checklist',
+          },
+        },
+      );
+      if (mounted) setState(() => _notice = 'سُجل التحقق البشري. يلزم اعتماد مراجع آخر غير الكاتب والمتحقق ومراجع سلامة الطفل.');
+      await _loadDashboard();
+    } on PostgrestException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } catch (e) {
+      if (mounted) setState(() => _error = 'تعذر تسجيل التحقق: $e');
+    } finally {
+      answerChecked.dispose();
+      sourceChecked.dispose();
+      hintsChecked.dispose();
+      difficultyChecked.dispose();
+      notes.dispose();
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   Future<void> _review(Map<String, dynamic> question, String decision) async {
     final id = question['id']?.toString();
     if (id == null || id.isEmpty) return;
@@ -721,6 +940,18 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
             ],
             const SizedBox(height: 12),
             Wrap(spacing: 8, runSpacing: 8, children: [
+              if (q['targetAudience'] == 'children')
+                OutlinedButton.icon(
+                  onPressed: _busy ? null : () => _reviewChildSafety(q),
+                  icon: const Icon(Icons.child_care_outlined),
+                  label: Text(q['contentSafety'] == 'approved' ? 'تحديث مراجعة سلامة الأطفال' : 'مراجعة سلامة الأطفال'),
+                ),
+              if (q['targetAudience'] != 'children' || q['contentSafety'] == 'approved')
+                OutlinedButton.icon(
+                  onPressed: _busy ? null : () => _verifyQuestion(q),
+                  icon: const Icon(Icons.fact_check_outlined),
+                  label: const Text('تحقق مستقل'),
+                ),
               FilledButton(
                 onPressed: _busy ? null : () => _review(q, 'approve'),
                 child: const Text('اعتماد'),
