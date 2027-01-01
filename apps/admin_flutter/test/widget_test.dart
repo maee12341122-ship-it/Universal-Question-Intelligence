@@ -96,6 +96,42 @@ void mainQualityValidationTests() {
     expect(validateQuestionDraftInput(draft), isNotEmpty);
   });
 
+  test('validates sequence interaction payload without exposing its solution', () {
+    final draft = validDraft()
+      ..['questionType'] = 'short_answer'
+      ..['correctAnswer'] = 'first,second,third';
+    draft['questionPayload'] = {
+      'interactionMode': 'sequence',
+      'instructionAr': 'رتب العناصر حسب التسلسل الصحيح.',
+      'items': [
+        {'id': 'third', 'text': 'المرحلة الثالثة'},
+        {'id': 'first', 'text': 'المرحلة الأولى'},
+        {'id': 'second', 'text': 'المرحلة الثانية'},
+      ],
+    };
+    expect(validateQuestionDraftInput(draft), isEmpty);
+  });
+
+  test('validates one-to-one matching payload and rejects answer leakage', () {
+    final draft = validDraft()
+      ..['questionType'] = 'short_answer'
+      ..['correctAnswer'] = 'a=1,b=2';
+    draft['questionPayload'] = {
+      'interactionMode': 'matching',
+      'leftItems': [
+        {'id': 'a', 'text': 'العنصر أ'},
+        {'id': 'b', 'text': 'العنصر ب'},
+      ],
+      'rightItems': [
+        {'id': '2', 'text': 'الوصف الثاني'},
+        {'id': '1', 'text': 'الوصف الأول'},
+      ],
+    };
+    expect(validateQuestionDraftInput(draft), isEmpty);
+    (draft['questionPayload'] as Map)['correctOrder'] = ['a', 'b'];
+    expect(validateQuestionDraftInput(draft), isNotEmpty);
+  });
+
   test('accepts an original logic proof without inventing an external URL', () {
     final draft = validDraft()
       ..['category'] = 'puzzles'
