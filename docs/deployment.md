@@ -33,6 +33,10 @@ Set these variables in the hosting provider's encrypted environment-variable set
 
 Use HTTPS. Do not enable proxy-derived client IP processing unless the hosting provider sanitizes forwarding headers. Add gateway-level distributed rate limiting before a multi-instance production deployment; the in-process limiter is only a basic safety layer.
 
+## Game-client security boundary
+
+A game API key embedded in an APK/IPA is extractable. Treat it as a public app identifier, not a confidential secret. The question feed therefore omits correct answers and provides a short-lived, one-use ticket for each delivered question; the server consumes that ticket before checking one answer. This blocks replay of the same ticket, but it does not by itself authenticate a real player or prevent a modified app from requesting new tickets. Before using answer results for valuable XP, coins, prizes or purchases, add per-player authentication and platform attestation (for example, Play Integrity/App Attest via a verified server-side integration), plus distributed rate limits and abuse monitoring. Do not award valuable economy items based only on client-reported correctness, hint count or response time.
+
 ## Reviewer onboarding
 
 1. Create the reviewer account under Supabase **Authentication → Users**.
