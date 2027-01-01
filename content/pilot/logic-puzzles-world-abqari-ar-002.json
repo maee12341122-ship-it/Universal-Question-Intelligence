@@ -113,7 +113,7 @@
     "questionType": "short_answer",
     "difficulty": 3,
     "language": "ar",
-    "questionText": "ثلاثة أعداد متتالية مجموعها  thirty-six. ما العدد الأوسط؟",
+    "questionText": "ثلاثة أعداد متتالية مجموعها 36. ما العدد الأوسط؟",
     "correctAnswer": "12",
     "explanation": "في ثلاثة أعداد متتالية يكون العدد الأوسط هو المتوسط؛ 36 ÷ 3 = 12، والأعداد هي 11 و12 و13.",
     "targetAudience": "family",
