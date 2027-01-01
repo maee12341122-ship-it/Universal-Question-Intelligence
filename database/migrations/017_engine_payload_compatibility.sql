@@ -14,6 +14,7 @@ as $function$
 declare
   v_uid uuid := auth.uid();
   v_stage uqi.game_stages%rowtype;
+  v_game uqi.game_catalog%rowtype;
   v_question uqi.questions%rowtype;
   v_left_count integer;
   v_right_count integer;
@@ -36,9 +37,30 @@ begin
     raise exception 'stage_not_editable';
   end if;
 
+  select * into v_game from uqi.game_catalog
+  where game_code=v_stage.game_code and active=true;
+  if not found then raise exception 'game_not_active'; end if;
+
   select * into v_question from uqi.questions where id=p_question_id;
   if not found then raise exception 'question_not_found'; end if;
   if v_question.status<>'approved' then raise exception 'question_not_approved'; end if;
+  if v_question.language<>v_stage.language then raise exception 'question_language_mismatch'; end if;
+  if v_question.valid_until is not null and v_question.valid_until<=now() then
+    raise exception 'question_evidence_expired';
+  end if;
+  if abs(v_question.difficulty-v_stage.target_difficulty)>1 then
+    raise exception 'question_difficulty_out_of_stage_range';
+  end if;
+  if v_game.target_audience='children' and (
+    v_question.target_audience not in ('children','family')
+    or v_question.content_safety_status<>'approved'
+    or v_question.is_sensitive
+    or v_question.age_min is null or v_question.age_max is null
+    or v_question.age_min<6 or v_question.age_max>14
+    or v_question.age_min>v_question.age_max
+  ) then
+    raise exception 'child_safety_or_age_gate_failed';
+  end if;
 
   -- The player-facing payload must contain no answer-bearing keys.
   if uqi.public_question_payload(v_question.question_payload)
