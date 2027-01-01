@@ -1,65 +1,74 @@
 # Universal Question Intelligence (UQI)
 
-UQI is a central question-content service for multiple games. It owns the content lifecycle (draft → review → verification → approval → controlled distribution) while each game keeps its own players, progress, XP, coins, purchases and account data.
+UQI is a **Flutter/Dart + Supabase** content and stage platform. It has no Node.js API and no Supabase Edge Functions.
+
+## Connected games and stage targets
+
+| Game | Code | Existing stages preserved | Target stages | Structure |
+|---|---|---:|---:|---|
+| عالم العبقري | `world_alabqari` | 1,000 | 5,000 | 50 worlds × 100 stages |
+| العبقري الصغير | `little_genius` | 1,000 | 5,000 | 50 worlds × 100 stages |
+
+The Supabase project currently contains 10,000 stage-plan records: 1,000 legacy-preserved slots and 4,000 planned slots per game. The 4,000 new slots are **not playable or published yet**; each must be filled with approved, non-duplicate, age-appropriate questions before the stage can be published. Existing player progress and game-specific coins/XP remain in each game's own database.
 
 ## Live Supabase project
 
-- Project: `universal-question-intelligence`
 - Project ref: `tvcxlktwbfcprbiyvink`
-- Region: `ap-south-1` (Mumbai)
-- API URL: `https://tvcxlktwbfcprbiyvink.supabase.co`
-- Private database schema: `uqi`
+- Region: `ap-south-1`
+- URL: `https://tvcxlktwbfcprbiyvink.supabase.co`
+- Private schema: `uqi`
+- Flutter package: `packages/flutter`
+- Flutter Web admin: `apps/admin_flutter`
 
-## Implemented foundation
+## Implemented database capabilities
 
-- Dedicated Supabase project and private `uqi` schema.
-- Question, option, hint, source, verification, reviewer, generation, integration and analytics tables.
-- Five explicit difficulty rubrics plus observed-outcome calibration fields.
-- Server-only publishing gate: direct status changes to `approved` are blocked; `uqi.publish_question()` requires evidence, a passing verification run, difficulty assessment and human approval.
-- Islamic-category questions require primary-text/academic/official evidence and a qualified reviewer profile.
-- Football questions require an `as_of_at` timestamp.
-- Arabic text normalization, exact fingerprints and trigram near-duplicate screening.
-- Server-side game API keys stored as SHA-256 hashes; game feeds omit answer keys.
-- Atomic aggregate analytics and adaptive difficulty progression helpers.
-- Local validation API, readiness check, question feed, answer-check and admin game-registration routes.
+- Shared question bank with evidence, answer, explanation, three progressive hints, difficulty and review records.
+- Five difficulty levels with planned stage distribution across the 50 worlds.
+- Child-safety metadata and a gate that rejects non-child-safe content for العبقري الصغير.
+- Per-game stage plan, stage-question assignment and duplicate prevention within a game.
+- Stage publication gate: all assigned questions must be approved and unexpired.
+- Runtime safety: editing or unapproving a question unpublishes any stage that uses it.
+- Authenticated Supabase RPCs return question text/options without answer keys, issue player-owned tickets, check answers in Postgres and return hints in order.
+- Flutter player SDK and Flutter Web reviewer dashboard use only the Supabase publishable key and Auth session. No service-role key is shipped to clients.
 
-## Local checks
+## Flutter setup
 
-Node.js 22+ is required.
+Current stable Supabase Flutter package: `supabase_flutter: ^2.18.6` (Dart 3.9+).
 
 ```bash
-npm test
-npm run check
-npm run start:api
+cd packages/flutter
+flutter pub get
+flutter analyze
+flutter test
 ```
 
-## API configuration
+Flutter Web admin:
 
-Copy `.env.example` to `.env` and set `SUPABASE_SECRET_KEY` and a long random `API_ADMIN_KEY` in the trusted server environment only. Do not place either secret in Flutter, browser code, or GitHub.
+```bash
+cd apps/admin_flutter
+flutter pub get
+flutter test
+flutter build web --release
+```
 
-Before the Node API can query the private schema through PostgREST, add `uqi` to the project's **Data API → Exposed schemas** setting. The migration grants only schema usage to `anon`/`authenticated`; it grants them no table or function privileges. The `service_role` server credential has the required privileges. Verify that anonymous and authenticated table reads remain denied after changing API settings.
+Use the publishable key only. Never put a Supabase secret/service-role key inside Flutter, web assets or the Git repository.
 
-The Node API is not yet deployed to a hosting provider. Run it behind HTTPS and a trusted reverse proxy; set `TRUST_PROXY=true` only when the proxy sanitizes `X-Forwarded-For`. The in-process rate limiter is a development guard; production multi-instance deployments must also enforce distributed rate limits at the gateway.
+## Authentication requirement
 
-## Question quality policy
+Game clients must have a UQI Auth session before calling player RPCs. The SDK can create an anonymous session; enable **Authentication → Sign In / Providers → Anonymous Sign-Ins** in the UQI Supabase project, or use a normal UQI Auth login. A game account in a different Supabase project is not automatically the same user as a UQI Auth account.
 
-An AI-generated draft is not a verified fact. Approved factual questions need clear wording and canonical answer; exactly four unique MCQ options and one correct option where applicable; three distinct progressive hints; an explanatory rationale; traceable source evidence; a passing verification run; a rubric-consistent difficulty assessment; human editorial approval; and duplicate/freshness screening.
+The reviewer dashboard uses email/password Supabase Auth and requires a qualified row in `uqi.reviewer_profiles`.
 
-Source verification is evidence-assisted and review-gated. A language model confidence score alone is never treated as evidence or as a substitute for a human reviewer.
+## Hint policy
 
-## Difficulty progression
+Every approved question has up to three ordered hints: direction → narrowing clue → strong clue. Current policies are free for both games. UQI records the hint level; it does not debit the coin wallet belonging to either game. Do not switch a policy to game coins until the matching game's own Supabase transaction safely debits its wallet.
 
-New players start at level 1. The recommended game-side policy evaluates a rolling five-answer window: raise one level at ≥80% correctness; lower one level at ≤40% correctness or three consecutive misses; otherwise hold. There are no multi-level jumps. Item difficulty is separately flagged for review after at least 30 observed attempts when its success rate sits outside the rubric band. Each game must retain its own per-player progress and apply the recommended level locally.
+## Generation and trust
 
-## Still required before production
+A generated question is not an approved question. Publication requires source evidence, answer/options validation, explanation, three hints, difficulty assessment, independent verification and human review. For العبقري الصغير, the question must be marked child/family appropriate, safety-approved and non-sensitive.
 
-- Add `uqi` to the project's Data API exposed-schema setting.
-- Configure `SUPABASE_SECRET_KEY` and `API_ADMIN_KEY` in a Node hosting environment; deploy the API behind HTTPS.
-- Create qualified reviewer accounts and profiles.
-- Connect an AI provider using server-only credentials and build source retrieval/adjudication adapters; no provider key has been supplied yet, so live AI generation is not enabled.
-- Complete security, load, backup/restore, abuse and game-integration tests against a deployed API.
-- Run adjudicated pilot batches before scaling volume. The 100,000-item target is not an existing content count and must not be pursued at the expense of quality.
+No AI provider key is embedded in Flutter. With the current no-Node/no-Edge-Function requirement, live AI generation is intentionally not enabled in the client. Content can be prepared in controlled batches, imported and reviewed, then published by database gates.
 
-## Deployment package
+## Current integration boundary
 
-The repository includes a production Node 22 Docker image. Run `docker build -t uqi-api .` and use `docs/deployment.md` for required server environment variables, private schema exposure, reviewer onboarding and security boundaries. The reviewer dashboard is served from the API host at `/admin` after deployment.
+UQI's database and Flutter client/dashboard are in place. The existing game repositories have not yet been modified by this change. Integration into the actual game screens, migration of their local 1,000-stage content, offline pack/cache and player-specific progress mapping require reviewing each game's source and its own Supabase schema. The old 1,000 stages are preserved and never overwritten by the UQI plan.
