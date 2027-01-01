@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { readFile } from 'node:fs/promises';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { CATEGORIES, DIFFICULTIES, STATUSES, normalizeForExactDuplicate, validateQuestion } from '../../../packages/core/src/question-quality.js';
 
@@ -88,6 +89,10 @@ function adminAuth(req) {
 async function handler(req,res) {
   const u=new URL(req.url||'/','http://uqi.local');
   if(req.method==='OPTIONS'){res.writeHead(204).end();return;}
+  if(req.method==='GET'&&u.pathname==='/admin'){
+    const html=await readFile(new URL('../../admin-dashboard/index.html',import.meta.url),'utf8');
+    res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store'}).end(html);return;
+  }
   if(req.method==='GET'&&u.pathname==='/health')return send(res,200,{ok:true,service:'uqi-api',version:'0.2.1',databaseConfigured:Boolean(URL_BASE&&SECRET)});
   if(req.method==='GET'&&u.pathname==='/api/v1/meta')return send(res,200,{categories:CATEGORIES,difficulties:DIFFICULTIES,statuses:STATUSES});
   if(req.method==='GET'&&u.pathname==='/api/v1/health/ready'){const cs=await db('categories',{select:'code',active:'eq.true',limit:10});return send(res,200,{ready:true,activeCategories:cs?.length||0});}
