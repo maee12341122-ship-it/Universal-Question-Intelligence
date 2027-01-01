@@ -183,6 +183,10 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
     setState(() { _busy = true; _error = null; _notice = null; });
     try {
       final decoded = parseQuestionDraftInput(_draftJson.text);
+      final validationErrors = validateQuestionDraftInput(decoded);
+      if (validationErrors.isNotEmpty) {
+        throw FormatException(validationErrors.join('\\n'));
+      }
       if (decoded is List) {
         final result = _asMap(await widget.client.rpc(
           'uqi_admin_create_question_batch',
