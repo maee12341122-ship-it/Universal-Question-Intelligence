@@ -72,3 +72,7 @@ No AI provider key is embedded in Flutter. With the current no-Node/no-Edge-Func
 ## Current integration boundary
 
 UQI's database and Flutter client/dashboard are in place. The existing game repositories have not yet been modified by this change. Integration into the actual game screens, migration of their local 1,000-stage content, offline pack/cache and player-specific progress mapping require reviewing each game's source and its own Supabase schema. The old 1,000 stages are preserved and never overwritten by the UQI plan.
+
+## Migration reproducibility status
+
+The live Supabase project currently has 32 applied migrations, while this repository tracks 15 SQL files. Seventeen applied migration definitions are not yet mirrored into the repository. The live project remains active, but a clean rebuild from this repository alone is not yet reproducible. See [migration reconciliation](docs/migration-reconciliation.md) before attempting a fresh database deployment.
