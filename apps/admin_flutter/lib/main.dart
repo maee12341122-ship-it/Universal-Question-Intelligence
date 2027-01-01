@@ -773,13 +773,25 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
                     if ((q['explanation']?.toString() ?? '').isNotEmpty)
                       Text('الشرح: ${q['explanation']}'),
                     const SizedBox(height: 6),
-                    const Text('المصادر'),
+                    const Text('الخيارات'),
+                    ..._asList(q['options']).map((option) => Text(
+                      '${option['order']}. ${option['text']} ${option['isCorrect'] == true ? '✓' : ''}',
+                    )),
+                    const SizedBox(height: 6),
+                    const Text('التلميحات'),
+                    ..._asList(q['hints']).map((hint) => Text(
+                      '${hint['order']}. ${hint['text']}',
+                    )),
+                    const SizedBox(height: 6),
+                    const Text('المصادر والأدلة'),
                     ..._asList(q['sources']).map((source) => Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('${source['title'] ?? ''} · ${source['publisher'] ?? ''}'),
                         if ((source['url']?.toString() ?? '').isNotEmpty)
                           SelectableText(source['url'].toString()),
+                        if ((source['excerpt']?.toString() ?? '').isNotEmpty)
+                          Text('الدليل: ${source['excerpt']}'),
                       ],
                     )),
                     const SizedBox(height: 8),
