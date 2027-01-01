@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:uqi_admin/question_batch_input.dart';
 
 void main() {
+  mainQualityValidationTests();
+
   test('accepts a single question object', () {
     final value = parseQuestionDraftInput('{"questionText":"ما عاصمة اليمن؟"}');
     expect(value, isA<Map<String, dynamic>>());
@@ -27,5 +29,76 @@ void main() {
 
   test('rejects scalar JSON values', () {
     expect(() => parseQuestionDraftInput('true'), throwsFormatException);
+  });
+}
+
+
+Map<String, dynamic> validDraft() => {
+  'category': 'science',
+  'questionType': 'multiple_choice',
+  'difficulty': 1,
+  'language': 'ar',
+  'questionText': 'كم عدد كواكب المجموعة الشمسية؟',
+  'correctAnswer': 'ثمانية',
+  'explanation': 'تضم المجموعة الشمسية ثمانية كواكب تدور حول الشمس.',
+  'targetAudience': 'children',
+  'contentSafetyStatus': 'unreviewed',
+  'options': [
+    {'order': 1, 'text': 'ثمانية', 'isCorrect': true},
+    {'order': 2, 'text': 'سبعة', 'isCorrect': false},
+    {'order': 3, 'text': 'تسعة', 'isCorrect': false},
+    {'order': 4, 'text': 'عشرة', 'isCorrect': false},
+  ],
+  'hints': [
+    {'order': 1, 'text': 'العدد أكبر من سبعة.'},
+    {'order': 2, 'text': 'بلوتو لا يُعد كوكباً رئيسياً.'},
+    {'order': 3, 'text': 'ابدأ بعطارد وانتهِ بنبتون.'},
+  ],
+  'sources': [
+    {
+      'title': 'Solar System Facts',
+      'url': 'https://science.nasa.gov/solar-system/solar-system-facts/',
+      'publisher': 'NASA',
+      'type': 'official',
+      'evidenceExcerpt': 'Our solar system has one star and eight planets.',
+      'reliabilityScore': 0.95,
+    },
+  ],
+  'difficultyAssessment': {
+    'reasoningSteps': 1,
+    'rationale': 'يتطلب السؤال تذكر معلومة علمية مباشرة واحدة.',
+    'estimatedSuccessRate': 0.85,
+  },
+};
+
+void mainQualityValidationTests() {
+  test('accepts a structurally complete draft without claiming factual approval', () {
+    expect(validateQuestionDraftInput(validDraft()), isEmpty);
+  });
+
+  test('rejects placeholder sources and unsafe automatic approval state', () {
+    final draft = validDraft();
+    draft['contentSafetyStatus'] = 'approved';
+    (draft['sources'] as List).first['url'] = 'https://example.org';
+    final errors = validateQuestionDraftInput(draft);
+    expect(errors, isNotEmpty);
+    expect(errors.any((e) => e.contains('unreviewed')), isTrue);
+    expect(errors.any((e) => e.contains('HTTPS')), isTrue);
+  });
+
+  test('rejects multiple-choice ambiguity and non-progressive hints', () {
+    final draft = validDraft();
+    (draft['options'] as List)[1]['isCorrect'] = true;
+    (draft['hints'] as List)[2]['text'] = (draft['hints'] as List)[0]['text'];
+    expect(validateQuestionDraftInput(draft), isNotEmpty);
+  });
+
+  test('rejects batches over the RPC limit before submission', () {
+    final drafts = List.generate(51, (_) => validDraft());
+    expect(validateQuestionDraftInput(drafts), isEmpty);
+    expect(
+      () => parseQuestionDraftInput(jsonEncode(drafts)),
+      throwsFormatException,
+    );
   });
 }
