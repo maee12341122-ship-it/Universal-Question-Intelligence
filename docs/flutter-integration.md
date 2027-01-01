@@ -71,3 +71,17 @@ Store each player's opened/unlocked stages, coins, XP, purchase records and prog
 ## Offline and fairness
 
 The games may cache approved prompts and choices for offline display, but the secure answer RPC needs connectivity. Do not include answer keys in distributed question packs where the result affects valuable rewards. The app-side difficulty helper is a recommendation; persist player-specific difficulty in the game's own database.
+
+
+## Read the world and stage catalogue
+
+```dart
+final worlds = await uqi.getWorlds(gameCode: 'little_genius');
+final world11 = await uqi.getWorldStages(
+  gameCode: 'little_genius',
+  worldNumber: 11,
+);
+final playable = world11.where((stage) => stage.isPlayable).toList();
+```
+
+The catalogue includes 50 worlds and 100 stage slots per world. A slot with `planned` status is not playable. Only a `published` stage can be fetched with `getStage`. The first 1,000 stage numbers are marked as legacy-preserved placeholders in UQI; the original app content and progress remain in the game repository until a separately tested import/mapping is completed.
