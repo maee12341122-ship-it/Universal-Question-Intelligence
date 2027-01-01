@@ -60,7 +60,9 @@
       "reasoningSteps": 1,
       "rationale": "استدعاء حقيقة واحدة مباشرة من مصدر رسمي.",
       "estimatedSuccessRate": 0.9
-    }
+    },
+    "ageMin": 6,
+    "ageMax": 8
   },
   {
     "contentId": "SCI-AR-0002",
@@ -123,7 +125,9 @@
       "reasoningSteps": 1,
       "rationale": "تذكر ترتيب مباشر دون خطوات استدلال متعددة.",
       "estimatedSuccessRate": 0.88
-    }
+    },
+    "ageMin": 6,
+    "ageMax": 8
   },
   {
     "contentId": "SCI-AR-0003",
@@ -164,7 +168,9 @@
       "reasoningSteps": 1,
       "rationale": "تمييز سبب علمي أساسي واحد.",
       "estimatedSuccessRate": 0.9
-    }
+    },
+    "ageMin": 6,
+    "ageMax": 8
   },
   {
     "contentId": "SCI-AR-0004",
@@ -227,7 +233,9 @@
       "reasoningSteps": 2,
       "rationale": "ربط سبب ونتيجة وفهم اتجاه الميل.",
       "estimatedSuccessRate": 0.72
-    }
+    },
+    "ageMin": 9,
+    "ageMax": 11
   },
   {
     "contentId": "SCI-AR-0005",
@@ -290,7 +298,9 @@
       "reasoningSteps": 1,
       "rationale": "تمييز مصطلح علمي مباشر.",
       "estimatedSuccessRate": 0.9
-    }
+    },
+    "ageMin": 6,
+    "ageMax": 8
   },
   {
     "contentId": "SCI-AR-0006",
@@ -331,7 +341,9 @@
       "reasoningSteps": 2,
       "rationale": "تحديد مرحلة من دورة الماء اعتماداً على وصفها.",
       "estimatedSuccessRate": 0.72
-    }
+    },
+    "ageMin": 9,
+    "ageMax": 11
   },
   {
     "contentId": "SCI-AR-0007",
@@ -394,7 +406,9 @@
       "reasoningSteps": 2,
       "rationale": "جمع أربع عناصر في ترتيب معروف.",
       "estimatedSuccessRate": 0.68
-    }
+    },
+    "ageMin": 9,
+    "ageMax": 11
   },
   {
     "contentId": "SCI-AR-0008",
@@ -457,7 +471,9 @@
       "reasoningSteps": 3,
       "rationale": "يتطلب ربط مرحلة التكوين بالمادة الأولية.",
       "estimatedSuccessRate": 0.58
-    }
+    },
+    "ageMin": 12,
+    "ageMax": 14
   },
   {
     "contentId": "SCI-AR-0009",
@@ -498,7 +514,9 @@
       "reasoningSteps": 2,
       "rationale": "تمييز تصنيف الشمس عن الكواكب.",
       "estimatedSuccessRate": 0.75
-    }
+    },
+    "ageMin": 6,
+    "ageMax": 8
   },
   {
     "contentId": "SCI-AR-0010",
@@ -561,6 +579,8 @@
       "reasoningSteps": 3,
       "rationale": "ترتيب ثلاث مراحل مترابطة في دورة الماء.",
       "estimatedSuccessRate": 0.55
-    }
+    },
+    "ageMin": 12,
+    "ageMax": 14
   }
 ]
