@@ -14,7 +14,5 @@ void main() {
     await tester.pump();
     expect(find.text('دخول المراجع والإدارة'), findsOneWidget);
     expect(find.text('تسجيل الدخول'), findsOneWidget);
-    await tester.pumpWidget(const SizedBox.shrink());
-    await client.dispose();
   });
 }
