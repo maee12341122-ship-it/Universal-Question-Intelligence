@@ -1,0 +1,283 @@
+[
+  {
+    "contentId": "PUZ-LG-0011",
+    "category": "puzzles",
+    "questionType": "multiple_choice",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "في النمط: 5، 10، 15، 20، ما العدد التالي؟",
+    "correctAnswer": "25",
+    "explanation": "يزيد كل عدد بمقدار 5؛ لذلك 20 + 5 = 25.",
+    "targetAudience": "children",
+    "ageMin": 6,
+    "ageMax": 8,
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "22",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "24",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "25",
+        "isCorrect": true
+      },
+      {
+        "order": 4,
+        "text": "30",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "قارن كل عدد بالذي قبله."
+      },
+      {
+        "order": 2,
+        "text": "ما مقدار الزيادة كل مرة؟"
+      },
+      {
+        "order": 3,
+        "text": "أضف 5 إلى 20."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "يزيد كل عدد بمقدار 5؛ لذلك 20 + 5 = 25.",
+        "reliabilityScore": 0.95,
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
+      "estimatedSuccessRate": 0.9
+    }
+  },
+  {
+    "contentId": "PUZ-LG-0012",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "مع ليلى 18 ملصقاً. أعطت صديقتها 5، ثم حصلت على 3 أخرى. كم ملصقاً معها الآن؟",
+    "correctAnswer": "16",
+    "explanation": "18 − 5 = 13، ثم 13 + 3 = 16.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "ابدأ بالعدد 18."
+      },
+      {
+        "order": 2,
+        "text": "اطرح ما أعطته أولاً."
+      },
+      {
+        "order": 3,
+        "text": "أضف الملصقات الجديدة."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "18 − 5 = 13، ثم 13 + 3 = 16.",
+        "reliabilityScore": 0.95,
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
+      "estimatedSuccessRate": 0.78
+    }
+  },
+  {
+    "contentId": "PUZ-LG-0013",
+    "category": "puzzles",
+    "questionType": "multiple_choice",
+    "difficulty": 3,
+    "language": "ar",
+    "questionText": "ثلاثة صناديق عليها الأرقام 2 و4 و6. مجموع الرقمين على الصندوقين الأول والثاني 6، ومجموع الثاني والثالث 10. ما الرقم على الصندوق الثاني؟",
+    "correctAnswer": "4",
+    "explanation": "الرقمان المتاحان اللذان مجموعهما 6 هما 2 و4، والرقمان اللذان مجموعهما 10 هما 4 و6؛ الرقم المشترك هو 4.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "4",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "6",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "8",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "اكتب الزوج الذي مجموعه 6."
+      },
+      {
+        "order": 2,
+        "text": "اكتب الزوج الذي مجموعه 10."
+      },
+      {
+        "order": 3,
+        "text": "ابحث عن الرقم الموجود في الزوجين."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "الرقمان المتاحان اللذان مجموعهما 6 هما 2 و4، والرقمان اللذان مجموعهما 10 هما 4 و6؛ الرقم المشترك هو 4.",
+        "reliabilityScore": 0.95,
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
+      "estimatedSuccessRate": 0.68
+    }
+  },
+  {
+    "contentId": "PUZ-LG-0014",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 4,
+    "language": "ar",
+    "questionText": "أربعة أطفال يقفون في صف. نورة قبل سليم، وسليم قبل هدى، وهدى قبل مازن. اكتب ترتيبهم من الأول إلى الأخير.",
+    "correctAnswer": "نورة، سليم، هدى، مازن",
+    "explanation": "العلاقات الثلاث تحدد ترتيباً واحداً: نورة قبل سليم، ثم هدى، ثم مازن.",
+    "targetAudience": "children",
+    "ageMin": 12,
+    "ageMax": 14,
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "حوّل كل جملة إلى علاقة قبل/بعد."
+      },
+      {
+        "order": 2,
+        "text": "ابدأ بمن يجب أن يكون قبل الجميع."
+      },
+      {
+        "order": 3,
+        "text": "تابع العلاقات حتى تصل إلى الأخير."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "العلاقات الثلاث تحدد ترتيباً واحداً: نورة قبل سليم، ثم هدى، ثم مازن.",
+        "reliabilityScore": 0.95,
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 3,
+      "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
+      "estimatedSuccessRate": 0.5
+    }
+  },
+  {
+    "contentId": "PUZ-LG-0015",
+    "category": "puzzles",
+    "questionType": "multiple_choice",
+    "difficulty": 5,
+    "language": "ar",
+    "questionText": "عدد من رقمين. مجموع رقميه 9، ورقم العشرات أكبر من رقم الآحاد بثلاثة. ما العدد؟",
+    "correctAnswer": "63",
+    "explanation": "إذا كان الآحاد x فالعشرات x+3؛ إذن 2x+3=9، فيكون x=3 والعشرات 6، فالعدد 63.",
+    "targetAudience": "children",
+    "ageMin": 12,
+    "ageMax": 14,
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "36",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "54",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "63",
+        "isCorrect": true
+      },
+      {
+        "order": 4,
+        "text": "72",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "اكتب علاقة بين الرقمين."
+      },
+      {
+        "order": 2,
+        "text": "استخدم شرط أن مجموعهما 9."
+      },
+      {
+        "order": 3,
+        "text": "تحقق من 6+3 ومن الفرق بينهما."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "إذا كان الآحاد x فالعشرات x+3؛ إذن 2x+3=9، فيكون x=3 والعشرات 6، فالعدد 63.",
+        "reliabilityScore": 0.95,
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 4,
+      "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
+      "estimatedSuccessRate": 0.3
+    }
+  }
+]
