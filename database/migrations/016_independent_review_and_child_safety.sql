@@ -111,6 +111,9 @@ begin
       and entity_id=p_question_id::text and actor_id=v_uid
   ) then raise exception 'author_cannot_verify_own_question'; end if;
 
+  if length(trim(coalesce(p_findings->>'reviewNotes',''))) < 20 then
+    raise exception 'verification_notes_required';
+  end if;
   if p_verdict='pass' then
     if coalesce((p_findings->>'answerChecked')::boolean,false) is not true
       or coalesce((p_findings->>'sourceChecked')::boolean,false) is not true
@@ -203,23 +206,25 @@ begin
     raise exception 'reviewer_not_qualified_for_category';
   end if;
 
-  select verifier_id into v_verifier
-  from uqi.verification_runs
-  where question_id=p_question_id and verdict='pass' and confidence>=0.90
-  order by checked_at desc limit 1;
-  if v_verifier is null then raise exception 'independent_pass_verification_required'; end if;
-  if v_verifier=p_reviewer_id then raise exception 'verifier_cannot_approve_same_question'; end if;
+  if p_decision='approve' then
+    select verifier_id into v_verifier
+    from uqi.verification_runs
+    where question_id=p_question_id and verdict='pass' and confidence>=0.90
+    order by checked_at desc limit 1;
+    if v_verifier is null then raise exception 'independent_pass_verification_required'; end if;
+    if v_verifier=p_reviewer_id then raise exception 'verifier_cannot_approve_same_question'; end if;
 
-  if v_question.target_audience='children' then
-    select reviewer_id into v_safety_reviewer
-    from uqi.question_safety_reviews
-    where question_id=p_question_id and decision='approve'
-    order by created_at desc limit 1;
-    if v_question.content_safety_status<>'approved' or v_safety_reviewer is null then
-      raise exception 'child_safety_approval_required';
-    end if;
-    if v_safety_reviewer in (p_reviewer_id,v_verifier) then
-      raise exception 'child_safety_review_must_be_independent';
+    if v_question.target_audience='children' then
+      select reviewer_id into v_safety_reviewer
+      from uqi.question_safety_reviews
+      where question_id=p_question_id and decision='approve'
+      order by created_at desc limit 1;
+      if v_question.content_safety_status<>'approved' or v_safety_reviewer is null then
+        raise exception 'child_safety_approval_required';
+      end if;
+      if v_safety_reviewer in (p_reviewer_id,v_verifier) then
+        raise exception 'child_safety_review_must_be_independent';
+      end if;
     end if;
   end if;
 
