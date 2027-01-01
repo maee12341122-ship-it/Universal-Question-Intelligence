@@ -1,6 +1,11 @@
 -- 019: strengthen draft queue gates and require safety approval before domain review.
 -- This also makes source evidence and time-sensitive validity explicit.
 
+-- Enforce exact fingerprint uniqueness across both games, including concurrent imports.
+-- Audit existing fingerprints before applying this index to a non-empty production bank.
+create unique index if not exists questions_exact_hash_unique_idx
+  on uqi.questions(exact_hash) where exact_hash is not null;
+
 create or replace function uqi.uqi_admin_queue_question(p_question_id uuid)
 returns jsonb
 language plpgsql
