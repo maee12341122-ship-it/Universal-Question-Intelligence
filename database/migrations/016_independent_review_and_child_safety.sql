@@ -142,6 +142,9 @@ begin
   if v_question.target_audience in ('children','family') and p_verdict='pass' then
     if v_question.content_safety_status<>'approved' or not exists (
       select 1 from uqi.question_safety_reviews s
+      join uqi.reviewer_profiles rp on rp.user_id=s.reviewer_id
+        and rp.is_qualified=true
+        and ('all'=any(rp.expertise_categories) or 'child_safety'=any(rp.expertise_categories))
       where s.question_id=p_question_id and s.decision='approve'
         and s.reviewer_id<>v_uid
     ) then raise exception 'independent_child_safety_approval_required'; end if;
@@ -217,11 +220,14 @@ begin
     if v_verifier is null then raise exception 'independent_pass_verification_required'; end if;
     if v_verifier=p_reviewer_id then raise exception 'verifier_cannot_approve_same_question'; end if;
 
-    if v_question.target_audience='children' then
-      select reviewer_id into v_safety_reviewer
-      from uqi.question_safety_reviews
-      where question_id=p_question_id and decision='approve'
-      order by created_at desc limit 1;
+    if v_question.target_audience in ('children','family') then
+      select s.reviewer_id into v_safety_reviewer
+      from uqi.question_safety_reviews s
+      join uqi.reviewer_profiles rp on rp.user_id=s.reviewer_id
+        and rp.is_qualified=true
+        and ('all'=any(rp.expertise_categories) or 'child_safety'=any(rp.expertise_categories))
+      where s.question_id=p_question_id and s.decision='approve'
+      order by s.created_at desc limit 1;
       if v_question.content_safety_status<>'approved' or v_safety_reviewer is null then
         raise exception 'child_safety_approval_required';
       end if;
