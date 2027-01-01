@@ -109,13 +109,21 @@ async function handler(req,res) {
     const codes=new Map(cs.map(x=>[x.id,x.code]));
     const rows=await db('questions',q);
     const safe=(rows||[]).filter(x=>!x.valid_until||Date.parse(x.valid_until)>Date.now()).map(x=>({id:x.id,category:codes.get(x.category_id),type:x.question_type,difficulty:x.difficulty,language:x.language,question:x.question_text,asOf:x.as_of_at,options:(x.question_options||[]).sort((a,b)=>a.option_order-b.option_order).map(o=>({order:o.option_order,text:o.option_text})),hints:(x.question_hints||[]).sort((a,b)=>a.hint_order-b.hint_order).map(h=>({order:h.hint_order,text:h.hint_text}))}));
-    return send(res,200,{data:safe,page:{limit,offset,nextOffset:safe.length===limit?offset+limit:null}});
+    const expiresAt=new Date(Date.now()+10*60*1000).toISOString();
+    const issued=safe.map(question=>({question,ticket:'uqi_ticket_'+randomBytes(32).toString('base64url')}));
+    if(issued.length)await db('question_delivery_tickets',{},'POST',issued.map(x=>({ticket_hash:hash(x.ticket),question_id:x.question.id,game_key:game.game_key,expires_at:expiresAt})),'return=minimal');
+    try{await db('question_delivery_tickets',{expires_at:'lt.'+new Date(Date.now()-86400000).toISOString()},'DELETE',undefined,'return=minimal');}catch{}
+    const feed=issued.map(x=>({...x.question,ticket:x.ticket,ticketExpiresAt:expiresAt}));
+    return send(res,200,{data:feed,page:{limit,offset,nextOffset:feed.length===limit?offset+limit:null}});
   }
 
   if(req.method==='POST'&&u.pathname==='/api/v1/answers/check'){
     const game=await gameAuth(req),b=await body(req);
-    if(typeof b.questionId!=='string'||! /^[0-9a-f-]{36}$/i.test(b.questionId))throw new HttpError(400,'invalid_question_id');
-    const qs=await db('questions',{select:'id,category_id,question_type,language,correct_answer,explanation,valid_until',id:'eq.'+b.questionId,status:'eq.approved',limit:1});
+    if(typeof b.ticket!=='string'||!b.ticket.startsWith('uqi_ticket_'))throw new HttpError(400,'answer_ticket_required');
+    const consumedRaw=await db('rpc/consume_question_ticket',{},'POST',{p_ticket_hash:hash(b.ticket),p_game_key:game.game_key},'return=representation');
+    const consumed=Array.isArray(consumedRaw)?consumedRaw[0]:consumedRaw;
+    if(!consumed?.valid||!consumed.question_id)throw new HttpError(409,'answer_ticket_expired_or_already_used');
+    const qs=await db('questions',{select:'id,category_id,question_type,language,correct_answer,explanation,valid_until',id:'eq.'+consumed.question_id,status:'eq.approved',limit:1});
     const q=qs?.[0];if(!q||(q.valid_until&&Date.parse(q.valid_until)<=Date.now()))throw new HttpError(404,'published_question_not_found');
     const cc=await db('categories',{select:'code',id:'eq.'+q.category_id,limit:1}),code=cc?.[0]?.code;
     if(!game.allowed_categories.includes(code)||!game.allowed_languages.includes(q.language))throw new HttpError(403,'game_not_allowed_for_question');
