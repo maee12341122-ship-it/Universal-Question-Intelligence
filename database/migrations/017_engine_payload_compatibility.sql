@@ -173,6 +173,20 @@ begin
     raise exception 'unsupported_stage_interaction_mode';
   end if;
 
+  if exists(
+    select 1 from uqi.game_stage_questions sq
+    where sq.question_id=p_question_id
+  ) then
+    if exists(
+      select 1 from uqi.game_stage_questions sq
+      where sq.question_id=p_question_id and sq.game_code=v_stage.game_code
+    ) then
+      raise exception 'question_already_assigned_in_game';
+    else
+      raise exception 'question_cannot_be_shared_between_games';
+    end if;
+  end if;
+
   insert into uqi.game_stage_questions(
     game_code,stage_id,question_id,slot_order,interaction_mode
   ) values(
