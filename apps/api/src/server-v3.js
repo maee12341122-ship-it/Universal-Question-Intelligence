@@ -66,7 +66,6 @@ async function gameAuth(req) {
   if(!k||k.revoked_at||(k.expires_at&&Date.parse(k.expires_at)<=Date.now()))throw new HttpError(401,'invalid_or_expired_game_key');
   const games=await db('game_integrations',{select:'id,game_key,display_name,active,allowed_categories,allowed_languages',id:'eq.'+k.game_id,active:'eq.true',limit:1});
   if(!games?.[0])throw new HttpError(403,'game_integration_disabled');
-  await db('game_api_keys',{id:'eq.'+k.id},{},undefined); // key record is read-only here; no secret is returned.
   return games[0];
 }
 async function reviewerAuth(req) {
