@@ -1,15 +1,28 @@
-name: UQI CI
+name: UQI Flutter CI
 on:
   push:
   pull_request:
 jobs:
-  test:
+  flutter:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
         with:
-          node-version: 22
-      - run: npm test
-      - run: npm run check
-      - run: docker build -t uqi-api:ci .
+          channel: stable
+      - name: Test UQI Flutter package
+        working-directory: packages/flutter
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+      - name: Test Flutter admin dashboard
+        working-directory: apps/admin_flutter
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+      - name: Build Flutter Web admin
+        working-directory: apps/admin_flutter
+        run: flutter build web --release
