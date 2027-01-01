@@ -41,7 +41,7 @@ begin
   where game_code=v_stage.game_code and active=true;
   if not found then raise exception 'game_not_active'; end if;
 
-  select * into v_question from uqi.questions where id=p_question_id;
+  select * into v_question from uqi.questions where id=p_question_id for update;
   if not found then raise exception 'question_not_found'; end if;
   if v_question.status<>'approved' then raise exception 'question_not_approved'; end if;
   if v_question.language<>v_stage.language then raise exception 'question_language_mismatch'; end if;
