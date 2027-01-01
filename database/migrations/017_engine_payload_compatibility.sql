@@ -21,6 +21,9 @@ declare
   v_right_unique integer;
   v_item_count integer;
   v_item_unique integer;
+  v_answer_count integer;
+  v_answer_left_unique integer;
+  v_answer_right_unique integer;
 begin
   if v_uid is null or not exists(
     select 1 from uqi.reviewer_profiles where user_id=v_uid and is_qualified=true
@@ -67,6 +70,32 @@ begin
       raise exception 'matching_payload_invalid';
     end if;
 
+    select count(*),count(distinct split_part(pair,'=',1)),
+      count(distinct split_part(pair,'=',2))
+      into v_answer_count,v_answer_left_unique,v_answer_right_unique
+    from regexp_split_to_table(v_question.correct_answer,',') as answer_pairs(pair)
+    where position('=' in pair)>0;
+
+    if v_answer_count<>v_left_count
+      or v_answer_left_unique<>v_left_count
+      or v_answer_right_unique<>v_right_count
+      or exists(
+        select 1 from jsonb_array_elements(v_question.question_payload->'leftItems') li
+        where not exists(
+          select 1 from regexp_split_to_table(v_question.correct_answer,',') as answer_pairs(pair)
+          where split_part(pair,'=',1)=li->>'id'
+        )
+      )
+      or exists(
+        select 1 from jsonb_array_elements(v_question.question_payload->'rightItems') ri
+        where not exists(
+          select 1 from regexp_split_to_table(v_question.correct_answer,',') as answer_pairs(pair)
+          where split_part(pair,'=',2)=ri->>'id'
+        )
+      ) then
+      raise exception 'matching_answer_mapping_invalid';
+    end if;
+
   elsif v_stage.engine_mode in ('sequence','word_order') then
     if v_question.question_type not in ('short_answer','logic_puzzle')
       or v_question.question_payload->>'interactionMode'<>v_stage.engine_mode
@@ -81,6 +110,20 @@ begin
       or exists(select 1 from jsonb_array_elements(v_question.question_payload->'items') x
         where coalesce(trim(x->>'id'),'')='' or coalesce(trim(x->>'text'),'')='') then
       raise exception 'sequence_payload_invalid';
+    end if;
+
+    select count(*),count(distinct trim(part))
+      into v_answer_count,v_answer_left_unique
+    from regexp_split_to_table(v_question.correct_answer,',') as answer_parts(part);
+    if v_answer_count<>v_item_count or v_answer_left_unique<>v_item_count
+      or exists(
+        select 1 from regexp_split_to_table(v_question.correct_answer,',') as answer_parts(part)
+        where not exists(
+          select 1 from jsonb_array_elements(v_question.question_payload->'items') item
+          where item->>'id'=trim(part)
+        )
+      ) then
+      raise exception 'sequence_answer_order_invalid';
     end if;
 
   elsif v_stage.engine_mode='multiple_choice' then
