@@ -177,17 +177,49 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
     setState(() { _busy = true; _error = null; _notice = null; });
     try {
       final decoded = jsonDecode(_draftJson.text);
-      if (decoded is! Map) throw const FormatException('يجب أن يكون JSON كائناً.');
-      final result = _asMap(await widget.client.rpc(
-        'uqi_admin_create_question',
-        params: {'p_payload': Map<String, dynamic>.from(decoded)},
-      ));
-      final id = result['questionId']?.toString();
-      if (!mounted) return;
-      setState(() {
-        _lastDraftId = id;
-        _notice = id == null ? 'تم تنفيذ الطلب.' : 'تم إنشاء المسودة: $id';
-      });
+      if (decoded is List) {
+        final result = _asMap(await widget.client.rpc(
+          'uqi_admin_create_question_batch',
+          params: {'p_payload': decoded},
+        ));
+        final created = (result['created'] as num?)?.toInt() ?? 0;
+        final failed = (result['failed'] as num?)?.toInt() ?? 0;
+        final rows = _asList(result['results']);
+        String? lastId;
+        for (final row in rows.reversed) {
+          final item = _asMap(row['result']);
+          final id = item['questionId']?.toString();
+          if (row['success'] == true && id != null) {
+            lastId = id;
+            break;
+          }
+        }
+        if (!mounted) return;
+        setState(() {
+          _lastDraftId = lastId;
+          _notice = 'اكتمل الاستيراد: $created مسودة، وفشل $failed. '
+              'الحد الأقصى للدفعة الواحدة 50 سؤالاً.';
+          if (failed > 0) {
+            _error = rows
+                .where((row) => row['success'] != true)
+                .map((row) => 'عنصر ${row['index']}: ${row['error']}')
+                .join(' · ');
+          }
+        });
+      } else if (decoded is Map) {
+        final result = _asMap(await widget.client.rpc(
+          'uqi_admin_create_question',
+          params: {'p_payload': Map<String, dynamic>.from(decoded)},
+        ));
+        final id = result['questionId']?.toString();
+        if (!mounted) return;
+        setState(() {
+          _lastDraftId = id;
+          _notice = id == null ? 'تم تنفيذ الطلب.' : 'تم إنشاء المسودة: $id';
+        });
+      } else {
+        throw const FormatException('يجب أن يكون JSON كائناً أو قائمة أسئلة.');
+      }
     } on FormatException catch (e) {
       if (mounted) setState(() => _error = 'صيغة JSON غير صحيحة: ${e.message}');
     } on PostgrestException catch (e) {
@@ -379,7 +411,7 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
           Text('إنشاء مسودة سؤال', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 6),
           const Text(
-            'أدخل السؤال مع أربعة خيارات وثلاثة تلميحات ومصدر حقيقي وتقييم صعوبة. '
+            'أدخل سؤالاً واحداً ككائن JSON أو دفعة حتى 50 سؤالاً كمصفوفة. يجب أن يحتوي كل سؤال على خياراته وتلميحاته ومصدره وتقييم صعوبته. '
             'المسودة لا تصبح منشورة تلقائياً.',
           ),
           const SizedBox(height: 12),
