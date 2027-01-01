@@ -9,7 +9,13 @@ class UqiClient {
   /// Use the same UQI Auth project for a short-lived anonymous player identity
   /// when the game does not sign the player into UQI directly.
   Future<void> ensurePlayerSession({bool allowAnonymous = true}) async {
-    if (supabase.auth.currentUser != null) return;
+    // The game apps use an independent persisted UQI client with automatic
+    // background token refresh disabled. Refresh on demand before RPC requests
+    // so no permanent timer is kept alive while the game is idle or in tests.
+    if (supabase.auth.currentSession != null) {
+      await supabase.auth.getSession();
+      return;
+    }
     if (!allowAnonymous) {
       throw const UqiException('authentication_required');
     }
