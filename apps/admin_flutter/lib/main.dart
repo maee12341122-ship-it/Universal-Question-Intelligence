@@ -262,37 +262,6 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
     }
   }
 
-  Future<void> _verifyQuestion(Map<String, dynamic> question) async {
-    final id = question['id']?.toString();
-    if (id == null || id.isEmpty) return;
-    setState(() { _busy = true; _error = null; _notice = null; });
-    try {
-      await widget.client.rpc(
-        'uqi_admin_record_verification',
-        params: {
-          'p_question_id': id,
-          'p_verdict': 'pass',
-          'p_confidence': 0.95,
-          'p_findings': {
-            'method': 'manual_independent_review',
-            'answerChecked': true,
-            'sourceChecked': true,
-            'hintsChecked': true,
-            'difficultyChecked': true,
-          },
-        },
-      );
-      if (mounted) setState(() => _notice = 'سُجل التحقق. يجب أن يعتمد السؤال مراجع آخر غير المتحقق.');
-      await _loadDashboard();
-    } on PostgrestException catch (e) {
-      if (mounted) setState(() => _error = e.message);
-    } catch (e) {
-      if (mounted) setState(() => _error = 'تعذر تسجيل التحقق: $e');
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
   Future<void> _review(Map<String, dynamic> question, String decision) async {
     final id = question['id']?.toString();
     if (id == null || id.isEmpty) return;
@@ -748,11 +717,6 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
             ],
             const SizedBox(height: 12),
             Wrap(spacing: 8, runSpacing: 8, children: [
-              OutlinedButton.icon(
-                onPressed: _busy ? null : () => _verifyQuestion(q),
-                icon: const Icon(Icons.fact_check_outlined),
-                label: const Text('تحقق مستقل'),
-              ),
               FilledButton(
                 onPressed: _busy ? null : () => _review(q, 'approve'),
                 child: const Text('اعتماد'),
