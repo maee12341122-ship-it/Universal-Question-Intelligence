@@ -66,6 +66,21 @@ List<String> validateQuestionDraftInput(Object decoded) {
     if (q['contentSafetyStatus'] != 'unreviewed') {
       errors.add('${prefix}يجب أن تبقى حالة السلامة unreviewed حتى يراجعها مختص.');
     }
+    if (q['targetAudience'] == 'children') {
+      final ageMin = q['ageMin'];
+      final ageMax = q['ageMax'];
+      if (ageMin is! num || ageMax is! num || ageMin < 6 ||
+          ageMax > 14 || ageMin > ageMax) {
+        errors.add('${prefix}حدد شريحة عمرية واضحة للأطفال بين 6 و14 سنة.');
+      }
+    }
+    if (q['category'] == 'football') {
+      final asOf = DateTime.tryParse(q['asOfAt']?.toString() ?? '');
+      final validUntil = DateTime.tryParse(q['validUntil']?.toString() ?? '');
+      if (asOf == null || validUntil == null || !validUntil.isAfter(asOf)) {
+        errors.add('${prefix}حقائق كرة القدم تحتاج تاريخ تحقق وتاريخ انتهاء صلاحية.');
+      }
+    }
 
     final hints = q['hints'];
     if (hints is! List || hints.length != 3) {
