@@ -1,0 +1,278 @@
+[
+  {
+    "contentId": "ISL-WA-0001",
+    "category": "islamic",
+    "questionType": "multiple_choice",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "ما رقم سورة الكهف في ترتيب المصحف؟",
+    "correctAnswer": "18",
+    "explanation": "يعرض فهرس المصحف الإلكتروني سورة الكهف في المرتبة الثامنة عشرة.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "16",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "17",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "18",
+        "isCorrect": true
+      },
+      {
+        "order": 4,
+        "text": "19",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "تقع بعد سورة الإسراء."
+      },
+      {
+        "order": 2,
+        "text": "تأتي قبل مريم."
+      },
+      {
+        "order": 3,
+        "text": "الرقم هو 18."
+      }
+    ],
+    "sources": [
+      {
+        "title": "المصحف الإلكتروني — فهرس السور",
+        "url": "https://quran.ksu.edu.sa/index.php?l=e",
+        "publisher": "مشروع المصحف الإلكتروني بجامعة الملك سعود",
+        "type": "official",
+        "evidenceExcerpt": "يظهر فهرس السور الإسراء 17 ثم الكهف 18 ثم مريم 19.",
+        "reliabilityScore": 0.98,
+        "reliabilityNote": "فهرس السور في مشروع المصحف الإلكتروني؛ يلزم اعتماد مراجع مختص."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "استرجاع ترتيب سورة من الفهرس.",
+      "estimatedSuccessRate": 0.9
+    }
+  },
+  {
+    "contentId": "ISL-WA-0002",
+    "category": "islamic",
+    "questionType": "short_answer",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "ما رقم سورة طه في ترتيب المصحف؟",
+    "correctAnswer": "20",
+    "explanation": "يضع فهرس المصحف الإلكتروني سورة طه في المرتبة العشرين.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "تأتي بعد مريم."
+      },
+      {
+        "order": 2,
+        "text": "رقم مريم 19."
+      },
+      {
+        "order": 3,
+        "text": "السورة التالية هي 20."
+      }
+    ],
+    "sources": [
+      {
+        "title": "المصحف الإلكتروني — فهرس السور",
+        "url": "https://quran.ksu.edu.sa/index.php?l=e",
+        "publisher": "مشروع المصحف الإلكتروني بجامعة الملك سعود",
+        "type": "official",
+        "evidenceExcerpt": "يعرض الفهرس مريم 19 ثم طه 20 ثم الأنبياء 21.",
+        "reliabilityScore": 0.98,
+        "reliabilityNote": "فهرس السور في مشروع المصحف الإلكتروني؛ يلزم اعتماد مراجع مختص."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "استنتاج رقم من ترتيب متسلسل.",
+      "estimatedSuccessRate": 0.75
+    }
+  },
+  {
+    "contentId": "ISL-WA-0003",
+    "category": "islamic",
+    "questionType": "multiple_choice",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "ما السورة التي تحمل الرقم 22 في فهرس المصحف الإلكتروني؟",
+    "correctAnswer": "الحج",
+    "explanation": "يظهر فهرس المصحف الإلكتروني سورة الحج في المرتبة الثانية والعشرين.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "الأنبياء",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "الحج",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "المؤمنون",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "النور",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "تقع بعد سورة الأنبياء."
+      },
+      {
+        "order": 2,
+        "text": "رقم الأنبياء 21."
+      },
+      {
+        "order": 3,
+        "text": "السورة التالية هي الحج."
+      }
+    ],
+    "sources": [
+      {
+        "title": "المصحف الإلكتروني — فهرس السور",
+        "url": "https://quran.ksu.edu.sa/index.php?l=e",
+        "publisher": "مشروع المصحف الإلكتروني بجامعة الملك سعود",
+        "type": "official",
+        "evidenceExcerpt": "يظهر الفهرس الأنبياء 21 ثم الحج 22 ثم المؤمنون 23.",
+        "reliabilityScore": 0.98,
+        "reliabilityNote": "فهرس السور في مشروع المصحف الإلكتروني؛ يلزم اعتماد مراجع مختص."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "ربط الرقم باسم السورة.",
+      "estimatedSuccessRate": 0.72
+    }
+  },
+  {
+    "contentId": "ISL-WA-0004",
+    "category": "islamic",
+    "questionType": "true_false",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "سورة النمل تأتي في ترتيب المصحف بعد سورة الشعراء مباشرة.",
+    "correctAnswer": "صح",
+    "explanation": "يعرض الفهرس سورة الشعراء برقم 26 ثم سورة النمل برقم 27.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "الشعراء تحمل الرقم 26."
+      },
+      {
+        "order": 2,
+        "text": "النمل تأتي بعدها في الفهرس."
+      },
+      {
+        "order": 3,
+        "text": "تحقق من الرقم 27."
+      }
+    ],
+    "sources": [
+      {
+        "title": "المصحف الإلكتروني — فهرس السور",
+        "url": "https://quran.ksu.edu.sa/index.php?l=e",
+        "publisher": "مشروع المصحف الإلكتروني بجامعة الملك سعود",
+        "type": "official",
+        "evidenceExcerpt": "يعرض فهرس المصحف الشعراء 26 ثم النمل 27 ثم القصص 28.",
+        "reliabilityScore": 0.98,
+        "reliabilityNote": "فهرس السور في مشروع المصحف الإلكتروني؛ يلزم اعتماد مراجع مختص."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "التحقق من تسلسل سورتين.",
+      "estimatedSuccessRate": 0.72
+    }
+  },
+  {
+    "contentId": "ISL-WA-0005",
+    "category": "islamic",
+    "questionType": "multiple_choice",
+    "difficulty": 3,
+    "language": "ar",
+    "questionText": "أي سورة تأتي مباشرة بعد سورة النمل في ترتيب المصحف؟",
+    "correctAnswer": "القصص",
+    "explanation": "يظهر فهرس المصحف سورة النمل برقم 27 ثم سورة القصص برقم 28.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "الشعراء",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "النمل",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "القصص",
+        "isCorrect": true
+      },
+      {
+        "order": 4,
+        "text": "العنكبوت",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "النمل رقمها 27."
+      },
+      {
+        "order": 2,
+        "text": "انتقل إلى الرقم التالي مباشرة."
+      },
+      {
+        "order": 3,
+        "text": "السورة رقم 28 هي القصص."
+      }
+    ],
+    "sources": [
+      {
+        "title": "المصحف الإلكتروني — فهرس السور",
+        "url": "https://quran.ksu.edu.sa/index.php?l=e",
+        "publisher": "مشروع المصحف الإلكتروني بجامعة الملك سعود",
+        "type": "official",
+        "evidenceExcerpt": "يعرض الفهرس النمل 27 ثم القصص 28 ثم العنكبوت 29.",
+        "reliabilityScore": 0.98,
+        "reliabilityNote": "فهرس السور في مشروع المصحف الإلكتروني؛ يلزم اعتماد مراجع مختص."
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "استنتاج العنصر التالي من تسلسل موثق.",
+      "estimatedSuccessRate": 0.55
+    }
+  }
+]
