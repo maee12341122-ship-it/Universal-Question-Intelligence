@@ -89,3 +89,12 @@ Child-audience drafts must include \`learningObjective\`, \`skill\`, \`ageBand\`
 
 The admin verification action requires a human-selected verdict, a manually entered confidence estimate and explicit checks for independent solving, source support, option correctness, hint progression, age/safety and difficulty. It no longer submits a hard-coded confidence value or pre-filled successful findings. The RPC still enforces qualified reviewer expertise and a passing confidence threshold; approval must be completed by a different qualified reviewer.
   
+
+
+## 14. Database-enforced child content gates
+
+Migration \`016_child_safe_question_content_gate.sql\` adds a private PostgreSQL validator used by the authoritative publication, assignment and stage-publication paths. For questions assigned to العبقري الصغير, the database requires a children/family audience, an approved safety status, non-sensitive content, an age range within 3–14, a matching supported age band, a learning objective, skill, cognitive process, misconception target, content theme and curriculum tag.
+
+The database also requires qualified child-safety expertise for verification and approval of child/family questions. A player-stage assignment for العبقري الصغير is rejected when the question language or target difficulty differs from the stage, or when the child-content gate fails. Stage publication rechecks this gate even after assignment.
+
+These are enforcement checks, not content generation. They do not create questions, invent evidence, or waive human source inspection. They preserve old player data and legacy stage records.
