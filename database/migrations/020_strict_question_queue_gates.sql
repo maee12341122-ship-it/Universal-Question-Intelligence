@@ -220,3 +220,7 @@ begin
   return jsonb_build_object('queued',true,'questionId',p_question_id);
 end;
 $function$;
+
+-- Keep the SECURITY DEFINER queue RPC behind authenticated reviewer checks.
+revoke all on function uqi.uqi_admin_queue_question(uuid) from public,anon;
+grant execute on function uqi.uqi_admin_queue_question(uuid) to authenticated;
