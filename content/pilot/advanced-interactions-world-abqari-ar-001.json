@@ -26,7 +26,12 @@
           "id": "divide_two",
           "text": "اقسم الطرفين على 2"
         }
-      ]
+      ],
+      "learningObjective": "ترتيب عمليات حل معادلة خطية حتى الوصول إلى قيمة المتغير.",
+      "skill": "المعادلات الخطية وعكس العمليات.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الاعتقاد أن تطبيق العملية على طرف واحد فقط يحافظ على المساواة."
     },
     "hints": [
       {
@@ -57,7 +62,11 @@
       "rationale": "تسلسل ثلاث عمليات جبرية مترابطة.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "contentTheme": "رياضيات: حل المعادلات",
+    "curriculumTag": "MATH-ALG-LINEAR"
   },
   {
     "contentId": "ENG-WA-MATCH-0001",
@@ -100,7 +109,12 @@
           "id": "four",
           "text": "4 أضلاع"
         }
-      ]
+      ],
+      "learningObjective": "مطابقة الأشكال الهندسية بعدد أضلاعها الصحيح.",
+      "skill": "تصنيف الأشكال وفق خصائصها الهندسية.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الخلط بين اسم الشكل وعدد أضلاعه أو زواياه."
     },
     "hints": [
       {
@@ -131,6 +145,10 @@
       "rationale": "مطابقة خصائص هندسية مباشرة مع التحقق من عدد الأضلاع.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentTheme": "رياضيات: الأشكال الهندسية",
+    "curriculumTag": "MATH-GEOMETRY-POLYGONS"
   }
 ]
