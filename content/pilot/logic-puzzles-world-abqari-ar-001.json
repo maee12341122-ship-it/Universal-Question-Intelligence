@@ -1,0 +1,686 @@
+[
+  {
+    "contentId": "PUZ-WA-0001",
+    "category": "puzzles",
+    "questionType": "multiple_choice",
+    "difficulty": 3,
+    "language": "ar",
+    "questionText": "إذا كانت خمس آلات متماثلة تعمل بشكل مستقل وتنتج خمس قطع في خمس دقائق، فكم دقيقة تحتاج مئة آلة متماثلة لإنتاج مئة قطعة؟",
+    "correctAnswer": "5 دقائق",
+    "explanation": "كل آلة تنتج قطعة واحدة في خمس دقائق؛ لذلك تعمل مئة آلة بالتوازي لإنتاج مئة قطعة خلال المدة نفسها.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "دقيقة واحدة",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "5 دقائق",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "20 دقيقة",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "100 دقيقة",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "احسب إنتاج الآلة الواحدة أولاً."
+      },
+      {
+        "order": 2,
+        "text": "كل آلة تنتج قطعة خلال خمس دقائق."
+      },
+      {
+        "order": 3,
+        "text": "الآلات تعمل بالتوازي لا بالتتابع."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "كل آلة تنتج قطعة واحدة في خمس دقائق؛ لذلك تعمل مئة آلة بالتوازي لإنتاج مئة قطعة خلال المدة نفسها.",
+        "reliabilityNote": "لغز أصلي؛ يجب على مراجع مستقل اختبار البرهان ووحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "تحليل معدل إنتاج متوازٍ مع افتراض تماثل الآلات.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "تحليل الإنتاج المتوازي لآلات متماثلة باستخدام معدل ثابت لكل آلة.",
+      "skill": "النسب والتفكير في التوازي ومعدلات الإنتاج.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "ضرب زمن الإنتاج في عدد الآلات بدلاً من فهم أنها تعمل بالتوازي."
+    },
+    "contentTheme": "ألغاز: الإنتاج المتوازي",
+    "curriculumTag": "PUZZLE-PARALLEL-RATES",
+    "isSensitive": false
+  },
+  {
+    "contentId": "PUZ-WA-0002",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 3,
+    "language": "ar",
+    "questionText": "ثلاثة أعداد زوجية متتالية مجموعها 42. ما العدد الأوسط؟",
+    "correctAnswer": "14",
+    "explanation": "لنفرض الأوسط س؛ العددان الآخران س−2 وس+2، فيكون 3س=42 ومنه س=14.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "الأعداد الزوجية المتتالية تفصل بينها 2."
+      },
+      {
+        "order": 2,
+        "text": "الأوسط يبعد 2 عن كل طرف."
+      },
+      {
+        "order": 3,
+        "text": "مجموع الأعداد الثلاثة يساوي ثلاثة أمثال الأوسط."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "لنفرض الأوسط س؛ العددان الآخران س−2 وس+2، فيكون 3س=42 ومنه س=14.",
+        "reliabilityNote": "لغز أصلي؛ يجب على مراجع مستقل اختبار البرهان ووحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 3,
+      "rationale": "تمثيل ثلاثة أعداد متتالية بمعادلة.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "إيجاد العدد الأوسط في ثلاثة أعداد زوجية متتالية من مجموعها.",
+      "skill": "المتوسط والتمثيل الجبري البسيط.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "استخدام مجموع العددين الطرفيين فقط أو نسيان تساوي الفروق."
+    },
+    "contentTheme": "ألغاز: الأعداد المتتالية",
+    "curriculumTag": "PUZZLE-CONSECUTIVE-NUMBERS",
+    "isSensitive": false
+  },
+  {
+    "contentId": "PUZ-WA-0003",
+    "category": "puzzles",
+    "questionType": "multiple_choice",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "في نمط المربعات الكاملة 1، 4، 9، 16، 25، ما العدد التالي؟",
+    "correctAnswer": "36",
+    "explanation": "هذه مربعات الأعداد 1 إلى 5؛ العدد التالي هو 6² ويساوي 36.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "30",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "32",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "36",
+        "isCorrect": true
+      },
+      {
+        "order": 4,
+        "text": "49",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "كل حد ناتج ضرب عدد في نفسه."
+      },
+      {
+        "order": 2,
+        "text": "بعد 5² يأتي 6²."
+      },
+      {
+        "order": 3,
+        "text": "احسب 6 × 6."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "هذه مربعات الأعداد 1 إلى 5؛ العدد التالي هو 6² ويساوي 36.",
+        "reliabilityNote": "لغز أصلي؛ يجب على مراجع مستقل اختبار البرهان ووحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "اكتشاف نمط رياضي محدد.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "إكمال نمط يعتمد على مربعات الأعداد الطبيعية.",
+      "skill": "التعرف على الأنماط والتربيع.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "اعتبار الفروق المتزايدة أعداداً عشوائية بدلاً من ملاحظة المربعات."
+    },
+    "contentTheme": "ألغاز: المربعات الكاملة",
+    "curriculumTag": "PUZZLE-SQUARE-SEQUENCE",
+    "isSensitive": false
+  },
+  {
+    "contentId": "PUZ-WA-0004",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 4,
+    "language": "ar",
+    "questionText": "ما أصغر عدد صحيح موجب إذا قسمته على 3 كان الباقي 2، وإذا قسمته على 5 كان الباقي 4؟",
+    "correctAnswer": "14",
+    "explanation": "الأعداد التي باقي قسمتها على 5 يساوي 4 هي 4، 9، 14،...؛ أولها الذي يعطي باقي 2 عند القسمة على 3 هو 14.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "ابدأ بالأعداد التي ينتهي باقي قسمتها على 5 بالعدد 4."
+      },
+      {
+        "order": 2,
+        "text": "جرّب أول مرشح يحقق شرط القسمة على 5."
+      },
+      {
+        "order": 3,
+        "text": "تحقق من تحقق الشرطين معاً."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "الأعداد التي باقي قسمتها على 5 يساوي 4 هي 4، 9، 14،...؛ أولها الذي يعطي باقي 2 عند القسمة على 3 هو 14.",
+        "reliabilityNote": "لغز أصلي؛ يجب على مراجع مستقل اختبار البرهان ووحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 4,
+      "rationale": "تقاطع شرطين لباقي القسمة مع إثبات الأصغرية.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "إيجاد أصغر عدد يحقق شرطين لباقي القسمة معاً.",
+      "skill": "الحساب بت合同ات بسيطة والتحقق من الشروط.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "التوقف عند أول عدد يحقق شرطاً واحداً دون التحقق من الشرط الآخر."
+    },
+    "contentTheme": "ألغاز: البواقي والقسمة",
+    "curriculumTag": "PUZZLE-MODULAR-ARITHMETIC",
+    "isSensitive": false
+  },
+  {
+    "contentId": "PUZ-WA-0005",
+    "category": "puzzles",
+    "questionType": "multiple_choice",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "كم قياس الزاوية الأصغر بين عقربي الساعة عند الثالثة تماماً؟",
+    "correctAnswer": "90 درجة",
+    "explanation": "عند الثالثة يكون عقرب الدقائق عند 12 وعقرب الساعات عند 3؛ بينهما ربع دورة، أي 90 درجة.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "45 درجة",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "90 درجة",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "120 درجة",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "180 درجة",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "الدقائق عند 12."
+      },
+      {
+        "order": 2,
+        "text": "الساعات عند 3."
+      },
+      {
+        "order": 3,
+        "text": "المسافة ربع دائرة."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "عند الثالثة يكون عقرب الدقائق عند 12 وعقرب الساعات عند 3؛ بينهما ربع دورة، أي 90 درجة.",
+        "reliabilityNote": "لغز أصلي؛ يجب على مراجع مستقل اختبار البرهان ووحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "تحويل موضعين على الساعة إلى زاوية.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "حساب الزاوية الأصغر بين عقربي الساعة عند وقت محدد.",
+      "skill": "ربط مواضع الساعة بالزوايا والدوران.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "اعتبار المسافة بين الرقمين على الساعة عدداً من الدقائق لا زاوية."
+    },
+    "contentTheme": "ألغاز: الزوايا والساعة",
+    "curriculumTag": "PUZZLE-CLOCK-ANGLES",
+    "isSensitive": false
+  },
+  {
+    "contentId": "PUZ-WA-0006",
+    "category": "puzzles",
+    "questionType": "multiple_choice",
+    "difficulty": 4,
+    "language": "ar",
+    "questionText": "حنفيتان تملآن خزاناً: الأولى وحدها في 6 ساعات والثانية وحدها في 3 ساعات. كم ساعة تحتاجان معاً إذا كان معدل كل منهما ثابتاً؟",
+    "correctAnswer": "ساعتان",
+    "explanation": "معدل الأولى 1/6 خزان في الساعة والثانية 1/3؛ المجموع 1/2 خزان في الساعة، فيمتلئ الخزان خلال ساعتين.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "ساعة واحدة",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "ساعتان",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "3 ساعات",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "4 ساعات",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "اجمع معدلي الملء لا الزمنين."
+      },
+      {
+        "order": 2,
+        "text": "1/6 + 1/3 = 1/2 خزان في الساعة."
+      },
+      {
+        "order": 3,
+        "text": "نصف خزان في الساعة يعني خزاناً كاملاً في ساعتين."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "معدل الأولى 1/6 خزان في الساعة والثانية 1/3؛ المجموع 1/2 خزان في الساعة، فيمتلئ الخزان خلال ساعتين.",
+        "reliabilityNote": "لغز أصلي؛ يجب على مراجع مستقل اختبار البرهان ووحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 4,
+      "rationale": "جمع معدلات متزامنة ثم أخذ مقلوب المعدل.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "حساب زمن ملء خزان من معدلي تدفق متزامنين.",
+      "skill": "جمع المعدلات والعمل بالكسور.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "جمع الأزمنة مباشرة بدلاً من جمع معدلات العمل."
+    },
+    "contentTheme": "ألغاز: المعدلات المشتركة",
+    "curriculumTag": "PUZZLE-COMBINED-RATES",
+    "isSensitive": false
+  },
+  {
+    "contentId": "PUZ-WA-0007",
+    "category": "puzzles",
+    "questionType": "multiple_choice",
+    "difficulty": 3,
+    "language": "ar",
+    "questionText": "تحرك شخص 3 كيلومترات شمالاً ثم 4 كيلومترات شرقاً في خطين متعامدين. ما المسافة المستقيمة بين نقطة البداية والنهاية؟",
+    "correctAnswer": "5 كيلومترات",
+    "explanation": "يشكل المساران ضلعين قائمين؛ وفق فيثاغورس المسافة² = 3² + 4² = 25، فالمسافة 5.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "4 كيلومترات",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "5 كيلومترات",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "6 كيلومترات",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "7 كيلومترات",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "المساران متعامدان."
+      },
+      {
+        "order": 2,
+        "text": "استخدم مربعَي الضلعين."
+      },
+      {
+        "order": 3,
+        "text": "الجذر التربيعي لـ25 هو 5."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "يشكل المساران ضلعين قائمين؛ وفق فيثاغورس المسافة² = 3² + 4² = 25، فالمسافة 5.",
+        "reliabilityNote": "لغز أصلي؛ يجب على مراجع مستقل اختبار البرهان ووحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 3,
+      "rationale": "تطبيق نظرية فيثاغورس على مسار مركب.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "إيجاد المسافة المستقيمة بين نقطتين عبر مسارين متعامدين.",
+      "skill": "تطبيق نظرية فيثاغورس على مثلث قائم.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "جمع طولي المسارين مباشرة بدلاً من حساب الوتر."
+    },
+    "contentTheme": "رياضيات: فيثاغورس",
+    "curriculumTag": "MATH-PYTHAGORAS",
+    "isSensitive": false
+  },
+  {
+    "contentId": "PUZ-WA-0008",
+    "category": "puzzles",
+    "questionType": "true_false",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "إذا كانت كل عناصر المجموعة أ تنتمي إلى المجموعة ب، ولا يوجد أي عنصر من ب في المجموعة ج، فلا يمكن أن ينتمي عنصر من أ إلى ج.",
+    "correctAnswer": "صح",
+    "explanation": "كل عنصر من أ هو عنصر من ب؛ وبما أن ب منفصلة عن ج، فلا يمكن لعنصر من أ أن يكون في ج.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "ابدأ بالعلاقة بين أ وب."
+      },
+      {
+        "order": 2,
+        "text": "كل عنصر من أ يدخل ضمن ب."
+      },
+      {
+        "order": 3,
+        "text": "ب لا تتقاطع مع ج."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "كل عنصر من أ هو عنصر من ب؛ وبما أن ب منفصلة عن ج، فلا يمكن لعنصر من أ أن يكون في ج.",
+        "reliabilityNote": "لغز أصلي؛ يجب على مراجع مستقل اختبار البرهان ووحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "استنتاج منطقي من احتواء مجموعات وانفصالها.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "options": [
+      {
+        "order": 1,
+        "text": "صح",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "خطأ",
+        "isCorrect": false
+      }
+    ],
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "استنتاج نتيجة من احتواء مجموعة في أخرى وانفصال مجموعة ثالثة عنها.",
+      "skill": "الاستدلال بالمجموعات والاحتواء.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "الخلط بين انتماء عنصر إلى مجموعة واشتراك مجموعتين في عناصر."
+    },
+    "contentTheme": "ألغاز: منطق المجموعات",
+    "curriculumTag": "PUZZLE-SET-LOGIC",
+    "isSensitive": false
+  },
+  {
+    "contentId": "PUZ-WA-0009",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 3,
+    "language": "ar",
+    "questionText": "في صف، ترتيب ناصر الثاني عشر من الأمام والثامن من الخلف. كم طالباً في الصف؟",
+    "correctAnswer": "19",
+    "explanation": "نجمع 12 و8 ثم نطرح 1 لأن ناصراً عُدّ مرتين: 12 + 8 − 1 = 19.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "الترتيبان يشملان الشخص نفسه."
+      },
+      {
+        "order": 2,
+        "text": "اجمع الرقمين."
+      },
+      {
+        "order": 3,
+        "text": "اطرح واحداً لمنع العد المكرر."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "نجمع 12 و8 ثم نطرح 1 لأن ناصراً عُدّ مرتين: 12 + 8 − 1 = 19.",
+        "reliabilityNote": "لغز أصلي؛ يجب على مراجع مستقل اختبار البرهان ووحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 3,
+      "rationale": "دمج ترتيبين من طرفين مختلفين.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "حساب العدد الكلي في صف من ترتيبين متعاكسين مع منع العد المكرر.",
+      "skill": "العد من الطرفين وتصحيح التكرار.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "نسيان طرح الشخص الذي تم احتسابه من الطرفين."
+    },
+    "contentTheme": "ألغاز: العد المزدوج",
+    "curriculumTag": "PUZZLE-DOUBLE-COUNT",
+    "isSensitive": false
+  },
+  {
+    "contentId": "PUZ-WA-0010",
+    "category": "puzzles",
+    "questionType": "multiple_choice",
+    "difficulty": 4,
+    "language": "ar",
+    "questionText": "عدد من منزلتين مجموع رقميه 9، وإذا عكسنا رقميه نقص العدد بمقدار 27. ما العدد الأصلي؟",
+    "correctAnswer": "63",
+    "explanation": "إذا كان الرقمان أ وب، فـ أ+ب=9 و9(أ−ب)=27؛ إذن أ−ب=3، ومنهما أ=6 وب=3، فالعدد 63.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "36",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "54",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "63",
+        "isCorrect": true
+      },
+      {
+        "order": 4,
+        "text": "72",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "مثّل العدد باستخدام متغير للعشرات وآخر للآحاد."
+      },
+      {
+        "order": 2,
+        "text": "فرق العددين عند عكسهما يساوي تسعة أمثال فرق الرقمين."
+      },
+      {
+        "order": 3,
+        "text": "حل شرطي المجموع والفرق معاً."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "إذا كان الرقمان أ وب، فـ أ+ب=9 و9(أ−ب)=27؛ إذن أ−ب=3، ومنهما أ=6 وب=3، فالعدد 63.",
+        "reliabilityNote": "لغز أصلي؛ يجب على مراجع مستقل اختبار البرهان ووحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 4,
+      "rationale": "حل نظام معادلتين بسيطتين لاستخراج الرقمين.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "حل عدد من رقمين باستخدام مجموع الرقمين والفرق الناتج عن عكس الترتيب.",
+      "skill": "صياغة معادلتين بسيطتين لحل رقمين مجهولين.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "اعتبار فرق العددين مساوياً لفرق الرقمين دون مراعاة قيمة المنزلة."
+    },
+    "contentTheme": "ألغاز: الجبر والقيمة المنزلية",
+    "curriculumTag": "PUZZLE-DIGIT-ALGEBRA",
+    "isSensitive": false
+  }
+]
