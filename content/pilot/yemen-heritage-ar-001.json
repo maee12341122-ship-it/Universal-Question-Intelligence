@@ -62,7 +62,18 @@
       "rationale": "استدعاء مدة تاريخية مباشرة.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "استخراج المدة التاريخية التقريبية التي تذكرها اليونسكو لسكنى صنعاء القديمة.",
+      "skill": "قراءة المعلومة التاريخية من مصدر مرجعي.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين تاريخ المدينة وتاريخ إدراجها في قائمة التراث العالمي."
+    },
+    "contentTheme": "ثقافة يمنية: صنعاء القديمة",
+    "curriculumTag": "YEMEN-HERITAGE-SANAA"
   },
   {
     "contentId": "CUL-AR-0002",
@@ -127,7 +138,18 @@
       "rationale": "ربط مصطلح معماري بمادة البناء.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "التعرف على المادة التقليدية المستخدمة في أبراج بيوت صنعاء القديمة.",
+      "skill": "تمييز مواد العمارة التراثية.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "اعتبار المباني التاريخية في صنعاء مبنية من مادة واحدة حديثة."
+    },
+    "contentTheme": "ثقافة يمنية: العمارة التقليدية",
+    "curriculumTag": "YEMEN-HERITAGE-ARCHITECTURE"
   },
   {
     "contentId": "CUL-AR-0003",
@@ -182,7 +204,18 @@
         "text": "خطأ",
         "isCorrect": false
       }
-    ]
+    ],
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "تفسير وصف شبام بأنها مثال للتخطيط العمراني الرأسي.",
+      "skill": "ربط شكل المباني بمفهوم التخطيط العمراني.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "الخلط بين التخطيط الرأسي والتوسع الأفقي للمدينة."
+    },
+    "contentTheme": "ثقافة يمنية: شبام التاريخية",
+    "curriculumTag": "YEMEN-HERITAGE-SHIBAM"
   },
   {
     "contentId": "CUL-AR-0004",
@@ -247,7 +280,18 @@
       "rationale": "استرجاع رقم محدد من مصدر.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "استرجاع أقصى عدد للطوابق المذكور لبعض بيوت شبام التاريخية.",
+      "skill": "استخراج معلومة كمية من وصف التراث.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "تعميم ارتفاع مبنى واحد على جميع البيوت دون الرجوع إلى الوصف."
+    },
+    "contentTheme": "ثقافة يمنية: عمارة شبام",
+    "curriculumTag": "YEMEN-HERITAGE-SHIBAM"
   },
   {
     "contentId": "CUL-AR-0005",
@@ -312,7 +356,18 @@
       "rationale": "ربط الموقع بفترة تاريخية.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "ربط المدينة المسوّرة الحالية في شبام بالقرن التاريخي الذي تصفه اليونسكو.",
+      "skill": "ترتيب الفترات التاريخية وفهم التسلسل الزمني.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "الخلط بين تاريخ المدينة المسوّرة والجذور الأقدم للاستيطان في الوادي."
+    },
+    "contentTheme": "ثقافة يمنية: تاريخ شبام",
+    "curriculumTag": "YEMEN-HERITAGE-SHIBAM"
   },
   {
     "contentId": "CUL-AR-0006",
@@ -377,7 +432,18 @@
       "rationale": "تحديد فترة زمنية من مصدر موثوق.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "تحديد الفترة التي كانت فيها زبيد عاصمة لليمن وفق مصدر اليونسكو.",
+      "skill": "قراءة مدى زمني تاريخي.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين قرون الازدهار الثقافي وفترة العاصمة السياسية."
+    },
+    "contentTheme": "ثقافة يمنية: تاريخ زبيد",
+    "curriculumTag": "YEMEN-HERITAGE-ZABID"
   },
   {
     "contentId": "CUL-AR-0007",
@@ -432,7 +498,18 @@
         "text": "خطأ",
         "isCorrect": false
       }
-    ]
+    ],
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "تحديد الموقع الجغرافي لمدينة زبيد التاريخية ضمن منطقة تهامة.",
+      "skill": "ربط المعالم التراثية بأقاليم اليمن.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين الساحل التهامي والمناطق الجبلية الداخلية."
+    },
+    "contentTheme": "جغرافيا وتراث اليمن: زبيد",
+    "curriculumTag": "YEMEN-HERITAGE-ZABID"
   },
   {
     "contentId": "CUL-AR-0008",
@@ -497,6 +574,17 @@
       "rationale": "دمج ثلاث قرائن في وصف مركب.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "جمع أكثر من خاصية معمارية وجغرافية في وصف صحيح لشبام.",
+      "skill": "دمج المعلومات المكانية والمعمارية.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "اختزال شهرة شبام إلى عمر المباني دون مراعاة نمط البناء الرأسي وموقع المدينة."
+    },
+    "contentTheme": "ثقافة يمنية: القيمة العمرانية لشبام",
+    "curriculumTag": "YEMEN-HERITAGE-SHIBAM"
   }
 ]
