@@ -164,7 +164,7 @@ void mainQualityValidationTests() {
     final drafts = List.generate(51, (index) => validDraft()
       ..['contentId'] = 'BATCH-$index'
       ..['questionText'] = 'سؤال تدريبي مختلف رقم $index حول المجموعة الشمسية.');
-    expect(validateQuestionDraftInput(drafts), isEmpty);
+    expect(validateQuestionDraftInput(drafts), isNotEmpty);
     expect(
       () => parseQuestionDraftInput(jsonEncode(drafts)),
       throwsFormatException,
