@@ -29,7 +29,15 @@ CREATE TEMP TABLE test_created_questions (
   label text primary key,
   question_id uuid not null
 );
-GRANT SELECT ON test_payloads TO authenticated;
+CREATE TEMP TABLE test_stage (
+  stage_id uuid primary key
+);
+INSERT INTO test_stage(stage_id)
+SELECT id FROM uqi.game_stages
+WHERE game_code='little_genius' AND stage_number=1002
+  AND engine_mode='multiple_choice' AND target_difficulty=1
+  AND language='ar' AND stage_status='planned';
+GRANT SELECT ON test_payloads,test_stage TO authenticated;
 GRANT SELECT,INSERT ON test_created_questions TO authenticated;
 
 INSERT INTO test_payloads(label,payload) VALUES
@@ -322,6 +330,48 @@ SELECT 1 / (
    WHERE id=(SELECT question_id FROM test_created_questions WHERE label='child_mcq'))
 )::int AS child_question_is_approved_only_after_full_review;
 
+-- An author is not allowed to assign even an approved question to a stage.
+SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
+SET ROLE authenticated;
+DO $assert_author_cannot_assign$
+DECLARE
+  v_message text;
+  v_question_id uuid;
+  v_stage_id uuid;
+BEGIN
+  SELECT question_id INTO v_question_id FROM test_created_questions WHERE label='child_mcq';
+  SELECT stage_id INTO v_stage_id FROM test_stage;
+  BEGIN
+    PERFORM uqi.uqi_admin_assign_question_to_stage(v_stage_id,v_question_id,1);
+    RAISE EXCEPTION 'TEST_FAILED_author_assigned_question_to_stage';
+  EXCEPTION WHEN OTHERS THEN
+    GET STACKED DIAGNOSTICS v_message = MESSAGE_TEXT;
+    IF v_message <> 'reviewer_not_authorized' THEN RAISE; END IF;
+  END;
+END
+$assert_author_cannot_assign$;
+RESET ROLE;
+
+-- A separate qualified reviewer may assign the approved question to a matching engine.
+SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000004',false);
+SET ROLE authenticated;
+SELECT 1 / (
+  ((uqi.uqi_admin_assign_question_to_stage(
+    (SELECT stage_id FROM test_stage),
+    (SELECT question_id FROM test_created_questions WHERE label='child_mcq'),
+    1
+  )->>'assigned')::boolean)
+)::int AS approved_question_assigned_to_matching_engine;
+RESET ROLE;
+
+SELECT
+  1 / ((SELECT count(*) FROM uqi.game_stage_questions
+    WHERE stage_id=(SELECT stage_id FROM test_stage)
+      AND question_id=(SELECT question_id FROM test_created_questions WHERE label='child_mcq')
+      AND interaction_mode='multiple_choice')=1)::int AS matching_engine_assignment_recorded,
+  1 / ((SELECT stage_status='pending_review' FROM uqi.game_stages
+    WHERE id=(SELECT stage_id FROM test_stage)))::int AS assigned_stage_enters_review;
+
 -- The database rejects a true/false item containing only one choice.
 SELECT set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000003',false);
 SET ROLE authenticated;
@@ -341,6 +391,10 @@ WHERE actor_id IN (
   '00000000-0000-4000-8000-000000000004',
   '00000000-0000-4000-8000-000000000005'
 );
+DELETE FROM uqi.game_stage_questions
+WHERE stage_id=(SELECT stage_id FROM test_stage);
+UPDATE uqi.game_stages SET stage_status='planned',published_at=NULL,updated_at=now()
+WHERE id=(SELECT stage_id FROM test_stage);
 DELETE FROM uqi.questions
 WHERE id IN (SELECT question_id FROM test_created_questions);
 DELETE FROM uqi.reviewer_profiles
