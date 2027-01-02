@@ -20,14 +20,14 @@ Object parseQuestionDraftInput(String source) {
 
 String _normalizeQuestionSimilarity(String value) {
   return value.toLowerCase()
-      .replaceAll(RegExp(r'[\\u064B-\\u065F\\u0670\\u0640]'), '')
+      .replaceAll(RegExp(r'[\u064B-\u065F\u0670\u0640]'), '')
       .replaceAll(RegExp(r'[أإآ]'), 'ا')
       .replaceAll('ى', 'ي')
       .replaceAll('ؤ', 'و')
       .replaceAll('ئ', 'ي')
-      .replaceAll(RegExp(r'[^a-z0-9\\u0621-\\u064A\\u0660-\\u0669]+'), ' ')
+      .replaceAll(RegExp(r'[^a-z0-9\u0621-\u064A\u0660-\u0669]+'), ' ')
       .trim()
-      .replaceAll(RegExp(r'\\s+'), ' ');
+      .replaceAll(RegExp(r'\s+'), ' ');
 }
 
 Set<String> _questionTrigrams(String value) {
