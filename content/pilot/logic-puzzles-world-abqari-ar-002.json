@@ -63,7 +63,16 @@
       "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "questionPayload": {
+      "learningObjective": "تحديد العدد الطبيعي التالي ضمن تسلسل العد التصاعدي.",
+      "skill": "العد التصاعدي للأعداد الطبيعية.",
+      "ageBand": "6-8",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "تجاوز عدد عند العد أو الخلط بين السابق واللاحق."
+    },
+    "contentTheme": "رياضيات: الأعداد الطبيعية",
+    "curriculumTag": "MATH-NATURAL-NUMBERS"
   },
   {
     "contentId": "PUZ-WA-0012",
@@ -107,7 +116,16 @@
       "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "questionPayload": {
+      "learningObjective": "حساب رصيد كتب بعد إضافة عدد ثم استعارة عدد آخر.",
+      "skill": "الجمع والطرح في مسألة من خطوتين.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "نسيان أن الاستعارة تقلل عدد الكتب المتبقية."
+    },
+    "contentTheme": "رياضيات: الجمع والطرح",
+    "curriculumTag": "MATH-ADD-SUBTRACT"
   },
   {
     "contentId": "PUZ-WA-0013",
@@ -151,7 +169,16 @@
       "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "questionPayload": {
+      "learningObjective": "إيجاد العدد الأوسط لثلاثة أعداد متتالية من مجموعها.",
+      "skill": "المتوسط الحسابي للأعداد المتتالية.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "اعتبار العدد الأوسط يساوي مجموع العددين الطرفيين."
+    },
+    "contentTheme": "رياضيات: المتوسط والأعداد المتتالية",
+    "curriculumTag": "MATH-AVERAGE-CONSECUTIVE"
   },
   {
     "contentId": "PUZ-WA-0014",
@@ -217,7 +244,16 @@
       "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "questionPayload": {
+      "learningObjective": "حل مسألة مجموع نسبتين لتحديد قيمة الجزء الأصغر.",
+      "skill": "النسبة والتناسب والمعادلات البسيطة.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "اعتبار المجموع ضعف العدد الأصغر بدلاً من ثلاثة أمثاله."
+    },
+    "contentTheme": "رياضيات: النسبة والتناسب",
+    "curriculumTag": "MATH-RATIO-PROPORTION"
   },
   {
     "contentId": "PUZ-WA-0015",
@@ -261,6 +297,15 @@
       "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "questionPayload": {
+      "learningObjective": "تعظيم حاصل ضرب ثلاثة أعداد صحيحة مختلفة مع ثبات مجموعها.",
+      "skill": "تحليل القيود والمقارنة بين احتمالات عددية.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "اختيار أعداد متباعدة بدلاً من فحص تقارب العوامل عند ثبات المجموع."
+    },
+    "contentTheme": "ألغاز: التحسين العددي",
+    "curriculumTag": "PUZZLE-INTEGER-OPTIMIZATION"
   }
 ]
