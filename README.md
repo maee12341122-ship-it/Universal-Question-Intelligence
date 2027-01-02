@@ -78,3 +78,20 @@ This is an additive integration path, not a migration of the old levels. The 1,0
 ## Migration reproducibility status
 
 The live project has 32 applied historical migrations and the repository still tracks 15 chronological migration files; 17 historical SQL files remain missing. A separately reviewed live recovery snapshot now captures the current schema and all 10,000 blueprint stage rows. GitHub Actions run [UQI Recovery Snapshot Validation](https://github.com/maee12341122-ship-it/Universal-Question-Intelligence/actions/runs/53209951183), which successfully restored the snapshot to clean PostgreSQL 17 and checked its counts and security boundaries. This makes the current baseline reproducible, but it does not recreate the exact historical migration sequence. See [migration reconciliation](docs/migration-reconciliation.md) and [snapshot restore instructions](database/snapshots/README.md).
+
+
+## Child learning and question authoring
+
+- See [the child-learning curriculum, hint ladder and stage difficulty map](docs/child-learning-curriculum-ar.md).
+- The admin import runs a deterministic question-batch preflight before sending drafts to Supabase.
+- A draft is not approved by passing client checks. Evidence inspection, qualified independent verification and separate human approval remain mandatory.
+
+
+### Database child-safety gate
+
+Migration \`database/migrations/016_child_safe_question_content_gate.sql\` enforces the age, safety, curriculum metadata and qualified child-safety reviewer requirements inside PostgreSQL for child-game content and stages.
+
+
+### Legacy content audit
+
+See [the Arabic read-only audit report](docs/legacy-content-audit-ar.md) for the existing Little Genius catalogue, the current 5,000-level World Genius/LUGHZ database, UQI mapping discrepancies, and security notes. No legacy player or level data was changed.

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'question_batch_input.dart';
+import 'question_batch_validator.dart';
 
 const uqiSupabaseUrl = String.fromEnvironment(
   'UQI_SUPABASE_URL',
@@ -64,15 +65,27 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
   final _draftJson = TextEditingController(text: _draftTemplate);
 
   static const _draftTemplate = '''{
-  "category": "puzzles",
+  "category": "science",
   "questionType": "multiple_choice",
   "difficulty": 1,
   "language": "ar",
-  "questionText": "اكتب نص السؤال هنا",
-  "correctAnswer": "الإجابة الصحيحة",
-  "explanation": "اكتب شرحاً واضحاً يوضح سبب صحة الإجابة.",
-  "targetAudience": "general",
+  "questionText": "اكتب نص السؤال الحقيقي هنا",
+  "correctAnswer": "اكتب الإجابة الصحيحة",
+  "explanation": "اكتب شرحاً يوضح سبب صحة الإجابة.",
+  "targetAudience": "children",
   "contentSafetyStatus": "unreviewed",
+  "isSensitive": false,
+  "ageMin": 6,
+  "ageMax": 8,
+  "contentTheme": "plants",
+  "curriculumTag": "plant_basics",
+  "questionPayload": {
+    "learningObjective": "اكتب الهدف التعليمي المحدد",
+    "skill": "اكتب المهارة التي يتدرب عليها الطفل",
+    "ageBand": "6-8",
+    "cognitiveProcess": "فهم",
+    "misconceptionTargeted": "اكتب الفكرة الخاطئة التي يعالجها السؤال"
+  },
   "options": [
     {"order": 1, "text": "الخيار الأول", "isCorrect": true},
     {"order": 2, "text": "الخيار الثاني", "isCorrect": false},
@@ -81,16 +94,16 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
   ],
   "hints": [
     {"order": 1, "text": "تلميح توجيهي لا يكشف الإجابة"},
-    {"order": 2, "text": "تلميح يضيّق نطاق التفكير"},
-    {"order": 3, "text": "تلميح أقوى دون ذكر الإجابة"}
+    {"order": 2, "text": "تلميح يوضح علاقة أو يضيّق الاحتمالات"},
+    {"order": 3, "text": "قرينة أقوى دون ذكر الإجابة"}
   ],
   "sources": [
     {
       "title": "اسم المصدر الحقيقي",
-      "url": "https://example.org",
+      "url": "",
       "publisher": "الجهة الناشرة",
       "type": "official",
-      "evidenceExcerpt": "اقتباس قصير أو دليل محدد من المصدر",
+      "evidenceExcerpt": "ضع مقتطفاً محدداً من المصدر يثبت المعلومة",
       "reliabilityScore": 0.8
     }
   ],
@@ -183,6 +196,10 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
     setState(() { _busy = true; _error = null; _notice = null; });
     try {
       final decoded = parseQuestionDraftInput(_draftJson.text);
+      final validationErrors = validateQuestionDraftInput(decoded);
+      if (validationErrors.isNotEmpty) {
+        throw FormatException(validationErrors.join('\n'));
+      }
       if (decoded is List) {
         final result = _asMap(await widget.client.rpc(
           'uqi_admin_create_question_batch',
@@ -227,7 +244,7 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
         throw const FormatException('يجب أن يكون JSON كائناً أو قائمة أسئلة.');
       }
     } on FormatException catch (e) {
-      if (mounted) setState(() => _error = 'صيغة JSON غير صحيحة: ${e.message}');
+      if (mounted) setState(() => _error = 'فشلت فحوصات المسودة: ${e.message}');
     } on PostgrestException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } catch (e) {
@@ -265,24 +282,162 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
   Future<void> _verifyQuestion(Map<String, dynamic> question) async {
     final id = question['id']?.toString();
     if (id == null || id.isEmpty) return;
+
+    final confidenceController = TextEditingController();
+    final notesController = TextEditingController();
+    final checks = <String, bool>{
+      'independentlySolved': false,
+      'sourceSupportsAnswer': false,
+      'optionsChecked': false,
+      'hintsProgressive': false,
+      'ageAndSafetyChecked': false,
+      'difficultyChecked': false,
+    };
+    var verdict = 'uncertain';
+
+    final verification = await showDialog<Map<String, dynamic>>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (dialogContext, setDialogState) {
+          final confidence = double.tryParse(confidenceController.text.trim());
+          final notes = notesController.text.trim();
+          final allChecksComplete = checks.values.every((value) => value);
+          final canSubmit = confidence != null &&
+              confidence >= 0 && confidence <= 1 &&
+              notes.length >= 10 &&
+              (verdict != 'pass' || (confidence >= 0.90 && allChecksComplete));
+
+          Widget checkItem(String key, String label) => CheckboxListTile(
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            value: checks[key],
+            title: Text(label),
+            onChanged: (value) => setDialogState(() => checks[key] = value ?? false),
+          );
+
+          return AlertDialog(
+            title: const Text('تسجيل تحقق مستقل'),
+            content: SizedBox(
+              width: 520,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'لا تسجل نتيجة إلا بعد حل السؤال بنفسك وفتح المصدر ومراجعة التلميحات والعمر. '
+                      'هذا إقرار مراجع بشري مؤهل، وليس نتيجة ذكاء اصطناعي أو قيمة افتراضية.',
+                    ),
+                    const SizedBox(height: 12),
+                    DropdownButtonFormField<String>(
+                      initialValue: verdict,
+                      decoration: const InputDecoration(
+                        labelText: 'نتيجة التحقق',
+                        border: OutlineInputBorder(),
+                      ),
+                      items: const [
+                        DropdownMenuItem(value: 'pass', child: Text('اجتاز التحقق')),
+                        DropdownMenuItem(value: 'uncertain', child: Text('غير محسوم')),
+                        DropdownMenuItem(value: 'fail', child: Text('فشل التحقق')),
+                      ],
+                      onChanged: (value) {
+                        if (value != null) setDialogState(() => verdict = value);
+                      },
+                    ),
+                    const SizedBox(height: 8),
+                    checkItem('independentlySolved', 'حللت السؤال دون النظر إلى الإجابة المسجلة.'),
+                    checkItem('sourceSupportsAnswer', 'فتحت المصدر وتأكدت أنه يدعم الإجابة والشرح.'),
+                    checkItem('optionsChecked', 'راجعت الخيارات وتأكدت من وجود إجابة صحيحة واحدة.'),
+                    checkItem('hintsProgressive', 'راجعت تدرج التلميحات ولم أجد تسريباً للإجابة.'),
+                    checkItem('ageAndSafetyChecked', 'راجعت العمر واللغة وسلامة المحتوى.'),
+                    checkItem('difficultyChecked', 'راجعت الصعوبة وعدد خطوات التفكير.'),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: confidenceController,
+                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      decoration: const InputDecoration(
+                        labelText: 'درجة الثقة التي تقدرها بنفسك (0.00 إلى 1.00)',
+                        helperText: 'لا تستخدم 0.90 أو أكثر إلا إذا كان ذلك تقديرك الحقيقي بعد الفحص.',
+                        border: OutlineInputBorder(),
+                      ),
+                      onChanged: (_) => setDialogState(() {}),
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: notesController,
+                      minLines: 2,
+                      maxLines: 4,
+                      decoration: const InputDecoration(
+                        labelText: 'ملاحظات وأدلة التحقق',
+                        helperText: 'اذكر ما راجعته أو سبب عدم اليقين/الرفض.',
+                        border: OutlineInputBorder(),
+                      ),
+                      onChanged: (_) => setDialogState(() {}),
+                    ),
+                    if (verdict == 'pass' && !allChecksComplete)
+                      const Padding(
+                        padding: EdgeInsets.only(top: 8),
+                        child: Text(
+                          'لا يمكن تسجيل اجتياز التحقق قبل إكمال جميع الفحوص.',
+                          style: TextStyle(color: Colors.red),
+                        ),
+                      ),
+                    if (verdict == 'pass' && confidence != null && confidence < 0.90)
+                      const Padding(
+                        padding: EdgeInsets.only(top: 8),
+                        child: Text(
+                          'اجتياز التحقق يحتاج ثقة بشرية مقدرة لا تقل عن 0.90.',
+                          style: TextStyle(color: Colors.red),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(),
+                child: const Text('إلغاء'),
+              ),
+              FilledButton(
+                onPressed: canSubmit
+                    ? () => Navigator.of(dialogContext).pop({
+                        'verdict': verdict,
+                        'confidence': confidence,
+                        'findings': {
+                          'method': 'qualified_human_independent_checklist',
+                          ...checks,
+                          'reviewerNotes': notes,
+                        },
+                      })
+                    : null,
+                child: const Text('تسجيل نتيجة التحقق'),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+
+    confidenceController.dispose();
+    notesController.dispose();
+    if (verification == null) return;
+
     setState(() { _busy = true; _error = null; _notice = null; });
     try {
       await widget.client.rpc(
         'uqi_admin_record_verification',
         params: {
           'p_question_id': id,
-          'p_verdict': 'pass',
-          'p_confidence': 0.95,
-          'p_findings': {
-            'method': 'manual_independent_review',
-            'answerChecked': true,
-            'sourceChecked': true,
-            'hintsChecked': true,
-            'difficultyChecked': true,
-          },
+          'p_verdict': verification['verdict'],
+          'p_confidence': verification['confidence'],
+          'p_findings': verification['findings'],
         },
       );
-      if (mounted) setState(() => _notice = 'سُجل التحقق. يجب أن يعتمد السؤال مراجع آخر غير المتحقق.');
+      if (mounted) {
+        setState(() => _notice =
+            'سُجلت نتيجة التحقق البشري. يجب أن يعتمد السؤال مراجع مؤهل آخر غير المتحقق.');
+      }
       await _loadDashboard();
     } on PostgrestException catch (e) {
       if (mounted) setState(() => _error = e.message);
