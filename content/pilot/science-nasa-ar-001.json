@@ -53,16 +53,27 @@
         "publisher": "NASA",
         "type": "official",
         "evidenceExcerpt": "تذكر ناسا أن المجموعة الشمسية تضم ثمانية كواكب وخمسة كواكب قزمة.",
-        "reliabilityScore": 0.95
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval",
+        "reliabilityNote": "التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة."
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "استدعاء حقيقة واحدة مباشرة من مصدر رسمي.",
-      "estimatedSuccessRate": 0.9
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     },
     "ageMin": 6,
-    "ageMax": 8
+    "ageMax": 8,
+    "questionPayload": {
+      "learningObjective": "تحديد عدد الكواكب في المجموعة الشمسية وفق تصنيف ناسا.",
+      "skill": "استرجاع معلومة فلكية موثقة.",
+      "ageBand": "6-8",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "احتساب الكواكب القزمة ضمن الكواكب الثمانية."
+    },
+    "contentTheme": "علوم: المجموعة الشمسية",
+    "curriculumTag": "SCI-SOLAR-PLANETS"
   },
   {
     "contentId": "SCI-AR-0002",
@@ -118,16 +129,27 @@
         "publisher": "NASA",
         "type": "official",
         "evidenceExcerpt": "توضح ناسا أن الأرض هي الكوكب الثالث الأقرب إلى الشمس، ولا يسبقها إلا عطارد والزهرة.",
-        "reliabilityScore": 0.95
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval",
+        "reliabilityNote": "التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة."
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "تذكر ترتيب مباشر دون خطوات استدلال متعددة.",
-      "estimatedSuccessRate": 0.88
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     },
     "ageMin": 6,
-    "ageMax": 8
+    "ageMax": 8,
+    "questionPayload": {
+      "learningObjective": "تحديد ترتيب الأرض من حيث بعدها عن الشمس.",
+      "skill": "ترتيب الكواكب من الشمس.",
+      "ageBand": "6-8",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين ترتيب الأرض وترتيبها من حيث الحجم."
+    },
+    "contentTheme": "علوم: ترتيب الكواكب",
+    "curriculumTag": "SCI-PLANET-ORDER"
   },
   {
     "contentId": "SCI-AR-0003",
@@ -161,16 +183,39 @@
         "publisher": "NASA",
         "type": "official",
         "evidenceExcerpt": "تشرح ناسا أن الليل والنهار يحدثان بسبب دوران الأرض، فالجهة المواجهة للشمس تكون نهاراً.",
-        "reliabilityScore": 0.95
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval",
+        "reliabilityNote": "التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة."
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "تمييز سبب علمي أساسي واحد.",
-      "estimatedSuccessRate": 0.9
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     },
     "ageMin": 6,
-    "ageMax": 8
+    "ageMax": 8,
+    "questionPayload": {
+      "learningObjective": "ربط دوران الأرض حول محورها بتعاقب الليل والنهار.",
+      "skill": "فهم حركة الأرض اليومية.",
+      "ageBand": "6-8",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "الخلط بين دوران الأرض حول محورها ودورانها حول الشمس."
+    },
+    "contentTheme": "علوم: حركة الأرض",
+    "curriculumTag": "SCI-EARTH-ROTATION",
+    "options": [
+      {
+        "order": 1,
+        "text": "صح",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "خطأ",
+        "isCorrect": false
+      }
+    ]
   },
   {
     "contentId": "SCI-AR-0004",
@@ -226,16 +271,27 @@
         "publisher": "NASA",
         "type": "official",
         "evidenceExcerpt": "تربط ناسا الفصول بميل الأرض، ويعتمد الفصل على ميل المكان نحو الشمس أو بعيداً عنها.",
-        "reliabilityScore": 0.95
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval",
+        "reliabilityNote": "التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة."
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "ربط سبب ونتيجة وفهم اتجاه الميل.",
-      "estimatedSuccessRate": 0.72
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     },
     "ageMin": 9,
-    "ageMax": 11
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "تفسير تعاقب الفصول بميل محور الأرض.",
+      "skill": "تفسير ظاهرة فلكية بسبب ميل المحور.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "اعتبار تغير الفصول ناتجاً أساساً عن قرب الأرض وبعدها عن الشمس."
+    },
+    "contentTheme": "علوم: الفصول وميل المحور",
+    "curriculumTag": "SCI-EARTH-SEASONS"
   },
   {
     "contentId": "SCI-AR-0005",
@@ -291,16 +347,27 @@
         "publisher": "NASA",
         "type": "official",
         "evidenceExcerpt": "تعرف ناسا التبخر بأنه تحول الماء من سائل إلى غاز، وتصفه كجزء من دورة الماء.",
-        "reliabilityScore": 0.95
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval",
+        "reliabilityNote": "التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة."
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "تمييز مصطلح علمي مباشر.",
-      "estimatedSuccessRate": 0.9
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     },
     "ageMin": 6,
-    "ageMax": 8
+    "ageMax": 8,
+    "questionPayload": {
+      "learningObjective": "تسمية تحول الماء السائل إلى بخار.",
+      "skill": "تمييز حالات المادة وتغيراتها.",
+      "ageBand": "6-8",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين التبخر والتكاثف."
+    },
+    "contentTheme": "علوم: دورة الماء",
+    "curriculumTag": "SCI-WATER-EVAPORATION"
   },
   {
     "contentId": "SCI-AR-0006",
@@ -334,17 +401,27 @@
         "publisher": "NOAA JetStream",
         "type": "official",
         "evidenceExcerpt": "تعرّف NOAA التكاثف بأنه تحول بخار الماء إلى الحالة السائلة، وقد يظهر كسحب أو ندى.",
-        "reliabilityScore": 0.98,
-        "reliabilityNote": "صفحة NOAA التعليمية الرسمية عن الدورة المائية."
+        "reliabilityNote": "صفحة NOAA التعليمية الرسمية عن الدورة المائية. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "تحديد مرحلة من دورة الماء اعتماداً على وصفها.",
-      "estimatedSuccessRate": 0.72
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     },
     "ageMin": 9,
-    "ageMax": 11
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "التعرف على التكاثف بوصفه تحول بخار الماء إلى سائل.",
+      "skill": "تمييز تغيرات حالة الماء.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "الخلط بين التكاثف والتبخر أو الهطول."
+    },
+    "contentTheme": "علوم: دورة الماء",
+    "curriculumTag": "SCI-WATER-CONDENSATION"
   },
   {
     "contentId": "SCI-AR-0007",
@@ -400,16 +477,27 @@
         "publisher": "NASA",
         "type": "official",
         "evidenceExcerpt": "تصف ناسا عطارد والزهرة والأرض والمريخ بأنها الكواكب الأرضية الأربعة الداخلية ذات الأسطح الصخرية.",
-        "reliabilityScore": 0.95
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval",
+        "reliabilityNote": "التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة."
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "جمع أربع عناصر في ترتيب معروف.",
-      "estimatedSuccessRate": 0.68
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     },
     "ageMin": 9,
-    "ageMax": 11
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "تسمية الكواكب الداخلية الصخرية الأربعة.",
+      "skill": "تصنيف الكواكب بحسب تركيبها وموقعها.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "اعتبار الكواكب الغازية ضمن الكواكب الداخلية الصخرية."
+    },
+    "contentTheme": "علوم: الكواكب الأرضية",
+    "curriculumTag": "SCI-TERRESTRIAL-PLANETS"
   },
   {
     "contentId": "SCI-AR-0008",
@@ -465,16 +553,27 @@
         "publisher": "NASA",
         "type": "official",
         "evidenceExcerpt": "تذكر ناسا أن المجموعة الشمسية تشكلت قبل نحو 4.6 مليار سنة من سحابة كثيفة من الغاز والغبار.",
-        "reliabilityScore": 0.95
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval",
+        "reliabilityNote": "التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة."
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 3,
       "rationale": "يتطلب ربط مرحلة التكوين بالمادة الأولية.",
-      "estimatedSuccessRate": 0.58
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     },
     "ageMin": 12,
-    "ageMax": 14
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "وصف المادة الأولية التي تشكلت منها المجموعة الشمسية.",
+      "skill": "ربط نشأة النظام الشمسي بالسديم الأولي.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "الاعتقاد أن الكواكب تجمعت من كواكب مكتملة سابقة."
+    },
+    "contentTheme": "علوم: نشأة المجموعة الشمسية",
+    "curriculumTag": "SCI-SOLAR-FORMATION"
   },
   {
     "contentId": "SCI-AR-0009",
@@ -508,16 +607,39 @@
         "publisher": "NASA",
         "type": "official",
         "evidenceExcerpt": "تذكر ناسا أن الشمس هي النجم الوحيد في مجموعتنا الشمسية.",
-        "reliabilityScore": 0.95
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval",
+        "reliabilityNote": "التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة."
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "تمييز تصنيف الشمس عن الكواكب.",
-      "estimatedSuccessRate": 0.75
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     },
     "ageMin": 6,
-    "ageMax": 8
+    "ageMax": 8,
+    "questionPayload": {
+      "learningObjective": "تمييز الشمس بوصفها النجم الوحيد في المجموعة الشمسية.",
+      "skill": "التمييز بين النجوم والكواكب والأجرام الأخرى.",
+      "ageBand": "6-8",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "اعتبار الكواكب أو الأقمار نجوماً."
+    },
+    "contentTheme": "علوم: الشمس والنجوم",
+    "curriculumTag": "SCI-SUN-STAR",
+    "options": [
+      {
+        "order": 1,
+        "text": "صح",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "خطأ",
+        "isCorrect": false
+      }
+    ]
   },
   {
     "contentId": "SCI-AR-0010",
@@ -573,15 +695,26 @@
         "publisher": "NASA",
         "type": "official",
         "evidenceExcerpt": "تصف ناسا التبخر ثم تكاثف بخار الماء إلى قطرات سحابية ثم الهطول كمسار أساسي في الدورة.",
-        "reliabilityScore": 0.95
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval",
+        "reliabilityNote": "التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة."
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 3,
       "rationale": "ترتيب ثلاث مراحل مترابطة في دورة الماء.",
-      "estimatedSuccessRate": 0.55
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     },
     "ageMin": 12,
-    "ageMax": 14
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "ترتيب مراحل أساسية من دورة الماء.",
+      "skill": "بناء تسلسل سببي لدورة الماء.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الخلط بين ترتيب التبخر والتكاثف والهطول."
+    },
+    "contentTheme": "علوم: دورة الماء",
+    "curriculumTag": "SCI-WATER-CYCLE"
   }
 ]
