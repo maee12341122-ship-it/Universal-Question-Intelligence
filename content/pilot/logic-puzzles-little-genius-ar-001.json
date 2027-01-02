@@ -72,7 +72,8 @@
       "misconceptionTargeted": "إضافة فرق ثابت بدلاً من ملاحظة التضاعف."
     },
     "contentTheme": "ألغاز: المتتاليات العددية",
-    "curriculumTag": "PUZZLE-NUM-SEQUENCE"
+    "curriculumTag": "PUZZLE-NUM-SEQUENCE",
+    "isSensitive": false
   },
   {
     "contentId": "PUZ-LG-0002",
@@ -125,7 +126,8 @@
       "misconceptionTargeted": "استخدام الجمع مرة أخرى بدلاً من عكس العملية."
     },
     "contentTheme": "ألغاز: العمليات العكسية",
-    "curriculumTag": "PUZZLE-INVERSE-OPERATIONS"
+    "curriculumTag": "PUZZLE-INVERSE-OPERATIONS",
+    "isSensitive": false
   },
   {
     "contentId": "PUZ-LG-0003",
@@ -200,7 +202,8 @@
       "misconceptionTargeted": "الاعتقاد أن تجاوز صاحب المركز الثاني يجعل المتسابق أولاً."
     },
     "contentTheme": "ألغاز: الاستدلال اللفظي",
-    "curriculumTag": "PUZZLE-ORDER-REASONING"
+    "curriculumTag": "PUZZLE-ORDER-REASONING",
+    "isSensitive": false
   },
   {
     "contentId": "PUZ-LG-0004",
@@ -275,7 +278,8 @@
       "misconceptionTargeted": "تبديل منزلة العشرات والآحاد أو طرح الفرق من العدد كله."
     },
     "contentTheme": "ألغاز: القيمة المنزلية",
-    "curriculumTag": "PUZZLE-PLACE-VALUE"
+    "curriculumTag": "PUZZLE-PLACE-VALUE",
+    "isSensitive": false
   },
   {
     "contentId": "PUZ-LG-0005",
@@ -328,7 +332,8 @@
       "misconceptionTargeted": "الاعتقاد أن عدد القطوع يساوي عدد القطع الناتجة."
     },
     "contentTheme": "ألغاز: العد والتقسيم",
-    "curriculumTag": "PUZZLE-CUT-COUNT"
+    "curriculumTag": "PUZZLE-CUT-COUNT",
+    "isSensitive": false
   },
   {
     "contentId": "PUZ-LG-0006",
@@ -403,7 +408,8 @@
       "misconceptionTargeted": "عد الأخ مرة لكل أخت بدلاً من كونه شخصاً واحداً مشتركاً."
     },
     "contentTheme": "ألغاز: العد المنظم",
-    "curriculumTag": "PUZZLE-COUNTING"
+    "curriculumTag": "PUZZLE-COUNTING",
+    "isSensitive": false
   },
   {
     "contentId": "PUZ-LG-0007",
@@ -478,7 +484,8 @@
       "misconceptionTargeted": "الاعتقاد أن ثلاث سحبات تكفي رغم وجود ثلاثة ألوان مختلفة."
     },
     "contentTheme": "ألغاز: مبدأ الحمام",
-    "curriculumTag": "PUZZLE-PIGEONHOLE"
+    "curriculumTag": "PUZZLE-PIGEONHOLE",
+    "isSensitive": false
   },
   {
     "contentId": "PUZ-LG-0008",
@@ -553,7 +560,8 @@
       "misconceptionTargeted": "عد كل مصافحة مرتين عند احتسابها من منظور الطرفين."
     },
     "contentTheme": "ألغاز: التوافيق والعد",
-    "curriculumTag": "PUZZLE-COMBINATION-COUNT"
+    "curriculumTag": "PUZZLE-COMBINATION-COUNT",
+    "isSensitive": false
   },
   {
     "contentId": "PUZ-LG-0009",
@@ -606,7 +614,8 @@
       "misconceptionTargeted": "إضافة الأيام كلها دون اختزال الدورات الأسبوعية."
     },
     "contentTheme": "ألغاز: البواقي والتقويم",
-    "curriculumTag": "PUZZLE-MODULAR-ARITHMETIC"
+    "curriculumTag": "PUZZLE-MODULAR-ARITHMETIC",
+    "isSensitive": false
   },
   {
     "contentId": "PUZ-LG-0010",
@@ -681,6 +690,7 @@
       "misconceptionTargeted": "جمع الترتيبين دون طرح الشخص الذي عُدّ مرتين."
     },
     "contentTheme": "ألغاز: العد من الطرفين",
-    "curriculumTag": "PUZZLE-DOUBLE-COUNT"
+    "curriculumTag": "PUZZLE-DOUBLE-COUNT",
+    "isSensitive": false
   }
 ]
