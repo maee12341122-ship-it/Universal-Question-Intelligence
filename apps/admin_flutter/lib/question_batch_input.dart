@@ -18,6 +18,59 @@ Object parseQuestionDraftInput(String source) {
   throw const FormatException('يجب إدخال كائن سؤال أو مصفوفة أسئلة.');
 }
 
+String _normalizeQuestionSimilarity(String value) {
+  return value.toLowerCase()
+      .replaceAll(RegExp(r'[\\u064B-\\u065F\\u0670\\u0640]'), '')
+      .replaceAll(RegExp(r'[أإآ]'), 'ا')
+      .replaceAll('ى', 'ي')
+      .replaceAll('ؤ', 'و')
+      .replaceAll('ئ', 'ي')
+      .replaceAll(RegExp(r'[^a-z0-9\\u0621-\\u064A\\u0660-\\u0669]+'), ' ')
+      .trim()
+      .replaceAll(RegExp(r'\\s+'), ' ');
+}
+
+Set<String> _questionTrigrams(String value) {
+  final padded = '  $value  ';
+  if (padded.length < 3) return {padded};
+  return {
+    for (var i = 0; i <= padded.length - 3; i++)
+      padded.substring(i, i + 3),
+  };
+}
+
+double _questionDiceSimilarity(String a, String b) {
+  final left = _questionTrigrams(a);
+  final right = _questionTrigrams(b);
+  return (2 * left.intersection(right).length) / (left.length + right.length);
+}
+
+/// Returns likely duplicate pairs across one or more draft packs.
+/// The threshold is a preflight signal, not a human duplicate decision.
+List<String> findSemanticDuplicateIssues(
+  List<Map<String, dynamic>> questions, {
+  double threshold = 0.82,
+}) {
+  final findings = <String>[];
+  final normalized = questions
+      .map((question) =>
+          _normalizeQuestionSimilarity(question['questionText']?.toString() ?? ''))
+      .toList(growable: false);
+  for (var i = 0; i < questions.length; i++) {
+    if (normalized[i].isEmpty) continue;
+    for (var j = i + 1; j < questions.length; j++) {
+      if (normalized[j].isEmpty) continue;
+      final score = _questionDiceSimilarity(normalized[i], normalized[j]);
+      if (score >= threshold) {
+        final leftId = questions[i]['contentId']?.toString() ?? 'index-$i';
+        final rightId = questions[j]['contentId']?.toString() ?? 'index-$j';
+        findings.add('$leftId|$rightId|score=${score.toStringAsFixed(3)}');
+      }
+    }
+  }
+  return findings;
+}
+
 bool _containsPrivateAnswerKey(Object? value) {
   const forbidden = {
     'answer', 'correctanswer', 'correct_answer', 'solution', 'answer_key',
@@ -350,6 +403,11 @@ List<String> validateQuestionDraftInput(Object decoded) {
                 estimatedSuccess > successRange[1]))) {
       errors.add('${prefix}خطوات التفكير يجب أن تطابق مستوى الصعوبة ومبرره واضح؛ اترك معدل النجاح فارغاً حتى تتم معايرته.');
     }
+  }
+
+  final semanticDuplicates = findSemanticDuplicateIssues(questions);
+  for (final pair in semanticDuplicates) {
+    errors.add('توجد أسئلة متقاربة دلالياً تحتاج مراجعة: $pair.');
   }
   return errors;
 }
