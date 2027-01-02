@@ -6,7 +6,7 @@ create or replace function uqi.uqi_admin_child_safety_queue()
 returns jsonb
 language plpgsql
 security definer
-set search_path = pg_catalog, public, uqi, auth
+set search_path = pg_catalog, uqi, auth, public
 as $function$
 declare
   v_uid uuid := auth.uid();
