@@ -272,8 +272,8 @@ create or replace function public.uqi_review_question(
 )
 returns jsonb
 language plpgsql
-security invoker
-set search_path=pg_catalog,public,uqi,auth
+security definer
+set search_path=pg_catalog,auth,uqi
 as $function$
 begin
   if auth.uid() is null then raise exception 'authentication_required'; end if;
@@ -286,9 +286,11 @@ begin
 end;
 $function$;
 
-revoke all on function uqi.review_question(uuid,uuid,uqi.review_decision,text) from public,anon;
+-- The internal function accepts a reviewer_id parameter and must never be
+-- directly executable by API roles. Only the trusted wrapper supplies auth.uid().
+revoke all on function uqi.review_question(uuid,uuid,uqi.review_decision,text)
+  from public,anon,authenticated;
 revoke all on function public.uqi_review_question(uuid,text,text) from public,anon;
-grant execute on function uqi.review_question(uuid,uuid,uqi.review_decision,text) to authenticated;
 grant execute on function public.uqi_review_question(uuid,text,text) to authenticated;
 
 create or replace function public.uqi_admin_review_child_safety(
