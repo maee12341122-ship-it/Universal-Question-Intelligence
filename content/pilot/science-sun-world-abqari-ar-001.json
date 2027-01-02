@@ -1,0 +1,345 @@
+[
+  {
+    "contentId": "SCI-WA-0001",
+    "category": "science",
+    "questionType": "multiple_choice",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "ما نوع الجرم السماوي الذي تمثله الشمس؟",
+    "correctAnswer": "نجم",
+    "explanation": "تصف ناسا الشمس بأنها نجم قزم أصفر يتكون أساساً من الهيدروجين والهيليوم.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "كوكب",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "قمر",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "نجم",
+        "isCorrect": true
+      },
+      {
+        "order": 4,
+        "text": "مذنب",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "الشمس تصدر الضوء والطاقة من داخلها."
+      },
+      {
+        "order": 2,
+        "text": "ليست جسماً يدور حول كوكب."
+      },
+      {
+        "order": 3,
+        "text": "تنتمي إلى فئة الأجرام التي تضيء بذاتها."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Our Sun: Facts",
+        "url": "https://science.nasa.gov/sun/facts/",
+        "publisher": "NASA",
+        "type": "official",
+        "evidenceExcerpt": "تصف ناسا الشمس بأنها نجم قزم أصفر.",
+        "reliabilityNote": "صفحة NASA الرسمية عن الشمس؛ يجب على المراجع مطابقة كل قيمة ووحدتها. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "تصنيف الشمس ضمن الأجرام السماوية بحسب خصائصها الأساسية.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "تصنيف الشمس ضمن الأجرام النجمية.",
+      "skill": "التمييز بين النجوم والكواكب.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "اعتبار الشمس كوكباً لأنها تبدو جسماً مضيئاً في السماء."
+    },
+    "contentTheme": "علوم: الشمس والنجوم",
+    "curriculumTag": "SCI-SUN-STAR",
+    "isSensitive": false
+  },
+  {
+    "contentId": "SCI-WA-0002",
+    "category": "science",
+    "questionType": "short_answer",
+    "difficulty": 3,
+    "language": "ar",
+    "questionText": "ما درجة حرارة نواة الشمس تقريباً بالدرجة المئوية وفق NASA؟",
+    "correctAnswer": "15 مليون درجة مئوية",
+    "explanation": "تذكر ناسا أن حرارة نواة الشمس تقارب 15 مليون درجة مئوية، وهي كافية لاستمرار الاندماج النووي.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "السؤال عن النواة لا السطح."
+      },
+      {
+        "order": 2,
+        "text": "القيمة بالملايين."
+      },
+      {
+        "order": 3,
+        "text": "الوحدة المطلوبة درجة مئوية."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Our Sun: Facts",
+        "url": "https://science.nasa.gov/sun/facts/",
+        "publisher": "NASA",
+        "type": "official",
+        "evidenceExcerpt": "تقدر ناسا حرارة نواة الشمس بنحو 15 مليون درجة مئوية.",
+        "reliabilityNote": "صفحة NASA الرسمية عن الشمس؛ يجب على المراجع مطابقة كل قيمة ووحدتها. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 3,
+      "rationale": "استرجاع قيمة علمية ووحدتها والتمييز بين النواة والسطح.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "استرجاع درجة حرارة نواة الشمس التقريبية وفق NASA.",
+      "skill": "قراءة كمية علمية تقريبية بوحدة محددة.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين درجة حرارة النواة ودرجة حرارة الطبقة المرئية."
+    },
+    "contentTheme": "علوم: بنية الشمس وحرارتها",
+    "curriculumTag": "SCI-SUN-CORE",
+    "isSensitive": false
+  },
+  {
+    "contentId": "SCI-WA-0003",
+    "category": "science",
+    "questionType": "true_false",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "للشمس سطح صلب مثل سطح الأرض.",
+    "correctAnswer": "خطأ",
+    "explanation": "توضح ناسا أن الشمس كرة من البلازما ولا تملك سطحاً صلباً؛ والطبقة التي نراها تسمى الفوتوسفير.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "الشمس ليست كوكباً صخرياً."
+      },
+      {
+        "order": 2,
+        "text": "مادتها بلازما شديدة السخونة."
+      },
+      {
+        "order": 3,
+        "text": "الطبقة المرئية ليست سطحاً صلباً."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Our Sun: Facts",
+        "url": "https://science.nasa.gov/sun/facts/",
+        "publisher": "NASA",
+        "type": "official",
+        "evidenceExcerpt": "توضح ناسا أن الشمس كرة من البلازما ولا تمتلك سطحاً صلباً.",
+        "reliabilityNote": "صفحة NASA الرسمية عن الشمس؛ يجب على المراجع مطابقة كل قيمة ووحدتها. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "تمييز البلازما عن السطح الصلب.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "options": [
+      {
+        "order": 1,
+        "text": "خطأ",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "صح",
+        "isCorrect": false
+      }
+    ],
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "التمييز بين البلازما والسطح الصلب في وصف الشمس.",
+      "skill": "فهم حالات المادة في الأجرام النجمية.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "إسقاط خصائص سطح الأرض الصلب على الشمس."
+    },
+    "contentTheme": "علوم: تركيب الشمس",
+    "curriculumTag": "SCI-SUN-PLASMA",
+    "isSensitive": false
+  },
+  {
+    "contentId": "SCI-WA-0004",
+    "category": "science",
+    "questionType": "multiple_choice",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "ما المسافة التقريبية بين الشمس والأرض؟",
+    "correctAnswer": "150 مليون كيلومتر",
+    "explanation": "تذكر ناسا أن المسافة المتوسطة بين الشمس والأرض تقارب 150 مليون كيلومتر.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "15 مليون كيلومتر",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "150 مليون كيلومتر",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "1.5 مليار كيلومتر",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "15 مليار كيلومتر",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "القيمة أكبر من عشرة ملايين بكثير."
+      },
+      {
+        "order": 2,
+        "text": "الوحدة كيلومتر."
+      },
+      {
+        "order": 3,
+        "text": "تبدأ القيمة بـ150 مليوناً تقريباً."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Our Sun: Facts",
+        "url": "https://science.nasa.gov/sun/facts/",
+        "publisher": "NASA",
+        "type": "official",
+        "evidenceExcerpt": "تقدر ناسا المسافة بين الأرض والشمس بنحو 150 مليون كيلومتر.",
+        "reliabilityNote": "صفحة NASA الرسمية عن الشمس؛ يجب على المراجع مطابقة كل قيمة ووحدتها. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "تمييز رتبة مقدار علمية.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "تذكر متوسط المسافة بين الأرض والشمس.",
+      "skill": "قراءة المسافات الفلكية والتقدير.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين المسافة الفلكية المتوسطة والمسافة اللحظية المتغيرة."
+    },
+    "contentTheme": "علوم: الأرض والشمس",
+    "curriculumTag": "SCI-EARTH-SUN-DISTANCE",
+    "isSensitive": false
+  },
+  {
+    "contentId": "SCI-WA-0005",
+    "category": "science",
+    "questionType": "true_false",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "طاقة الشمس ضرورية لمعظم أشكال الحياة على الأرض.",
+    "correctAnswer": "صح",
+    "explanation": "توضح ناسا أن طاقة الشمس أساسية لمعظم الحياة على الأرض، فهي توفر الضوء والحرارة والطاقة للأنظمة الطبيعية.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "فكر في الضوء والحرارة."
+      },
+      {
+        "order": 2,
+        "text": "النباتات تعتمد على ضوء الشمس."
+      },
+      {
+        "order": 3,
+        "text": "ناسا تصف طاقتها بأنها أساسية للحياة."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Our Sun: Facts",
+        "url": "https://science.nasa.gov/sun/facts/",
+        "publisher": "NASA",
+        "type": "official",
+        "evidenceExcerpt": "توضح ناسا أن طاقة الشمس ضرورية لمعظم أشكال الحياة على الأرض.",
+        "reliabilityNote": "صفحة NASA الرسمية عن الشمس؛ يجب على المراجع مطابقة كل قيمة ووحدتها. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "ربط حقيقة علمية بالحياة اليومية.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "options": [
+      {
+        "order": 1,
+        "text": "صح",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "خطأ",
+        "isCorrect": false
+      }
+    ],
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "تفسير أهمية طاقة الشمس لاستمرار معظم أشكال الحياة على الأرض.",
+      "skill": "ربط الطاقة الشمسية بالنظم الحياتية.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "اعتبار الشمس مصدراً للضوء فقط دون الحرارة والطاقة للنظم الطبيعية."
+    },
+    "contentTheme": "علوم: الطاقة والحياة",
+    "curriculumTag": "SCI-SOLAR-ENERGY",
+    "isSensitive": false
+  }
+]
