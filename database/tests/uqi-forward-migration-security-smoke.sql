@@ -342,7 +342,7 @@ BEGIN
   SELECT question_id INTO v_question_id FROM test_created_questions WHERE label='child_mcq';
   SELECT stage_id INTO v_stage_id FROM test_stage;
   BEGIN
-    PERFORM uqi.uqi_admin_assign_question_to_stage(v_stage_id,v_question_id,1);
+    PERFORM uqi.uqi_admin_assign_question_to_stage(v_stage_id,v_question_id,1::smallint);
     RAISE EXCEPTION 'TEST_FAILED_author_assigned_question_to_stage';
   EXCEPTION WHEN OTHERS THEN
     GET STACKED DIAGNOSTICS v_message = MESSAGE_TEXT;
@@ -359,7 +359,7 @@ SELECT 1 / (
   ((uqi.uqi_admin_assign_question_to_stage(
     (SELECT stage_id FROM test_stage),
     (SELECT question_id FROM test_created_questions WHERE label='child_mcq'),
-    1
+    1::smallint
   )->>'assigned')::boolean)
 )::int AS approved_question_assigned_to_matching_engine;
 RESET ROLE;
