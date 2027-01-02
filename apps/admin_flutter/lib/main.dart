@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'question_batch_input.dart';
-import 'question_batch_validator.dart';
 
 const uqiSupabaseUrl = String.fromEnvironment(
   'UQI_SUPABASE_URL',
@@ -103,19 +102,19 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
       "url": "",
       "publisher": "الجهة الناشرة",
       "type": "official",
-      "evidenceExcerpt": "ضع مقتطفاً محدداً من المصدر يثبت المعلومة",
-      "reliabilityScore": 0.8
+      "evidenceExcerpt": "ضع مقتطفاً محدداً من المصدر يثبت المعلومة"
     }
   ],
   "difficultyAssessment": {
     "reasoningSteps": 1,
-    "rationale": "اشرح لماذا يناسب السؤال مستوى الصعوبة المحدد.",
-    "estimatedSuccessRate": 0.85
+    "rationale": "اشرح لماذا يناسب السؤال مستوى الصعوبة المحدد."
   }
 }''';
   Map<String, dynamic>? _overview;
   List<Map<String, dynamic>> _queue = [];
+  List<Map<String, dynamic>> _safetyQueue = [];
   List<Map<String, dynamic>> _games = [];
+  bool _isSafetyReviewer = false;
 
   bool get _signedIn => widget.client.auth.currentUser != null;
 
@@ -166,7 +165,7 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
   Future<void> _logout() async {
     await widget.client.auth.signOut();
     if (!mounted) return;
-    setState(() { _overview = null; _queue = []; _games = []; _error = null; });
+    setState(() { _overview = null; _queue = []; _safetyQueue = []; _games = []; _isSafetyReviewer = false; _error = null; });
   }
 
   Future<void> _loadDashboard() async {
@@ -177,11 +176,23 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
         widget.client.rpc('uqi_admin_review_queue'),
         widget.client.rpc('uqi_admin_stage_plan'),
       ]);
+      List<Map<String, dynamic>> safetyQueue = [];
+      var isSafetyReviewer = false;
+      try {
+        safetyQueue = _asList(
+          await widget.client.rpc('uqi_admin_child_safety_queue'),
+        );
+        isSafetyReviewer = true;
+      } on PostgrestException catch (e) {
+        if (!e.message.contains('child_safety_reviewer_required')) rethrow;
+      }
       if (!mounted) return;
       setState(() {
         _overview = _asMap(results[0]);
         _queue = _asList(results[1]);
         _games = _asList(results[2]);
+        _safetyQueue = safetyQueue;
+        _isSafetyReviewer = isSafetyReviewer;
       });
     } on PostgrestException catch (e) {
       if (mounted) setState(() => _error = e.message);
@@ -198,7 +209,7 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
       final decoded = parseQuestionDraftInput(_draftJson.text);
       final validationErrors = validateQuestionDraftInput(decoded);
       if (validationErrors.isNotEmpty) {
-        throw FormatException(validationErrors.join('\n'));
+        throw FormatException(validationErrors.join('\\n'));
       }
       if (decoded is List) {
         final result = _asMap(await widget.client.rpc(
@@ -244,7 +255,7 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
         throw const FormatException('يجب أن يكون JSON كائناً أو قائمة أسئلة.');
       }
     } on FormatException catch (e) {
-      if (mounted) setState(() => _error = 'فشلت فحوصات المسودة: ${e.message}');
+      if (mounted) setState(() => _error = 'صيغة JSON غير صحيحة: ${e.message}');
     } on PostgrestException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } catch (e) {
@@ -279,6 +290,87 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
     }
   }
 
+  Future<void> _reviewChildSafety(Map<String, dynamic> question) async {
+    final id = question['id']?.toString();
+    if (id == null || id.isEmpty) return;
+    final notes = TextEditingController();
+    String decision = 'approve';
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: const Text('مراجعة سلامة الأطفال'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text('راجع العمر واللغة والسياق، وخلو المحتوى من العنف أو الإيذاء أو التمييز أو البيانات الشخصية أو الإرشادات الخطرة. لا تعتمد سؤالاً لم تفحصه.'),
+                const SizedBox(height: 12),
+                DropdownButtonFormField<String>(
+                  initialValue: decision,
+                  decoration: const InputDecoration(labelText: 'القرار'),
+                  items: const [
+                    DropdownMenuItem(value: 'approve', child: Text('مناسب للأطفال')),
+                    DropdownMenuItem(value: 'block', child: Text('حظر المحتوى')),
+                  ],
+                  onChanged: (value) => setDialogState(() => decision = value ?? 'approve'),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: notes,
+                  minLines: 3,
+                  maxLines: 5,
+                  decoration: const InputDecoration(
+                    labelText: 'ملاحظات المراجع (20 حرفاً على الأقل)',
+                    border: OutlineInputBorder(),
+                  ),
+                  onChanged: (_) => setDialogState(() {}),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('إلغاء')),
+            FilledButton(
+              onPressed: notes.text.trim().length >= 20
+                  ? () => Navigator.pop(dialogContext, true)
+                  : null,
+              child: const Text('تسجيل مراجعة السلامة'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (confirmed != true) {
+      notes.dispose();
+      return;
+    }
+
+    setState(() { _busy = true; _error = null; _notice = null; });
+    try {
+      final result = _asMap(await widget.client.rpc(
+        'uqi_admin_review_child_safety',
+        params: {
+          'p_question_id': id,
+          'p_decision': decision,
+          'p_notes': notes.text.trim(),
+        },
+      ));
+      if (mounted) {
+        setState(() => _notice = 'سُجلت مراجعة سلامة الأطفال: ${result['contentSafetyStatus'] ?? decision}.');
+      }
+      await _loadDashboard();
+    } on PostgrestException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } catch (e) {
+      if (mounted) setState(() => _error = 'تعذر تسجيل مراجعة السلامة: $e');
+    } finally {
+      notes.dispose();
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   Future<void> _verifyQuestion(Map<String, dynamic> question) async {
     final id = question['id']?.toString();
     if (id == null || id.isEmpty) return;
@@ -304,15 +396,17 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
           final allChecksComplete = checks.values.every((value) => value);
           final canSubmit = confidence != null &&
               confidence >= 0 && confidence <= 1 &&
-              notes.length >= 10 &&
-              (verdict != 'pass' || (confidence >= 0.90 && allChecksComplete));
+              notes.length >= 20 &&
+              (verdict != 'pass' ||
+                  (confidence >= 0.90 && allChecksComplete));
 
           Widget checkItem(String key, String label) => CheckboxListTile(
             dense: true,
             contentPadding: EdgeInsets.zero,
             value: checks[key],
             title: Text(label),
-            onChanged: (value) => setDialogState(() => checks[key] = value ?? false),
+            onChanged: (value) =>
+                setDialogState(() => checks[key] = value ?? false),
           );
 
           return AlertDialog(
@@ -341,7 +435,9 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
                         DropdownMenuItem(value: 'fail', child: Text('فشل التحقق')),
                       ],
                       onChanged: (value) {
-                        if (value != null) setDialogState(() => verdict = value);
+                        if (value != null) {
+                          setDialogState(() => verdict = value);
+                        }
                       },
                     ),
                     const SizedBox(height: 8),
@@ -357,7 +453,7 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
                       decoration: const InputDecoration(
                         labelText: 'درجة الثقة التي تقدرها بنفسك (0.00 إلى 1.00)',
-                        helperText: 'لا تستخدم 0.90 أو أكثر إلا إذا كان ذلك تقديرك الحقيقي بعد الفحص.',
+                        helperText: 'اكتب تقديرك الحقيقي بعد الفحص؛ لا توجد قيمة افتراضية.',
                         border: OutlineInputBorder(),
                       ),
                       onChanged: (_) => setDialogState(() {}),
@@ -368,7 +464,7 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
                       minLines: 2,
                       maxLines: 4,
                       decoration: const InputDecoration(
-                        labelText: 'ملاحظات وأدلة التحقق',
+                        labelText: 'ملاحظات وأدلة التحقق (20 حرفاً على الأقل)',
                         helperText: 'اذكر ما راجعته أو سبب عدم اليقين/الرفض.',
                         border: OutlineInputBorder(),
                       ),
@@ -406,8 +502,14 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
                         'confidence': confidence,
                         'findings': {
                           'method': 'qualified_human_independent_checklist',
-                          ...checks,
-                          'reviewerNotes': notes,
+                          // Exact keys consumed by migration 017.
+                          'answerChecked':
+                              checks['independentlySolved']! && checks['optionsChecked']!,
+                          'sourceChecked': checks['sourceSupportsAnswer']!,
+                          'hintsChecked': checks['hintsProgressive']!,
+                          'difficultyChecked': checks['difficultyChecked']!,
+                          'ageAndSafetyChecked': checks['ageAndSafetyChecked']!,
+                          'reviewNotes': notes,
                         },
                       })
                     : null,
@@ -451,12 +553,76 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
   Future<void> _review(Map<String, dynamic> question, String decision) async {
     final id = question['id']?.toString();
     if (id == null || id.isEmpty) return;
+
+    final notes = TextEditingController();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (dialogContext, setDialogState) {
+          final ready = notes.text.trim().length >= 20;
+          final title = decision == 'approve'
+              ? 'اعتماد السؤال بعد المراجعة'
+              : decision == 'reject'
+                  ? 'رفض السؤال'
+                  : 'طلب تعديل السؤال';
+          final action = decision == 'approve'
+              ? 'تسجيل الاعتماد'
+              : decision == 'reject'
+                  ? 'تسجيل الرفض'
+                  : 'تسجيل طلب التعديل';
+          return AlertDialog(
+            title: Text(title),
+            content: SizedBox(
+              width: 480,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Text(
+                    'اكتب ملاحظات المراجعة والأدلة التي بنيت عليها القرار. '
+                    'يشترط 20 حرفاً على الأقل، ولا تعتمد سؤالاً لم تفحصه بنفسك.',
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: notes,
+                    minLines: 3,
+                    maxLines: 6,
+                    decoration: const InputDecoration(
+                      labelText: 'ملاحظات المراجع (20 حرفاً على الأقل)',
+                      border: OutlineInputBorder(),
+                    ),
+                    onChanged: (_) => setDialogState(() {}),
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: const Text('إلغاء'),
+              ),
+              FilledButton(
+                onPressed: ready
+                    ? () => Navigator.of(dialogContext).pop(true)
+                    : null,
+                child: Text(action),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    if (confirmed != true) {
+      notes.dispose();
+      return;
+    }
+
     setState(() { _busy = true; _error = null; });
     try {
       final result = _asMap(await widget.client.rpc('uqi_review_question', params: {
         'p_question_id': id,
         'p_decision': decision,
-        'p_notes': '',
+        'p_notes': notes.text.trim(),
       }));
       if (decision == 'approve' && mounted) {
         setState(() {
@@ -472,6 +638,7 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
     } catch (e) {
       if (mounted) setState(() => _error = 'تعذر حفظ المراجعة: $e');
     } finally {
+      notes.dispose();
       if (mounted) setState(() => _busy = false);
     }
   }
@@ -623,6 +790,10 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
       if (_notice != null) _noticeBanner(_notice!),
       if (_busy) const LinearProgressIndicator(),
       _authoringPanel(),
+      if (_isSafetyReviewer) ...[
+        const SizedBox(height: 18),
+        _safetyReviewQueue(),
+      ],
       const SizedBox(height: 18),
       _metrics(width),
       const SizedBox(height: 18),
@@ -678,6 +849,76 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
           ),
           if (_lastDraftId != null)
             SelectableText('آخر مسودة: $_lastDraftId'),
+        ],
+      ),
+    ),
+  );
+
+  Widget _safetyReviewQueue() => Card(
+    child: Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('طابور سلامة الأطفال قبل المراجعة العامة',
+            style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 6),
+          const Text('تظهر هنا المسودات الموجهة للأطفال أو العائلة قبل إرسالها إلى طابور مراجعة المجال. لا تنتقل إلى المراجعة العامة حتى تعتمد سلامتها.'),
+          const SizedBox(height: 12),
+          if (_safetyQueue.isEmpty)
+            const Text('لا توجد مسودات تنتظر مراجعة سلامة الأطفال.')
+          else
+            ..._safetyQueue.map((q) => Card(
+              margin: const EdgeInsets.symmetric(vertical: 7),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(spacing: 8, children: [
+                      Chip(label: Text(q['category']?.toString() ?? '')),
+                      Chip(label: Text('الجمهور: ${q['targetAudience'] ?? ''}')),
+                      Chip(label: Text('العمر: ${q['ageMin'] ?? '—'}–${q['ageMax'] ?? '—'}')),
+                      Chip(label: Text('السلامة: ${q['contentSafety'] ?? 'unreviewed'}')),
+                    ]),
+                    Text(q['question']?.toString() ?? '',
+                      style: Theme.of(context).textTheme.titleMedium),
+                    const SizedBox(height: 6),
+                    Text('الإجابة: ${q['correctAnswer'] ?? ''}'),
+                    if ((q['explanation']?.toString() ?? '').isNotEmpty)
+                      Text('الشرح: ${q['explanation']}'),
+                    const SizedBox(height: 6),
+                    const Text('الخيارات'),
+                    ..._asList(q['options']).map((option) => Text(
+                      '${option['order']}. ${option['text']} ${option['isCorrect'] == true ? '✓' : ''}',
+                    )),
+                    const SizedBox(height: 6),
+                    const Text('التلميحات'),
+                    ..._asList(q['hints']).map((hint) => Text(
+                      '${hint['order']}. ${hint['text']}',
+                    )),
+                    const SizedBox(height: 6),
+                    const Text('المصادر والأدلة'),
+                    ..._asList(q['sources']).map((source) => Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('${source['title'] ?? ''} · ${source['publisher'] ?? ''}'),
+                        if ((source['url']?.toString() ?? '').isNotEmpty)
+                          SelectableText(source['url'].toString()),
+                        if ((source['excerpt']?.toString() ?? '').isNotEmpty)
+                          Text('الدليل: ${source['excerpt']}'),
+                      ],
+                    )),
+                    const SizedBox(height: 8),
+                    FilledButton.icon(
+                      onPressed: _busy ? null : () => _reviewChildSafety(q),
+                      icon: const Icon(Icons.child_care_outlined),
+                      label: const Text('مراجعة سلامة هذا السؤال'),
+                    ),
+                  ],
+                ),
+              ),
+            )),
         ],
       ),
     ),
@@ -903,11 +1144,19 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
             ],
             const SizedBox(height: 12),
             Wrap(spacing: 8, runSpacing: 8, children: [
-              OutlinedButton.icon(
-                onPressed: _busy ? null : () => _verifyQuestion(q),
-                icon: const Icon(Icons.fact_check_outlined),
-                label: const Text('تحقق مستقل'),
-              ),
+              if (q['targetAudience'] == 'children' || q['targetAudience'] == 'family')
+                OutlinedButton.icon(
+                  onPressed: _busy ? null : () => _reviewChildSafety(q),
+                  icon: const Icon(Icons.child_care_outlined),
+                  label: Text(q['contentSafety'] == 'approved' ? 'تحديث مراجعة سلامة الأطفال' : 'مراجعة سلامة الأطفال'),
+                ),
+              if ((q['targetAudience'] != 'children' && q['targetAudience'] != 'family') ||
+                  q['contentSafety'] == 'approved')
+                OutlinedButton.icon(
+                  onPressed: _busy ? null : () => _verifyQuestion(q),
+                  icon: const Icon(Icons.fact_check_outlined),
+                  label: const Text('تحقق مستقل'),
+                ),
               FilledButton(
                 onPressed: _busy ? null : () => _review(q, 'approve'),
                 child: const Text('اعتماد'),

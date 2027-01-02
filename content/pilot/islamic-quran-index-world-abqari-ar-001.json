@@ -1,0 +1,355 @@
+[
+  {
+    "contentId": "ISL-WA-0001",
+    "category": "islamic",
+    "questionType": "multiple_choice",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "عند فتح فهرس القرآن على سورة الكهف، ما الرقم التسلسلي المعروض معها؟",
+    "correctAnswer": "18",
+    "explanation": "يعرض فهرس المصحف الإلكتروني سورة الكهف في المرتبة الثامنة عشرة.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "16",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "17",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "18",
+        "isCorrect": true
+      },
+      {
+        "order": 4,
+        "text": "19",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "تقع بعد سورة الإسراء مباشرة."
+      },
+      {
+        "order": 2,
+        "text": "يأتي ترتيبها قبل سورة مريم."
+      },
+      {
+        "order": 3,
+        "text": "عددها زوجي ويقع بين 17 و19."
+      }
+    ],
+    "sources": [
+      {
+        "title": "فهرس السورة في Quran.com",
+        "url": "https://quran.com/18",
+        "publisher": "Quran.com — واجهة النص القرآني",
+        "type": "primary_text",
+        "evidenceExcerpt": "تعرض صفحة السورة رقمها واسمها في عنوان الصفحة مع نص السورة القرآني.",
+        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "استرجاع ترتيب سورة من الفهرس.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "استخراج رقم سورة الكهف من فهرس المصحف.",
+      "skill": "استخدام فهرس السور وتمييز رقم السورة.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين ترتيب السورة في المصحف وترتيب نزولها."
+    },
+    "contentTheme": "ثقافة إسلامية: ترتيب السور",
+    "curriculumTag": "ISLAMIC-SURAH-ORDER",
+    "isSensitive": false
+  },
+  {
+    "contentId": "ISL-WA-0002",
+    "category": "islamic",
+    "questionType": "short_answer",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "ترتيب سورة مريم هو 19؛ فما رقم السورة التي تليها مباشرة، طه؟",
+    "correctAnswer": "20",
+    "explanation": "يضع فهرس المصحف الإلكتروني سورة طه في المرتبة العشرين.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "تأتي بعد سورة مريم في ترتيب المصحف."
+      },
+      {
+        "order": 2,
+        "text": "تقع بعد السورة ذات الرقم 19 مباشرة."
+      },
+      {
+        "order": 3,
+        "text": "ترتيبها عدد زوجي بين 19 و21."
+      }
+    ],
+    "sources": [
+      {
+        "title": "فهرس السورة في Quran.com",
+        "url": "https://quran.com/20",
+        "publisher": "Quran.com — واجهة النص القرآني",
+        "type": "primary_text",
+        "evidenceExcerpt": "تعرض صفحة السورة رقمها واسمها في عنوان الصفحة مع نص السورة القرآني.",
+        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "استنتاج رقم من ترتيب متسلسل.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "استخراج رقم سورة طه من فهرس المصحف.",
+      "skill": "استخدام فهرس السور.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين رقم السورة ورقم الجزء الذي تقع فيه."
+    },
+    "contentTheme": "ثقافة إسلامية: ترتيب السور",
+    "curriculumTag": "ISLAMIC-SURAH-ORDER",
+    "isSensitive": false
+  },
+  {
+    "contentId": "ISL-WA-0003",
+    "category": "islamic",
+    "questionType": "multiple_choice",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "ما السورة التي تحمل الرقم 22 في فهرس المصحف الإلكتروني؟",
+    "correctAnswer": "الحج",
+    "explanation": "يظهر فهرس المصحف الإلكتروني سورة الحج في المرتبة الثانية والعشرين.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "الأنبياء",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "الحج",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "المؤمنون",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "النور",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "تقع بعد سورة الأنبياء في ترتيب المصحف."
+      },
+      {
+        "order": 2,
+        "text": "رقمها فردي ويأتي بعد 21 مباشرة."
+      },
+      {
+        "order": 3,
+        "text": "اسمها يرتبط بأحد أركان الإسلام."
+      }
+    ],
+    "sources": [
+      {
+        "title": "فهرس السورة في Quran.com",
+        "url": "https://quran.com/22",
+        "publisher": "Quran.com — واجهة النص القرآني",
+        "type": "primary_text",
+        "evidenceExcerpt": "تعرض صفحة السورة رقمها واسمها في عنوان الصفحة مع نص السورة القرآني.",
+        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "ربط الرقم باسم السورة.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "تحديد اسم السورة التي تحمل الرقم 22 في ترتيب المصحف.",
+      "skill": "مطابقة رقم السورة باسمها في الفهرس.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين رقم السورة ورقم آية أو صفحة."
+    },
+    "contentTheme": "ثقافة إسلامية: أرقام السور",
+    "curriculumTag": "ISLAMIC-SURAH-NUMBERS",
+    "isSensitive": false
+  },
+  {
+    "contentId": "ISL-WA-0004",
+    "category": "islamic",
+    "questionType": "true_false",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "سورة النمل تأتي في ترتيب المصحف بعد سورة الشعراء مباشرة.",
+    "correctAnswer": "صح",
+    "explanation": "يعرض الفهرس سورة الشعراء برقم 26 ثم سورة النمل برقم 27.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "الشعراء تحمل الرقم 26."
+      },
+      {
+        "order": 2,
+        "text": "النمل تأتي بعدها في الفهرس."
+      },
+      {
+        "order": 3,
+        "text": "تحقق من الرقم 27."
+      }
+    ],
+    "sources": [
+      {
+        "title": "فهرس السورة في Quran.com",
+        "url": "https://quran.com/27",
+        "publisher": "Quran.com — واجهة النص القرآني",
+        "type": "primary_text",
+        "evidenceExcerpt": "تعرض صفحة السورة رقمها واسمها في عنوان الصفحة مع نص السورة القرآني.",
+        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "التحقق من تسلسل سورتين.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "options": [
+      {
+        "order": 1,
+        "text": "صح",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "خطأ",
+        "isCorrect": false
+      }
+    ],
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "التحقق من ترتيب سورتي الشعراء والنمل في فهرس المصحف.",
+      "skill": "مقارنة موضعين متتاليين في قائمة مرتبة.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الخلط بين ترتيب المصحف وترتيب النزول."
+    },
+    "contentTheme": "ثقافة إسلامية: ترتيب السور",
+    "curriculumTag": "ISLAMIC-SURAH-ORDER",
+    "isSensitive": false
+  },
+  {
+    "contentId": "ISL-WA-0005",
+    "category": "islamic",
+    "questionType": "multiple_choice",
+    "difficulty": 3,
+    "language": "ar",
+    "questionText": "أي سورة تأتي مباشرة بعد سورة النمل في ترتيب المصحف؟",
+    "correctAnswer": "القصص",
+    "explanation": "يظهر فهرس المصحف سورة النمل برقم 27 ثم سورة القصص برقم 28.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "الشعراء",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "النمل",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "القصص",
+        "isCorrect": true
+      },
+      {
+        "order": 4,
+        "text": "العنكبوت",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "تأتي مباشرة بعد سورة النمل."
+      },
+      {
+        "order": 2,
+        "text": "ترتيبها يلي الرقم 27 مباشرة."
+      },
+      {
+        "order": 3,
+        "text": "اسمها يشير إلى سرد أخبار وأحداث ذات دلالات."
+      }
+    ],
+    "sources": [
+      {
+        "title": "فهرس السورة في Quran.com",
+        "url": "https://quran.com/28",
+        "publisher": "Quran.com — واجهة النص القرآني",
+        "type": "primary_text",
+        "evidenceExcerpt": "تعرض صفحة السورة رقمها واسمها في عنوان الصفحة مع نص السورة القرآني.",
+        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "استنتاج العنصر التالي من تسلسل موثق.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "تحديد السورة التي تلي سورة النمل مباشرة في ترتيب المصحف.",
+      "skill": "استخدام الترتيب المتتابع في الفهرس.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الانتقال إلى سورة تسبق النمل أو الخلط بينها وبين ترتيب النزول."
+    },
+    "contentTheme": "ثقافة إسلامية: ترتيب السور",
+    "curriculumTag": "ISLAMIC-SURAH-ORDER",
+    "isSensitive": false
+  }
+]

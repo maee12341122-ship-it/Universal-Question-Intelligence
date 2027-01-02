@@ -1,0 +1,355 @@
+[
+  {
+    "contentId": "ISL-AR-0001",
+    "category": "islamic",
+    "questionType": "multiple_choice",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "ما اسم السورة التي يبدأ بها ترتيب المصحف؟",
+    "correctAnswer": "الفاتحة",
+    "explanation": "يعرض فهرس المصحف الإلكتروني سورة الفاتحة في المرتبة الأولى.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "الفاتحة",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "البقرة",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "الإخلاص",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "الناس",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "انظر إلى أول مدخل في فهرس السور."
+      },
+      {
+        "order": 2,
+        "text": "يرتبط اسمها بمعنى البدء والافتتاح."
+      },
+      {
+        "order": 3,
+        "text": "هي السورة التي يفتتح بها ترتيب المصحف."
+      }
+    ],
+    "sources": [
+      {
+        "title": "فهرس السورة في Quran.com",
+        "url": "https://quran.com/1",
+        "publisher": "Quran.com — واجهة النص القرآني",
+        "type": "primary_text",
+        "evidenceExcerpt": "تعرض صفحة السورة رقمها واسمها في عنوان الصفحة مع نص السورة القرآني.",
+        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "استرجاع ترتيب نصي مباشر.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "التعرف على السورة الأولى في ترتيب المصحف.",
+      "skill": "استخدام فهرس السور وترتيبها.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين ترتيب السورة وعدد آياتها."
+    },
+    "contentTheme": "ثقافة إسلامية: ترتيب السور",
+    "curriculumTag": "ISLAMIC-SURAH-ORDER",
+    "isSensitive": false
+  },
+  {
+    "contentId": "ISL-AR-0002",
+    "category": "islamic",
+    "questionType": "short_answer",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "ما اسم السورة التي تأتي ثانية في ترتيب المصحف؟",
+    "correctAnswer": "البقرة",
+    "explanation": "يظهر فهرس المصحف الإلكتروني سورة البقرة في المرتبة الثانية بعد الفاتحة.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "هي السورة التي تحمل الرقم 2."
+      },
+      {
+        "order": 2,
+        "text": "تأتي مباشرة بعد الفاتحة."
+      },
+      {
+        "order": 3,
+        "text": "اسمها من كلمة واحدة."
+      }
+    ],
+    "sources": [
+      {
+        "title": "فهرس السورة في Quran.com",
+        "url": "https://quran.com/2",
+        "publisher": "Quran.com — واجهة النص القرآني",
+        "type": "primary_text",
+        "evidenceExcerpt": "تعرض صفحة السورة رقمها واسمها في عنوان الصفحة مع نص السورة القرآني.",
+        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "تحديد عنصر من فهرس مرتب.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "التعرف على السورة الثانية في ترتيب المصحف.",
+      "skill": "استخدام فهرس السور وترتيبها.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين ترتيب السورة وموضعها في جزء من المصحف."
+    },
+    "contentTheme": "ثقافة إسلامية: ترتيب السور",
+    "curriculumTag": "ISLAMIC-SURAH-ORDER",
+    "isSensitive": false
+  },
+  {
+    "contentId": "ISL-AR-0003",
+    "category": "islamic",
+    "questionType": "multiple_choice",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "في تسلسل أسماء السور، أي رقم يخص سورة الإخلاص؟",
+    "correctAnswer": "112",
+    "explanation": "يضع فهرس المصحف الإلكتروني سورة الإخلاص عند الرقم 112.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "110",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "111",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "112",
+        "isCorrect": true
+      },
+      {
+        "order": 4,
+        "text": "114",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "تقع قرب نهاية ترتيب السور."
+      },
+      {
+        "order": 2,
+        "text": "تأتي قبل الفلق والناس."
+      },
+      {
+        "order": 3,
+        "text": "ابحث عن اسم الإخلاص في الفهرس."
+      }
+    ],
+    "sources": [
+      {
+        "title": "فهرس السورة في Quran.com",
+        "url": "https://quran.com/112",
+        "publisher": "Quran.com — واجهة النص القرآني",
+        "type": "primary_text",
+        "evidenceExcerpt": "تعرض صفحة السورة رقمها واسمها في عنوان الصفحة مع نص السورة القرآني.",
+        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "استرجاع رقم من فهرس.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تحديد رقم سورة الإخلاص في ترتيب المصحف.",
+      "skill": "استخراج رقم السورة من الفهرس.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين رقم السورة ورقم آية داخلها."
+    },
+    "contentTheme": "ثقافة إسلامية: أرقام السور",
+    "curriculumTag": "ISLAMIC-SURAH-NUMBERS",
+    "isSensitive": false
+  },
+  {
+    "contentId": "ISL-AR-0004",
+    "category": "islamic",
+    "questionType": "true_false",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "سورة الناس هي السورة رقم 114 في ترتيب المصحف.",
+    "correctAnswer": "صح",
+    "explanation": "يظهر فهرس المصحف الإلكتروني سورة الناس في نهاية القائمة برقم 114.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "هي آخر سورة في القائمة."
+      },
+      {
+        "order": 2,
+        "text": "الرقم يتكون من 1 ثم 14."
+      },
+      {
+        "order": 3,
+        "text": "تحقق من آخر اسم في الفهرس."
+      }
+    ],
+    "sources": [
+      {
+        "title": "فهرس السورة في Quran.com",
+        "url": "https://quran.com/114",
+        "publisher": "Quran.com — واجهة النص القرآني",
+        "type": "primary_text",
+        "evidenceExcerpt": "تعرض صفحة السورة رقمها واسمها في عنوان الصفحة مع نص السورة القرآني.",
+        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "تحديد آخر عنصر في ترتيب.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تحديد موقع سورة الناس في نهاية ترتيب المصحف.",
+      "skill": "قراءة ترتيب السور.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين كون السورة الأخيرة وعدد آياتها."
+    },
+    "contentTheme": "ثقافة إسلامية: ترتيب السور",
+    "curriculumTag": "ISLAMIC-SURAH-ORDER",
+    "options": [
+      {
+        "order": 1,
+        "text": "صح",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "خطأ",
+        "isCorrect": false
+      }
+    ],
+    "isSensitive": false
+  },
+  {
+    "contentId": "ISL-AR-0005",
+    "category": "islamic",
+    "questionType": "multiple_choice",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "ما رقم سورة مريم في فهرس المصحف الإلكتروني؟",
+    "correctAnswer": "19",
+    "explanation": "يعرض فهرس المصحف الإلكتروني سورة مريم في المرتبة التاسعة عشرة.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "17",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "18",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "19",
+        "isCorrect": true
+      },
+      {
+        "order": 4,
+        "text": "20",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "تقع بعد سورة الكهف."
+      },
+      {
+        "order": 2,
+        "text": "رقمها أقل من عشرين بواحد."
+      },
+      {
+        "order": 3,
+        "text": "ابحث عن مريم في القائمة المرتبة."
+      }
+    ],
+    "sources": [
+      {
+        "title": "فهرس السورة في Quran.com",
+        "url": "https://quran.com/19",
+        "publisher": "Quran.com — واجهة النص القرآني",
+        "type": "primary_text",
+        "evidenceExcerpt": "تعرض صفحة السورة رقمها واسمها في عنوان الصفحة مع نص السورة القرآني.",
+        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "ربط ترتيبين متجاورين.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "استخراج رقم سورة مريم من فهرس المصحف.",
+      "skill": "استخدام مرجع الفهرسة.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين رقم السورة وترتيب نزولها."
+    },
+    "contentTheme": "ثقافة إسلامية: أرقام السور",
+    "curriculumTag": "ISLAMIC-SURAH-NUMBERS",
+    "isSensitive": false
+  }
+]

@@ -57,7 +57,7 @@ New stage targets are distributed through five world tiers. Within a tier, the s
 
 ## 10. Child-content policy
 
-The العبقري الصغير catalog accepts only questions tagged `children` or `family`, with `content_safety_status=approved` and `is_sensitive=false`. Review wording, reading load, factual context, distractors and hints for the intended child audience. A question that fails the child-content gate cannot be attached to a little-genius stage.
+The العبقري الصغير catalog accepts only questions tagged `children` or `family`, with `content_safety_status=approved` and `is_sensitive=false`. Any question whose audience is `children` or `family` in either game is subject to the separate safety gate. Review wording, reading load, factual context, distractors, hints, learning objective, cognitive process, age band, misconception and curriculum tags. A question that fails the child-content gate cannot be attached to a stage. `is_sensitive=false` is only a content classification; it is not safety approval.
 
 ## 11. Progressive hints
 
@@ -74,27 +74,19 @@ A stage stays planned/draft until it has the required number of approved, unexpi
 
 ## Authoring and independent verification
 
-The Flutter Web reviewer console can create a single question draft or import a JSON batch of up to 50. Import creates drafts only; it does not publish. Before a draft can enter the review queue, deterministic checks require the correct answer, four distinct MCQ choices with one correct choice, three distinct hints, traceable evidence, a reliability score of at least 0.65, and a difficulty assessment that fits the rubric. Potential duplicates are flagged for review.
+The Flutter Web reviewer console can create a single question draft or import a JSON batch of up to 50. Import creates drafts only; it does not publish. Draft preflight allows source reliability and empirical success rate to remain unset while the content is being prepared. The database may save a missing source score at its conservative default, but this does not qualify the source. The review-queue gate still requires an independently assessed source reliability score of at least 0.65 and an estimated success rate within the rubric band, based on a documented assessment; the observed rate is calibrated from actual player data. A draft with missing values cannot enter the review queue.
 
-A qualified reviewer records an independent verification result (pass/fail/uncertain) with findings. Passing verification requires at least 0.90 confidence. If verification is manual, the person who performed it cannot be the person who approves the question. A separate qualified reviewer must approve. AI confidence is not proof and the current Flutter/Supabase-only setup does not run a model provider inside the mobile client.
+Preflight validates supported question types, answer/option consistency, three distinct ordered hints, source evidence shape, football validity dates, age-band and learning metadata for both children and family, child-safety classification, reasoning-step ranges, interaction payload shape, and likely duplicates. It is a structural check only; it does not prove the factual claim or certify the logic proof.
 
-For child-targeted questions, a qualified child-safety reviewer must approve the safety status. The younger game only accepts child/family content marked safety-approved and not sensitive. Never treat an example source URL in the JSON template as evidence; replace it with a real source and a meaningful excerpt.
+A qualified reviewer records an independent verification result (pass/fail/uncertain) with findings, a human-entered confidence value, and review notes. Passing verification requires at least 0.90 confidence and completion of the required checks. The person who created the question cannot verify or approve it, and the verifier cannot approve the same question. The internal review function that accepts a reviewer ID is not exposed for direct authenticated API calls; the public review facade binds identity to auth.uid(). A separate qualified reviewer must approve. AI confidence is not proof and the current Flutter/Supabase-only setup does not run a model provider inside the mobile client.
 
-
-## 13. Curriculum-aware authoring preflight
-
-The Flutter admin now runs \`validateQuestionDraftInput\` before any draft-creation RPC. It checks batch size, supported category/type, answer-to-option consistency, ordered distinct hints, exact hint answer leakage, source URL and evidence excerpt, reliability score, difficulty rubric fit, Arabic-normalized duplicate candidates and, for child questions, age-band and learning metadata. A failed batch is not submitted.
-
-Child-audience drafts must include \`learningObjective\`, \`skill\`, \`ageBand\`, \`cognitiveProcess\` and \`misconceptionTargeted\` in \`questionPayload\`, plus \`contentTheme\`, \`curriculumTag\`, \`ageMin\` and \`ageMax\`. The client preflight is not a trusted publication control; the private database gate remains authoritative.
-
-The admin verification action requires a human-selected verdict, a manually entered confidence estimate and explicit checks for independent solving, source support, option correctness, hint progression, age/safety and difficulty. It no longer submits a hard-coded confidence value or pre-filled successful findings. The RPC still enforces qualified reviewer expertise and a passing confidence threshold; approval must be completed by a different qualified reviewer.
-  
+For every children or family question, a qualified child-safety reviewer must independently approve the safety status before verification and approval can complete. The question remains unreviewed until that human decision is recorded. Never treat an example source URL in the JSON template as evidence; replace it with a real source and a meaningful excerpt.
 
 
 ## 14. Database-enforced child content gates
 
-Migration \`016_child_safe_question_content_gate.sql\` adds a private PostgreSQL validator used by the authoritative publication, assignment and stage-publication paths. For questions assigned to العبقري الصغير, the database requires a children/family audience, an approved safety status, non-sensitive content, an age range within 3–14, a matching supported age band, a learning objective, skill, cognitive process, misconception target, content theme and curriculum tag.
+Migration `016_child_safe_question_content_gate.sql` adds a private PostgreSQL validator used by authoritative publication, assignment and stage-publication paths. The database requires a children/family audience, an approved safety status, non-sensitive content, an age range within 3–14, a matching supported age band, a learning objective, skill, cognitive process, misconception target, content theme and curriculum tag.
 
-The database also requires qualified child-safety expertise for verification and approval of child/family questions. A player-stage assignment for العبقري الصغير is rejected when the question language or target difficulty differs from the stage, or when the child-content gate fails. Stage publication rechecks this gate even after assignment.
+The database also requires qualified child-safety expertise for verification and approval of child/family questions. Stage assignment is rejected when question language or target difficulty differs from its stage, or when the child-content gate fails. Stage publication rechecks this gate after assignment.
 
 These are enforcement checks, not content generation. They do not create questions, invent evidence, or waive human source inspection. They preserve old player data and legacy stage records.

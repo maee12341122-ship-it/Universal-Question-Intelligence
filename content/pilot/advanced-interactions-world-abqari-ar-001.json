@@ -1,0 +1,156 @@
+[
+  {
+    "contentId": "ENG-WA-SEQ-0001",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 3,
+    "language": "ar",
+    "questionText": "رتب خطوات حل المعادلة 2س + 3 = 11.",
+    "correctAnswer": "subtract_three,divide_two,solution_four",
+    "explanation": "نطرح 3 من الطرفين فنحصل على 2س=8، ثم نقسم الطرفين على 2 فنجد س=4.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "questionPayload": {
+      "interactionMode": "sequence",
+      "instructionAr": "رتب خطوات الحل من البداية إلى النتيجة.",
+      "items": [
+        {
+          "id": "solution_four",
+          "text": "إذن س = 4"
+        },
+        {
+          "id": "subtract_three",
+          "text": "اطرح 3 من الطرفين"
+        },
+        {
+          "id": "divide_two",
+          "text": "اقسم الطرفين على 2"
+        }
+      ],
+      "learningObjective": "ترتيب عمليات حل معادلة خطية حتى الوصول إلى قيمة المتغير.",
+      "skill": "المعادلات الخطية وعكس العمليات.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الاعتقاد أن تطبيق العملية على طرف واحد فقط يحافظ على المساواة."
+    },
+    "hints": [
+      {
+        "order": 1,
+        "text": "ابدأ بتحديد المطلوب في التعليمات."
+      },
+      {
+        "order": 2,
+        "text": "افحص العناصر واحداً واحداً قبل ترتيبها أو مطابقتها."
+      },
+      {
+        "order": 3,
+        "text": "راجع أن كل عنصر استُخدم مرة واحدة وأن الناتج يحقق المطلوب."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "نطرح 3 من الطرفين فنحصل على 2س=8، ثم نقسم الطرفين على 2 فنجد س=4.",
+        "reliabilityNote": "تفاعل أصلي؛ يلزم اختبار الإجابة والترتيب أو المطابقة مستقلاً. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 3,
+      "rationale": "تسلسل ثلاث عمليات جبرية مترابطة.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "contentTheme": "رياضيات: حل المعادلات",
+    "curriculumTag": "MATH-ALG-LINEAR",
+    "isSensitive": false
+  },
+  {
+    "contentId": "ENG-WA-MATCH-0001",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "صل كل شكل بعدد أضلاعه.",
+    "correctAnswer": "triangle=three,square=four,pentagon=five",
+    "explanation": "المثلث له 3 أضلاع، والمربع 4، والخماسي 5؛ لذلك تكون المطابقات محددة بلا تداخل.",
+    "targetAudience": "family",
+    "contentSafetyStatus": "unreviewed",
+    "questionPayload": {
+      "interactionMode": "matching",
+      "instructionAr": "طابق اسم الشكل مع عدد أضلاعه.",
+      "leftItems": [
+        {
+          "id": "triangle",
+          "text": "مثلث"
+        },
+        {
+          "id": "square",
+          "text": "مربع"
+        },
+        {
+          "id": "pentagon",
+          "text": "خماسي"
+        }
+      ],
+      "rightItems": [
+        {
+          "id": "five",
+          "text": "5 أضلاع"
+        },
+        {
+          "id": "three",
+          "text": "3 أضلاع"
+        },
+        {
+          "id": "four",
+          "text": "4 أضلاع"
+        }
+      ],
+      "learningObjective": "مطابقة الأشكال الهندسية بعدد أضلاعها الصحيح.",
+      "skill": "تصنيف الأشكال وفق خصائصها الهندسية.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الخلط بين اسم الشكل وعدد أضلاعه أو زواياه."
+    },
+    "hints": [
+      {
+        "order": 1,
+        "text": "ابدأ بتحديد المطلوب في التعليمات."
+      },
+      {
+        "order": 2,
+        "text": "افحص العناصر واحداً واحداً قبل ترتيبها أو مطابقتها."
+      },
+      {
+        "order": 3,
+        "text": "راجع أن كل عنصر استُخدم مرة واحدة وأن الناتج يحقق المطلوب."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "المثلث له 3 أضلاع، والمربع 4، والخماسي 5؛ لذلك تكون المطابقات محددة بلا تداخل.",
+        "reliabilityNote": "تفاعل أصلي؛ يلزم اختبار الإجابة والترتيب أو المطابقة مستقلاً. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "مطابقة خصائص هندسية مباشرة مع التحقق من عدد الأضلاع.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentTheme": "رياضيات: الأشكال الهندسية",
+    "curriculumTag": "MATH-GEOMETRY-POLYGONS",
+    "isSensitive": false
+  }
+]

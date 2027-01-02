@@ -1,0 +1,160 @@
+[
+  {
+    "contentId": "ENG-LG-SEQ-0001",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "رتب الأعداد التالية من الأصغر إلى الأكبر.",
+    "correctAnswer": "five,seven,twelve,nineteen",
+    "explanation": "بالمقارنة العددية يكون الترتيب 5 ثم 7 ثم 12 ثم 19.",
+    "targetAudience": "children",
+    "ageMin": 6,
+    "ageMax": 8,
+    "contentSafetyStatus": "unreviewed",
+    "questionPayload": {
+      "interactionMode": "sequence",
+      "instructionAr": "اسحب العناصر لترتيبها تصاعدياً.",
+      "items": [
+        {
+          "id": "twelve",
+          "text": "12"
+        },
+        {
+          "id": "five",
+          "text": "5"
+        },
+        {
+          "id": "nineteen",
+          "text": "19"
+        },
+        {
+          "id": "seven",
+          "text": "7"
+        }
+      ],
+      "learningObjective": "ترتيب أربعة أعداد طبيعية تصاعدياً.",
+      "skill": "المقارنة العددية والترتيب التصاعدي.",
+      "ageBand": "6-8",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الاعتقاد أن ترتيب الأعداد يعتمد على شكل كتابتها لا على قيمتها العددية."
+    },
+    "hints": [
+      {
+        "order": 1,
+        "text": "ابدأ بتحديد المطلوب في التعليمات."
+      },
+      {
+        "order": 2,
+        "text": "افحص العناصر واحداً واحداً قبل ترتيبها أو مطابقتها."
+      },
+      {
+        "order": 3,
+        "text": "راجع أن كل عنصر استُخدم مرة واحدة وأن الناتج يحقق المطلوب."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "بالمقارنة العددية يكون الترتيب 5 ثم 7 ثم 12 ثم 19.",
+        "reliabilityNote": "تفاعل أصلي؛ يلزم اختبار الإجابة والترتيب أو المطابقة مستقلاً. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "ترتيب أربعة أعداد صحيحة تصاعدياً.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "contentTheme": "رياضيات: الأعداد والترتيب",
+    "curriculumTag": "MATH-NUM-ORDER",
+    "isSensitive": false
+  },
+  {
+    "contentId": "ENG-LG-MATCH-0001",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "صل كل عملية تربيع بنتيجتها الصحيحة.",
+    "correctAnswer": "two=four,three=nine,four=sixteen",
+    "explanation": "2×2=4، و3×3=9، و4×4=16؛ كل عملية تقابل ناتج ضرب العدد في نفسه.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "questionPayload": {
+      "interactionMode": "matching",
+      "instructionAr": "اختر ناتج كل عملية.",
+      "leftItems": [
+        {
+          "id": "two",
+          "text": "2 × 2"
+        },
+        {
+          "id": "three",
+          "text": "3 × 3"
+        },
+        {
+          "id": "four",
+          "text": "4 × 4"
+        }
+      ],
+      "rightItems": [
+        {
+          "id": "sixteen",
+          "text": "16"
+        },
+        {
+          "id": "four",
+          "text": "4"
+        },
+        {
+          "id": "nine",
+          "text": "9"
+        }
+      ],
+      "learningObjective": "مطابقة كل عدد بنتيجة تربيعه.",
+      "skill": "حقائق الضرب والتربيع.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الخلط بين تربيع العدد ومضاعفته."
+    },
+    "hints": [
+      {
+        "order": 1,
+        "text": "ابدأ بتحديد المطلوب في التعليمات."
+      },
+      {
+        "order": 2,
+        "text": "افحص العناصر واحداً واحداً قبل ترتيبها أو مطابقتها."
+      },
+      {
+        "order": 3,
+        "text": "راجع أن كل عنصر استُخدم مرة واحدة وأن الناتج يحقق المطلوب."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "2×2=4، و3×3=9، و4×4=16؛ كل عملية تقابل ناتج ضرب العدد في نفسه.",
+        "reliabilityNote": "تفاعل أصلي؛ يلزم اختبار الإجابة والترتيب أو المطابقة مستقلاً. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "حساب ثلاث عمليات ثم مطابقة كل ناتج.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "contentTheme": "رياضيات: الضرب والتربيع",
+    "curriculumTag": "MATH-MULT-SQUARE",
+    "isSensitive": false
+  }
+]

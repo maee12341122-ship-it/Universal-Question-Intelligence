@@ -1,0 +1,339 @@
+[
+  {
+    "contentId": "PUZ-LG-0011",
+    "category": "puzzles",
+    "questionType": "multiple_choice",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "في النمط: 5، 10، 15، 20، ما العدد التالي؟",
+    "correctAnswer": "25",
+    "explanation": "يزيد كل عدد بمقدار 5؛ لذلك 20 + 5 = 25.",
+    "targetAudience": "children",
+    "ageMin": 6,
+    "ageMax": 8,
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "22",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "24",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "25",
+        "isCorrect": true
+      },
+      {
+        "order": 4,
+        "text": "30",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "قارن كل عدد بالذي قبله."
+      },
+      {
+        "order": 2,
+        "text": "ما مقدار الزيادة كل مرة؟"
+      },
+      {
+        "order": 3,
+        "text": "أضف 5 إلى 20."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "يزيد كل عدد بمقدار 5؛ لذلك 20 + 5 = 25.",
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "اكتشاف الزيادة الثابتة في متتالية عددية.",
+      "skill": "التعرف على النمط الجمعي.",
+      "ageBand": "6-8",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الخلط بين الزيادة الثابتة والتضاعف."
+    },
+    "contentTheme": "ألغاز: المتتاليات العددية",
+    "curriculumTag": "PUZZLE-ADD-SEQUENCE",
+    "isSensitive": false
+  },
+  {
+    "contentId": "PUZ-LG-0012",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "مع ليلى 18 ملصقاً. أعطت صديقتها 5، ثم حصلت على 3 أخرى. كم ملصقاً معها الآن؟",
+    "correctAnswer": "16",
+    "explanation": "18 − 5 = 13، ثم 13 + 3 = 16.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "ابدأ بالعدد 18."
+      },
+      {
+        "order": 2,
+        "text": "اطرح ما أعطته أولاً."
+      },
+      {
+        "order": 3,
+        "text": "أضف الملصقات الجديدة."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "18 − 5 = 13، ثم 13 + 3 = 16.",
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "حساب كمية متبقية بعد عمليتي طرح وإضافة.",
+      "skill": "ترتيب العمليات اللفظية.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "نسيان أثر إحدى العمليتين أو عكس ترتيبها."
+    },
+    "contentTheme": "ألغاز: المسائل متعددة الخطوات",
+    "curriculumTag": "PUZZLE-MULTISTEP-ARITHMETIC",
+    "isSensitive": false
+  },
+  {
+    "contentId": "PUZ-LG-0013",
+    "category": "puzzles",
+    "questionType": "multiple_choice",
+    "difficulty": 3,
+    "language": "ar",
+    "questionText": "ثلاثة صناديق عليها الأرقام 2 و4 و6. مجموع الرقمين على الصندوقين الأول والثاني 6، ومجموع الثاني والثالث 10. ما الرقم على الصندوق الثاني؟",
+    "correctAnswer": "4",
+    "explanation": "الرقمان المتاحان اللذان مجموعهما 6 هما 2 و4، والرقمان اللذان مجموعهما 10 هما 4 و6؛ الرقم المشترك هو 4.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "4",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "6",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "8",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "حدد زوج الأعداد الذي مجموعه 6."
+      },
+      {
+        "order": 2,
+        "text": "حدد الزوج الآخر الذي مجموعه 10."
+      },
+      {
+        "order": 3,
+        "text": "ابحث عن الرقم المشترك بين الزوجين."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "الرقمان المتاحان اللذان مجموعهما 6 هما 2 و4، والرقمان اللذان مجموعهما 10 هما 4 و6؛ الرقم المشترك هو 4.",
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "استنتاج العدد المشترك بين شرطين للمجموع.",
+      "skill": "تقاطع المجموعات بالاستدلال العددي.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "اختيار رقم يحقق شرطاً واحداً فقط بدلاً من الشرطين."
+    },
+    "contentTheme": "ألغاز: التقاطع والاستنتاج",
+    "curriculumTag": "PUZZLE-INTERSECTION",
+    "isSensitive": false
+  },
+  {
+    "contentId": "PUZ-LG-0014",
+    "category": "puzzles",
+    "questionType": "short_answer",
+    "difficulty": 4,
+    "language": "ar",
+    "questionText": "ما الترتيب الصحيح لأربعة أطفال في صف إذا كانت نورة قبل سليم، وسليم قبل هدى، وهدى قبل مازن؟",
+    "correctAnswer": "نورة، سليم، هدى، مازن",
+    "explanation": "العلاقات الثلاث تحدد ترتيباً واحداً: نورة قبل سليم، ثم هدى، ثم مازن.",
+    "targetAudience": "children",
+    "ageMin": 12,
+    "ageMax": 14,
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "حوّل كل جملة إلى علاقة قبل/بعد."
+      },
+      {
+        "order": 2,
+        "text": "ابدأ بمن يجب أن يكون قبل الجميع."
+      },
+      {
+        "order": 3,
+        "text": "تابع العلاقات حتى تصل إلى الأخير."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "العلاقات الثلاث تحدد ترتيباً واحداً: نورة قبل سليم، ثم هدى، ثم مازن.",
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 3,
+      "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "استخراج ترتيب وحيد من علاقات الأسبقية.",
+      "skill": "الاستدلال بالعلاقات المتسلسلة.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "اعتبار علاقات الأسبقية قابلة للتبديل رغم أنها تحدد ترتيباً."
+    },
+    "contentTheme": "ألغاز: ترتيب القيود",
+    "curriculumTag": "PUZZLE-CONSTRAINT-ORDER",
+    "isSensitive": false
+  },
+  {
+    "contentId": "PUZ-LG-0015",
+    "category": "puzzles",
+    "questionType": "multiple_choice",
+    "difficulty": 5,
+    "language": "ar",
+    "questionText": "أربعة كتب مختلفة تُرتب في صف على رف. كم ترتيباً ممكناً إذا اشترطنا ألا يكون كتابا (أ) و(ب) متجاورين؟",
+    "correctAnswer": "12",
+    "explanation": "عدد الترتيبات الكلي 4!=24. إذا تجاور الكتابان (أ) و(ب) نعاملهما ككتلة واحدة وللكتلة اتجاهان؛ مع الكتابين الآخرين تصبح الحالات 3!×2=12. إذن الترتيبات التي لا يتجاور فيها الكتابان تساوي 24−12=12.",
+    "targetAudience": "children",
+    "ageMin": 12,
+    "ageMax": 14,
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "8",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "10",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "12",
+        "isCorrect": true
+      },
+      {
+        "order": 4,
+        "text": "16",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "احسب جميع ترتيبات الكتب الأربعة دون أي قيد."
+      },
+      {
+        "order": 2,
+        "text": "عدّ الحالات التي يكون فيها الكتابان المحددان متجاورين."
+      },
+      {
+        "order": 3,
+        "text": "اطرح حالات التجاور من العدد الكلي للترتيبات."
+      }
+    ],
+    "sources": [
+      {
+        "title": "برهان الحل الأصلي",
+        "publisher": "UQI Original Content",
+        "type": "other",
+        "evidenceExcerpt": "الترتيبات الكلية 4!=24. عند التجاور نعامل الكتابين ككتلة ذات اتجاهين، فيكون العدد 3!×2=12؛ وغير المتجاور 24−12=12.",
+        "reliabilityNote": "لغز أصلي؛ البرهان يوضح العد بالتباديل، وتبقى بحاجة إلى مراجعة مستقلة للتحقق من وضوح الشرط وعدم وجود تفسير بديل.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 5,
+      "rationale": "يحتاج الحل إلى حساب 4! ثم تمثيل الكتابين ككتلة ذات اتجاهين وحساب الحالات الممنوعة وطرحها من الإجمالي.",
+      "assumedKnowledge": "العاملية والتباديل ومبدأ العد.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "حساب عدد ترتيبات أربعة كتب مختلفة بشرط عدم تجاور كتابين معينين.",
+      "skill": "تعداد الترتيبات مع قيد التجاور.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل مركب",
+      "misconceptionTargeted": "نسيان اتجاهي ترتيب الكتابين داخل كتلة التجاور أو عدم طرح الحالات الممنوعة."
+    },
+    "contentTheme": "ألغاز: التباديل والقيود",
+    "curriculumTag": "PUZZLE-PERMUTATIONS-CONSTRAINTS",
+    "isSensitive": false
+  }
+]

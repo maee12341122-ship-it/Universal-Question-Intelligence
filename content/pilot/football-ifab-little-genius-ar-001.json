@@ -1,0 +1,462 @@
+[
+  {
+    "contentId": "FB-LG-0001",
+    "category": "football",
+    "questionType": "multiple_choice",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "عندما تتجاوز الكرة خط التماس بكاملها، لمن تُمنح رمية التماس؟",
+    "correctAnswer": "للفريق المنافس للاعب الذي لمس الكرة أخيراً",
+    "explanation": "تُمنح الرمية لمنافسي اللاعب الذي لمس الكرة أخيراً قبل أن تتجاوز الكرة بكاملها خط التماس.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "asOfAt": "2027-01-02T00:00:00Z",
+    "validUntil": "2027-06-30T23:59:59Z",
+    "isTimeSensitive": true,
+    "options": [
+      {
+        "order": 1,
+        "text": "للفريق الذي لمس الكرة أخيراً",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "للفريق المنافس للاعب الذي لمس الكرة أخيراً",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "للفريق الذي كان يهاجم لحظة خروجها",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "للفريق الذي يلعب قرب خط التماس",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "تأكد أولاً من أن الكرة تجاوزت الخط بكاملها."
+      },
+      {
+        "order": 2,
+        "text": "حدد آخر لاعب لمس الكرة قبل خروجها."
+      },
+      {
+        "order": 3,
+        "text": "طبّق قاعدة الاستئناف للطرف المقابل لذلك اللاعب."
+      }
+    ],
+    "sources": [
+      {
+        "title": "IFAB Laws of the Game 2026/27",
+        "url": "https://www.theifab.com/laws/latest/the-throw-in/",
+        "publisher": "The International Football Association Board (IFAB)",
+        "type": "official",
+        "evidenceExcerpt": "تُمنح الرمية لمنافسي اللاعب الذي لمس الكرة أخيراً بعد تجاوز الكرة بكاملها خط التماس.",
+        "reliabilityNote": "قاعدة رسمية موسمية؛ راجع الإصدار الساري قبل الاعتماد. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "ربط خروج الكرة بآخر لاعب لمسها.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تحديد الفريق الذي يستحق رمية التماس عند خروج الكرة.",
+      "skill": "تطبيق قاعدة آخر لاعب لمس الكرة.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الخلط بين الفريق الذي أخرج الكرة والفريق الذي يحصل على الرمية."
+    },
+    "contentTheme": "رياضة: قوانين رمية التماس",
+    "curriculumTag": "FOOTBALL-THROW-IN",
+    "isSensitive": false
+  },
+  {
+    "contentId": "FB-LG-0002",
+    "category": "football",
+    "questionType": "multiple_choice",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "إذا دخلت الكرة مباشرة مرمى الفريق المنافس من رمية تماس، فما قرار الحكم؟",
+    "correctAnswer": "ضربة مرمى",
+    "explanation": "لا يمكن تسجيل هدف مباشرة من رمية تماس؛ وإذا دخلت الكرة مرمى المنافس تُمنح ضربة مرمى.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "asOfAt": "2027-01-02T00:00:00Z",
+    "validUntil": "2027-06-30T23:59:59Z",
+    "isTimeSensitive": true,
+    "options": [
+      {
+        "order": 1,
+        "text": "يُحتسب هدف",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "ركلة ركنية",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "ضربة مرمى",
+        "isCorrect": true
+      },
+      {
+        "order": 4,
+        "text": "ركلة جزاء",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "القاعدة تمنع التسجيل المباشر من رمية التماس."
+      },
+      {
+        "order": 2,
+        "text": "القرار يحدد للفريق المدافع استئناف اللعب من منطقة المرمى."
+      },
+      {
+        "order": 3,
+        "text": "يُعاد اللعب بطريقة تمنح الفريق المدافع السيطرة على الكرة."
+      }
+    ],
+    "sources": [
+      {
+        "title": "IFAB Laws of the Game 2026/27",
+        "url": "https://www.theifab.com/laws/latest/the-throw-in/",
+        "publisher": "The International Football Association Board (IFAB)",
+        "type": "official",
+        "evidenceExcerpt": "لا يُسجل هدف مباشرة من رمية تماس؛ دخولها مرمى المنافس يؤدي إلى ضربة مرمى.",
+        "reliabilityNote": "قاعدة رسمية موسمية؛ راجع الإصدار الساري قبل الاعتماد. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "تطبيق قاعدة على حالة محددة.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تحديد الاستئناف الصحيح إذا دخلت الكرة مرمى المنافس مباشرة من رمية تماس.",
+      "skill": "تطبيق قاعدة عدم التسجيل المباشر من رمية التماس.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الاعتقاد أن كل كرة تدخل المرمى تحتسب هدفاً مهما كان الاستئناف."
+    },
+    "contentTheme": "رياضة: قوانين رمية التماس",
+    "curriculumTag": "FOOTBALL-THROW-IN",
+    "isSensitive": false
+  },
+  {
+    "contentId": "FB-LG-0003",
+    "category": "football",
+    "questionType": "true_false",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "يجب أن يقف المنافسون على بعد مترين على الأقل من مكان تنفيذ رمية التماس.",
+    "correctAnswer": "صح",
+    "explanation": "يشترط قانون رمية التماس بقاء المنافسين على بعد مترين على الأقل من نقطة تنفيذ الرمية.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "asOfAt": "2027-01-02T00:00:00Z",
+    "validUntil": "2027-06-30T23:59:59Z",
+    "isTimeSensitive": true,
+    "hints": [
+      {
+        "order": 1,
+        "text": "المسافة صغيرة نسبياً."
+      },
+      {
+        "order": 2,
+        "text": "القانون يذكر 2 متر."
+      },
+      {
+        "order": 3,
+        "text": "المسافة تقاس من نقطة تنفيذ الرمية."
+      }
+    ],
+    "sources": [
+      {
+        "title": "IFAB Laws of the Game 2026/27",
+        "url": "https://www.theifab.com/laws/latest/the-throw-in/",
+        "publisher": "The International Football Association Board (IFAB)",
+        "type": "official",
+        "evidenceExcerpt": "يشترط قانون رمية التماس أن يقف المنافسون على بعد مترين على الأقل.",
+        "reliabilityNote": "قاعدة رسمية موسمية؛ راجع الإصدار الساري قبل الاعتماد. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "تذكر مسافة قانونية مباشرة.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تذكر مسافة ابتعاد المنافس عن موضع تنفيذ رمية التماس.",
+      "skill": "تطبيق مسافات الاستئناف.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين مسافة المترين ومسافة أخرى مستخدمة في استئنافات مختلفة."
+    },
+    "contentTheme": "رياضة: قوانين رمية التماس",
+    "curriculumTag": "FOOTBALL-THROW-IN",
+    "options": [
+      {
+        "order": 1,
+        "text": "صح",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "خطأ",
+        "isCorrect": false
+      }
+    ],
+    "isSensitive": false
+  },
+  {
+    "contentId": "FB-LG-0004",
+    "category": "football",
+    "questionType": "multiple_choice",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "متى تُحتسب ركلة ركنية بسبب خروج الكرة من خط المرمى؟",
+    "correctAnswer": "عندما يلمسها لاعب مدافع أخيراً ولا يُسجل هدف",
+    "explanation": "تُمنح الركلة الركنية عندما تتجاوز الكرة بكاملها خط المرمى وكان آخر من لمسها لاعباً من الفريق المدافع ولم يُسجل هدف.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "asOfAt": "2027-01-02T00:00:00Z",
+    "validUntil": "2027-06-30T23:59:59Z",
+    "isTimeSensitive": true,
+    "options": [
+      {
+        "order": 1,
+        "text": "عندما يلمسها المهاجم أخيراً",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "عندما يلمسها لاعب مدافع أخيراً ولا يُسجل هدف",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "عندما تخرج من خط التماس",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "عندما تدخل الكرة المرمى",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "الكرة تخرج من خط المرمى لا خط التماس."
+      },
+      {
+        "order": 2,
+        "text": "حدد آخر لاعب لمسها."
+      },
+      {
+        "order": 3,
+        "text": "إذا كان مدافعاً ولم يسجل هدف، فكر في الركنية."
+      }
+    ],
+    "sources": [
+      {
+        "title": "IFAB Laws of the Game 2026/27",
+        "url": "https://www.theifab.com/laws/latest/the-corner-kick/",
+        "publisher": "The International Football Association Board (IFAB)",
+        "type": "official",
+        "evidenceExcerpt": "تُمنح الركنية إذا تجاوزت الكرة خط المرمى وكان آخر من لمسها لاعب مدافع ولم يُسجل هدف.",
+        "reliabilityNote": "قاعدة رسمية موسمية؛ راجع الإصدار الساري قبل الاعتماد. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "تمييز الركنية عن ضربة المرمى.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تمييز الحالة التي تمنح فيها الركلة الركنية للفريق المهاجم.",
+      "skill": "تطبيق قاعدة آخر لمس للكرة عند خط المرمى.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الخلط بين لمس المدافع ولمس المهاجم عند خروج الكرة من خط المرمى."
+    },
+    "contentTheme": "رياضة: قوانين الركلة الركنية",
+    "curriculumTag": "FOOTBALL-CORNER-KICK",
+    "isSensitive": false
+  },
+  {
+    "contentId": "FB-LG-0005",
+    "category": "football",
+    "questionType": "multiple_choice",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "متى تُمنح ضربة المرمى للفريق المدافع؟",
+    "correctAnswer": "عندما تخرج الكرة بكاملها من خط المرمى وكان آخر من لمسها لاعب مهاجم ولم يُسجل هدف",
+    "explanation": "تُمنح ضربة المرمى عندما تتجاوز الكرة بكاملها خط المرمى وكان آخر من لمسها لاعب من الفريق المهاجم دون تسجيل هدف.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "asOfAt": "2027-01-02T00:00:00Z",
+    "validUntil": "2027-06-30T23:59:59Z",
+    "isTimeSensitive": true,
+    "options": [
+      {
+        "order": 1,
+        "text": "عندما يلمسها المدافع أخيراً",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "عندما تخرج من خط التماس",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "عندما تخرج الكرة بكاملها من خط المرمى وكان آخر من لمسها لاعب مهاجم ولم يُسجل هدف",
+        "isCorrect": true
+      },
+      {
+        "order": 4,
+        "text": "عندما تُسجل الكرة هدفاً",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "راقب خط المرمى."
+      },
+      {
+        "order": 2,
+        "text": "حدد آخر لاعب لمس الكرة."
+      },
+      {
+        "order": 3,
+        "text": "إذا كان مهاجماً ولم يسجل هدف، فهي ضربة مرمى."
+      }
+    ],
+    "sources": [
+      {
+        "title": "IFAB Laws of the Game 2026/27",
+        "url": "https://www.theifab.com/laws/latest/the-goal-kick/",
+        "publisher": "The International Football Association Board (IFAB)",
+        "type": "official",
+        "evidenceExcerpt": "تُمنح ضربة المرمى إذا تجاوزت الكرة خط المرمى وكان آخر من لمسها لاعب مهاجم ولم يسجل هدف.",
+        "reliabilityNote": "قاعدة رسمية موسمية؛ راجع الإصدار الساري قبل الاعتماد. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "تطبيق القاعدة المقابلة للركنية.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تحديد متى تمنح ضربة المرمى للفريق المدافع.",
+      "skill": "تطبيق قاعدة آخر لمس للكرة عند خط المرمى.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "عكس شرط الركنية وضربة المرمى."
+    },
+    "contentTheme": "رياضة: قوانين ضربة المرمى",
+    "curriculumTag": "FOOTBALL-GOAL-KICK",
+    "isSensitive": false
+  },
+  {
+    "contentId": "FB-LG-0006",
+    "category": "football",
+    "questionType": "true_false",
+    "difficulty": 3,
+    "language": "ar",
+    "questionText": "يمكن تسجيل هدف مباشرة من ركلة ركنية في مرمى الفريق المنافس.",
+    "correctAnswer": "صح",
+    "explanation": "يسمح قانون الركلة الركنية بتسجيل هدف مباشرة في مرمى المنافس، لكن لا يُحتسب هدف مباشر إذا دخلت الكرة مرمى منفذ الركنية نفسه.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "asOfAt": "2027-01-02T00:00:00Z",
+    "validUntil": "2027-06-30T23:59:59Z",
+    "isTimeSensitive": true,
+    "hints": [
+      {
+        "order": 1,
+        "text": "الركنية تختلف عن رمية التماس."
+      },
+      {
+        "order": 2,
+        "text": "القانون يسمح بالتسجيل المباشر في مرمى المنافس."
+      },
+      {
+        "order": 3,
+        "text": "لا تخلط بين مرمى المنافس ومرمى المنفذ."
+      }
+    ],
+    "sources": [
+      {
+        "title": "IFAB Laws of the Game 2026/27",
+        "url": "https://www.theifab.com/laws/latest/the-corner-kick/",
+        "publisher": "The International Football Association Board (IFAB)",
+        "type": "official",
+        "evidenceExcerpt": "يسمح القانون بتسجيل هدف مباشرة من الركنية ضد الفريق المنافس فقط.",
+        "reliabilityNote": "قاعدة رسمية موسمية؛ راجع الإصدار الساري قبل الاعتماد. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "تمييز حالتين بحسب جهة المرمى.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تمييز إمكانية التسجيل المباشر من الركلة الركنية على مرمى المنافس.",
+      "skill": "تذكر قاعدة احتساب الهدف من الركنية.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "الاعتقاد أن جميع استئنافات اللعب تمنع التسجيل المباشر."
+    },
+    "contentTheme": "رياضة: قوانين الركلة الركنية",
+    "curriculumTag": "FOOTBALL-CORNER-KICK",
+    "options": [
+      {
+        "order": 1,
+        "text": "صح",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "خطأ",
+        "isCorrect": false
+      }
+    ],
+    "isSensitive": false
+  }
+]
