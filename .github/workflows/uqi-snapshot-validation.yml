@@ -168,67 +168,30 @@ jobs:
         run: |
           set -euo pipefail
           psql -v ON_ERROR_STOP=1 <<'SQL'
-          DO $
-          BEGIN
-            IF to_regclass('uqi.question_safety_reviews') IS NULL THEN
-              RAISE EXCEPTION 'Missing child safety review table';
-            END IF;
-            IF to_regclass('uqi.author_profiles') IS NULL THEN
-              RAISE EXCEPTION 'Missing trusted author allowlist table';
-            END IF;
-            IF NOT (SELECT relrowsecurity FROM pg_class WHERE oid='uqi.question_safety_reviews'::regclass) THEN
-              RAISE EXCEPTION 'Child safety review table must have RLS enabled';
-            END IF;
-            IF NOT (SELECT relrowsecurity FROM pg_class WHERE oid='uqi.author_profiles'::regclass) THEN
-              RAISE EXCEPTION 'Author allowlist table must have RLS enabled';
-            END IF;
-            IF has_table_privilege('authenticated','uqi.author_profiles','SELECT')
-              OR has_table_privilege('authenticated','uqi.author_profiles','INSERT')
-              OR has_table_privilege('authenticated','uqi.author_profiles','UPDATE')
-              OR has_table_privilege('authenticated','uqi.author_profiles','DELETE') THEN
-              RAISE EXCEPTION 'Authenticated clients must not manage author allowlist';
-            END IF;
-            IF NOT has_table_privilege('service_role','uqi.author_profiles','INSERT') THEN
-              RAISE EXCEPTION 'Service role must provision trusted authors';
-            END IF;
-            IF has_function_privilege('authenticated','uqi.review_question(uuid,uuid,uqi.review_decision,text)','EXECUTE') THEN
-              RAISE EXCEPTION 'Internal reviewer-ID RPC must not be directly callable';
-            END IF;
-            IF NOT has_function_privilege('authenticated','public.uqi_review_question(uuid,text,text)','EXECUTE') THEN
-              RAISE EXCEPTION 'Authenticated reviewer facade must be executable';
-            END IF;
-            IF has_function_privilege('anon','public.uqi_review_question(uuid,text,text)','EXECUTE') THEN
-              RAISE EXCEPTION 'Anon must not execute reviewer facade';
-            END IF;
-            IF NOT has_function_privilege('authenticated','uqi.uqi_admin_record_verification(uuid,text,numeric,jsonb)','EXECUTE') THEN
-              RAISE EXCEPTION 'Qualified verifier RPC must be exposed to authenticated';
-            END IF;
-            IF NOT has_function_privilege('authenticated','uqi.uqi_admin_create_question(jsonb)','EXECUTE')
-              OR NOT has_function_privilege('authenticated','uqi.uqi_admin_create_question_batch(jsonb)','EXECUTE') THEN
-              RAISE EXCEPTION 'Draft author RPCs must be executable by authenticated users with allowlist checks';
-            END IF;
-            IF has_function_privilege('anon','uqi.uqi_admin_create_question(jsonb)','EXECUTE')
-              OR has_function_privilege('anon','uqi.uqi_admin_create_question_batch(jsonb)','EXECUTE') THEN
-              RAISE EXCEPTION 'Anon must not execute draft author RPCs';
-            END IF;
-            IF NOT has_function_privilege('authenticated','uqi.uqi_admin_child_safety_queue()','EXECUTE') THEN
-              RAISE EXCEPTION 'Authenticated child-safety queue facade must be executable';
-            END IF;
-            IF NOT has_function_privilege('authenticated','uqi.uqi_admin_queue_question(uuid)','EXECUTE') THEN
-              RAISE EXCEPTION 'Question queue RPC must be executable by qualified reviewers';
-            END IF;
-            IF NOT has_function_privilege('authenticated','uqi.uqi_admin_assign_question_to_stage(uuid,uuid,smallint)','EXECUTE') THEN
-              RAISE EXCEPTION 'Stage assignment RPC must be executable by qualified reviewers';
-            END IF;
-            IF (SELECT count(*) FROM uqi.questions) <> 0
-              OR (SELECT count(*) FROM uqi.game_stage_questions) <> 0 THEN
-              RAISE EXCEPTION 'Applying author/review migrations must not create questions or stage assignments';
-            END IF;
-            IF (SELECT count(*) FROM uqi.game_stages WHERE stage_status='legacy_preserved') <> 2000
-              OR (SELECT count(*) FROM uqi.game_stages WHERE stage_status='planned') <> 8000 THEN
-              RAISE EXCEPTION 'Forward migrations must preserve all legacy and planned stage rows';
-            END IF;
-          END
-          $;
+          SELECT
+            1 / (to_regclass('uqi.question_safety_reviews') IS NOT NULL)::int AS safety_reviews_table_exists,
+            1 / (to_regclass('uqi.author_profiles') IS NOT NULL)::int AS author_profiles_table_exists,
+            1 / (coalesce((SELECT relrowsecurity FROM pg_class WHERE oid='uqi.question_safety_reviews'::regclass),false))::int AS safety_reviews_rls,
+            1 / (coalesce((SELECT relrowsecurity FROM pg_class WHERE oid='uqi.author_profiles'::regclass),false))::int AS author_profiles_rls,
+            1 / (NOT has_table_privilege('authenticated','uqi.author_profiles','SELECT')
+              AND NOT has_table_privilege('authenticated','uqi.author_profiles','INSERT')
+              AND NOT has_table_privilege('authenticated','uqi.author_profiles','UPDATE')
+              AND NOT has_table_privilege('authenticated','uqi.author_profiles','DELETE'))::int AS author_allowlist_private,
+            1 / has_table_privilege('service_role','uqi.author_profiles','INSERT')::int AS service_role_can_provision_author,
+            1 / (NOT has_function_privilege('authenticated','uqi.review_question(uuid,uuid,uqi.review_decision,text)','EXECUTE'))::int AS internal_review_rpc_private,
+            1 / has_function_privilege('authenticated','public.uqi_review_question(uuid,text,text)','EXECUTE')::int AS authenticated_review_facade,
+            1 / (NOT has_function_privilege('anon','public.uqi_review_question(uuid,text,text)','EXECUTE'))::int AS anon_review_denied,
+            1 / has_function_privilege('authenticated','uqi.uqi_admin_record_verification(uuid,text,numeric,jsonb)','EXECUTE')::int AS verifier_rpc_authenticated,
+            1 / (has_function_privilege('authenticated','uqi.uqi_admin_create_question(jsonb)','EXECUTE')
+              AND has_function_privilege('authenticated','uqi.uqi_admin_create_question_batch(jsonb)','EXECUTE'))::int AS draft_author_rpc_authenticated,
+            1 / (NOT has_function_privilege('anon','uqi.uqi_admin_create_question(jsonb)','EXECUTE')
+              AND NOT has_function_privilege('anon','uqi.uqi_admin_create_question_batch(jsonb)','EXECUTE'))::int AS draft_author_rpc_anon_denied,
+            1 / has_function_privilege('authenticated','uqi.uqi_admin_child_safety_queue()','EXECUTE')::int AS safety_queue_authenticated,
+            1 / has_function_privilege('authenticated','uqi.uqi_admin_queue_question(uuid)','EXECUTE')::int AS queue_rpc_authenticated,
+            1 / has_function_privilege('authenticated','uqi.uqi_admin_assign_question_to_stage(uuid,uuid,smallint)','EXECUTE')::int AS assign_rpc_authenticated,
+            1 / ((SELECT count(*) FROM uqi.questions)=0)::int AS no_questions_created,
+            1 / ((SELECT count(*) FROM uqi.game_stage_questions)=0)::int AS no_stage_assignments_created,
+            1 / ((SELECT count(*) FROM uqi.game_stages WHERE stage_status='legacy_preserved')=2000)::int AS legacy_stage_slots_preserved,
+            1 / ((SELECT count(*) FROM uqi.game_stages WHERE stage_status='planned')=8000)::int AS planned_stage_slots_preserved;
           SELECT 'forward migration and security validation passed' AS result;
           SQL
