@@ -6,6 +6,7 @@ on:
     paths:
       - "database/snapshots/**"
       - "database/migrations/**"
+      - "database/tests/**"
       - ".github/workflows/uqi-snapshot-validation.yml"
   pull_request:
     paths:
@@ -195,3 +196,8 @@ jobs:
             1 / ((SELECT count(*) FROM uqi.game_stages WHERE stage_status='planned')=8000)::int AS planned_stage_slots_preserved;
           SELECT 'forward migration and security validation passed' AS result;
           SQL
+
+      - name: Exercise author, child-safety, verifier and approval separation
+        run: |
+          set -euo pipefail
+          psql -v ON_ERROR_STOP=1 -f database/tests/uqi-forward-migration-security-smoke.sql
