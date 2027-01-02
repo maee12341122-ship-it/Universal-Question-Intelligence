@@ -54,14 +54,15 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "العدد التالي بعد 14 عند العد تصاعدياً هو 15.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
-      "estimatedSuccessRate": 0.92
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   },
   {
@@ -97,14 +98,15 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "27 + 8 = 35، ثم 35 − 6 = 29.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
-      "estimatedSuccessRate": 0.78
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   },
   {
@@ -140,14 +142,15 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "في ثلاثة أعداد متتالية يكون العدد الأوسط هو المتوسط؛ 36 ÷ 3 = 12، والأعداد هي 11 و12 و13.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
-      "estimatedSuccessRate": 0.65
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   },
   {
@@ -205,14 +208,15 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "إذا كانت نقاط الأقل x فالأعلى 2x؛ إذن 3x=36، وبالتالي x=12.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 3,
       "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
-      "estimatedSuccessRate": 0.48
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   },
   {
@@ -248,14 +252,15 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "لزيادة حاصل الضرب مع ثبات المجموع نختار أعداداً متقاربة قدر الإمكان؛ الأعداد الصحيحة المختلفة الأقرب إلى بعضها التي مجموعها 12 هي 3 و4 و5، وحاصل ضربها 60.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 4,
       "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
-      "estimatedSuccessRate": 0.28
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   }
 ]
