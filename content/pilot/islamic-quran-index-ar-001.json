@@ -137,7 +137,7 @@
     "questionType": "multiple_choice",
     "difficulty": 2,
     "language": "ar",
-    "questionText": "ما رقم سورة الإخلاص في ترتيب المصحف؟",
+    "questionText": "في تسلسل أسماء السور، أي رقم يخص سورة الإخلاص؟",
     "correctAnswer": "112",
     "explanation": "يضع فهرس المصحف الإلكتروني سورة الإخلاص عند الرقم 112.",
     "targetAudience": "children",
