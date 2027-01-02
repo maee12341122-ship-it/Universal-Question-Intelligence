@@ -70,8 +70,8 @@ void main() {
           expect(hint['order'], hintIndex + 1, reason: id);
           final normalizedHint = (hint['text']?.toString() ?? '')
               .toLowerCase()
-              .replaceAll(RegExp(r'[\\u064B-\\u065F\\u0670\\u0640]'), '')
-              .replaceAll(RegExp(r'\\s+'), ' ')
+              .replaceAll(RegExp(r'[\u064B-\u065F\u0670\u0640]'), '')
+              .replaceAll(RegExp(r'\s+'), ' ')
               .trim();
           expect(normalizedHint, isNotEmpty, reason: id);
           final previousQuestion = seenHintTexts[normalizedHint];
