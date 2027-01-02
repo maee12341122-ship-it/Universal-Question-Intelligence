@@ -364,92 +364,146 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
   Future<void> _verifyQuestion(Map<String, dynamic> question) async {
     final id = question['id']?.toString();
     if (id == null || id.isEmpty) return;
-    final answerChecked = ValueNotifier<bool>(false);
-    final sourceChecked = ValueNotifier<bool>(false);
-    final hintsChecked = ValueNotifier<bool>(false);
-    final difficultyChecked = ValueNotifier<bool>(false);
-    final notes = TextEditingController();
-    double confidence = 0.90;
-    final confirmed = await showDialog<bool>(
+
+    final confidenceController = TextEditingController();
+    final notesController = TextEditingController();
+    final checks = <String, bool>{
+      'independentlySolved': false,
+      'sourceSupportsAnswer': false,
+      'optionsChecked': false,
+      'hintsProgressive': false,
+      'ageAndSafetyChecked': false,
+      'difficultyChecked': false,
+    };
+    var verdict = 'uncertain';
+
+    final verification = await showDialog<Map<String, dynamic>>(
       context: context,
       builder: (dialogContext) => StatefulBuilder(
-        builder: (context, setDialogState) {
-          final ready = answerChecked.value && sourceChecked.value &&
-              hintsChecked.value && difficultyChecked.value &&
-              notes.text.trim().length >= 20;
+        builder: (dialogContext, setDialogState) {
+          final confidence = double.tryParse(confidenceController.text.trim());
+          final notes = notesController.text.trim();
+          final allChecksComplete = checks.values.every((value) => value);
+          final canSubmit = confidence != null &&
+              confidence >= 0 && confidence <= 1 &&
+              notes.length >= 20 &&
+              (verdict != 'pass' ||
+                  (confidence >= 0.90 && allChecksComplete));
+
+          Widget checkItem(String key, String label) => CheckboxListTile(
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            value: checks[key],
+            title: Text(label),
+            onChanged: (value) =>
+                setDialogState(() => checks[key] = value ?? false),
+          );
+
           return AlertDialog(
-            title: const Text('تحقق مستقل من السؤال'),
-            content: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const Text('افتح المصدر واقرأه، ثم تحقق من كل عنصر بنفسك. لا تضع علامة إلا بعد الفحص الفعلي.'),
-                  const SizedBox(height: 8),
-                  ValueListenableBuilder<bool>(
-                    valueListenable: answerChecked,
-                    builder: (_, value, __) => CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      value: value,
-                      title: const Text('تحققت من الإجابة وأنها وحيدة وغير ملتبسة'),
-                      onChanged: (v) => setDialogState(() => answerChecked.value = v ?? false),
+            title: const Text('تسجيل تحقق مستقل'),
+            content: SizedBox(
+              width: 520,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'لا تسجل نتيجة إلا بعد حل السؤال بنفسك وفتح المصدر ومراجعة التلميحات والعمر. '
+                      'هذا إقرار مراجع بشري مؤهل، وليس نتيجة ذكاء اصطناعي أو قيمة افتراضية.',
                     ),
-                  ),
-                  ValueListenableBuilder<bool>(
-                    valueListenable: sourceChecked,
-                    builder: (_, value, __) => CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      value: value,
-                      title: const Text('فتحت المصدر وتأكدت أنه يدعم الإجابة مباشرة'),
-                      onChanged: (v) => setDialogState(() => sourceChecked.value = v ?? false),
+                    const SizedBox(height: 12),
+                    DropdownButtonFormField<String>(
+                      initialValue: verdict,
+                      decoration: const InputDecoration(
+                        labelText: 'نتيجة التحقق',
+                        border: OutlineInputBorder(),
+                      ),
+                      items: const [
+                        DropdownMenuItem(value: 'pass', child: Text('اجتاز التحقق')),
+                        DropdownMenuItem(value: 'uncertain', child: Text('غير محسوم')),
+                        DropdownMenuItem(value: 'fail', child: Text('فشل التحقق')),
+                      ],
+                      onChanged: (value) {
+                        if (value != null) {
+                          setDialogState(() => verdict = value);
+                        }
+                      },
                     ),
-                  ),
-                  ValueListenableBuilder<bool>(
-                    valueListenable: hintsChecked,
-                    builder: (_, value, __) => CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      value: value,
-                      title: const Text('راجعت التلميحات وتدرجها وعدم كشف الحل'),
-                      onChanged: (v) => setDialogState(() => hintsChecked.value = v ?? false),
+                    const SizedBox(height: 8),
+                    checkItem('independentlySolved', 'حللت السؤال دون النظر إلى الإجابة المسجلة.'),
+                    checkItem('sourceSupportsAnswer', 'فتحت المصدر وتأكدت أنه يدعم الإجابة والشرح.'),
+                    checkItem('optionsChecked', 'راجعت الخيارات وتأكدت من وجود إجابة صحيحة واحدة.'),
+                    checkItem('hintsProgressive', 'راجعت تدرج التلميحات ولم أجد تسريباً للإجابة.'),
+                    checkItem('ageAndSafetyChecked', 'راجعت العمر واللغة وسلامة المحتوى.'),
+                    checkItem('difficultyChecked', 'راجعت الصعوبة وعدد خطوات التفكير.'),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: confidenceController,
+                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      decoration: const InputDecoration(
+                        labelText: 'درجة الثقة التي تقدرها بنفسك (0.00 إلى 1.00)',
+                        helperText: 'اكتب تقديرك الحقيقي بعد الفحص؛ لا توجد قيمة افتراضية.',
+                        border: OutlineInputBorder(),
+                      ),
+                      onChanged: (_) => setDialogState(() {}),
                     ),
-                  ),
-                  ValueListenableBuilder<bool>(
-                    valueListenable: difficultyChecked,
-                    builder: (_, value, __) => CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      value: value,
-                      title: const Text('راجعت الصعوبة ومدى مناسبتها للمستوى'),
-                      onChanged: (v) => setDialogState(() => difficultyChecked.value = v ?? false),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: notesController,
+                      minLines: 2,
+                      maxLines: 4,
+                      decoration: const InputDecoration(
+                        labelText: 'ملاحظات وأدلة التحقق (20 حرفاً على الأقل)',
+                        helperText: 'اذكر ما راجعته أو سبب عدم اليقين/الرفض.',
+                        border: OutlineInputBorder(),
+                      ),
+                      onChanged: (_) => setDialogState(() {}),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text('درجة الثقة التي يحددها المراجع: ${confidence.toStringAsFixed(2)}'),
-                  Slider(
-                    value: confidence,
-                    min: 0.90,
-                    max: 1.0,
-                    divisions: 10,
-                    label: confidence.toStringAsFixed(2),
-                    onChanged: (v) => setDialogState(() => confidence = v),
-                  ),
-                  TextField(
-                    controller: notes,
-                    minLines: 3,
-                    maxLines: 5,
-                    decoration: const InputDecoration(
-                      labelText: 'ملاحظات وأدلة التحقق (20 حرفاً على الأقل)',
-                      border: OutlineInputBorder(),
-                    ),
-                    onChanged: (_) => setDialogState(() {}),
-                  ),
-                ],
+                    if (verdict == 'pass' && !allChecksComplete)
+                      const Padding(
+                        padding: EdgeInsets.only(top: 8),
+                        child: Text(
+                          'لا يمكن تسجيل اجتياز التحقق قبل إكمال جميع الفحوص.',
+                          style: TextStyle(color: Colors.red),
+                        ),
+                      ),
+                    if (verdict == 'pass' && confidence != null && confidence < 0.90)
+                      const Padding(
+                        padding: EdgeInsets.only(top: 8),
+                        child: Text(
+                          'اجتياز التحقق يحتاج ثقة بشرية مقدرة لا تقل عن 0.90.',
+                          style: TextStyle(color: Colors.red),
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('إلغاء')),
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(),
+                child: const Text('إلغاء'),
+              ),
               FilledButton(
-                onPressed: ready ? () => Navigator.pop(dialogContext, true) : null,
-                child: const Text('تسجيل نجاح التحقق'),
+                onPressed: canSubmit
+                    ? () => Navigator.of(dialogContext).pop({
+                        'verdict': verdict,
+                        'confidence': confidence,
+                        'findings': {
+                          'method': 'qualified_human_independent_checklist',
+                          // Exact keys consumed by migration 017.
+                          'answerChecked':
+                              checks['independentlySolved']! && checks['optionsChecked']!,
+                          'sourceChecked': checks['sourceSupportsAnswer']!,
+                          'hintsChecked': checks['hintsProgressive']!,
+                          'difficultyChecked': checks['difficultyChecked']!,
+                          'ageAndSafetyChecked': checks['ageAndSafetyChecked']!,
+                          'reviewNotes': notes,
+                        },
+                      })
+                    : null,
+                child: const Text('تسجيل نتيجة التحقق'),
               ),
             ],
           );
@@ -457,14 +511,9 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
       ),
     );
 
-    if (confirmed != true) {
-      answerChecked.dispose();
-      sourceChecked.dispose();
-      hintsChecked.dispose();
-      difficultyChecked.dispose();
-      notes.dispose();
-      return;
-    }
+    confidenceController.dispose();
+    notesController.dispose();
+    if (verification == null) return;
 
     setState(() { _busy = true; _error = null; _notice = null; });
     try {
@@ -472,30 +521,21 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
         'uqi_admin_record_verification',
         params: {
           'p_question_id': id,
-          'p_verdict': 'pass',
-          'p_confidence': confidence,
-          'p_findings': {
-            'answerChecked': answerChecked.value,
-            'sourceChecked': sourceChecked.value,
-            'hintsChecked': hintsChecked.value,
-            'difficultyChecked': difficultyChecked.value,
-            'reviewNotes': notes.text.trim(),
-            'method': 'human_checklist',
-          },
+          'p_verdict': verification['verdict'],
+          'p_confidence': verification['confidence'],
+          'p_findings': verification['findings'],
         },
       );
-      if (mounted) setState(() => _notice = 'سُجل التحقق البشري. يلزم اعتماد مراجع آخر غير الكاتب والمتحقق ومراجع سلامة الطفل.');
+      if (mounted) {
+        setState(() => _notice =
+            'سُجلت نتيجة التحقق البشري. يجب أن يعتمد السؤال مراجع مؤهل آخر غير المتحقق.');
+      }
       await _loadDashboard();
     } on PostgrestException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } catch (e) {
       if (mounted) setState(() => _error = 'تعذر تسجيل التحقق: $e');
     } finally {
-      answerChecked.dispose();
-      sourceChecked.dispose();
-      hintsChecked.dispose();
-      difficultyChecked.dispose();
-      notes.dispose();
       if (mounted) setState(() => _busy = false);
     }
   }
