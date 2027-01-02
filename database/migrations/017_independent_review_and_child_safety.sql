@@ -192,6 +192,9 @@ begin
   if v_question.status not in ('pending_review','verified','needs_update') then
     raise exception 'question_not_in_reviewable_state';
   end if;
+  if length(trim(coalesce(p_notes,''))) < 20 then
+    raise exception 'review_notes_required';
+  end if;
 
   if exists (
     select 1 from uqi.audit_logs
