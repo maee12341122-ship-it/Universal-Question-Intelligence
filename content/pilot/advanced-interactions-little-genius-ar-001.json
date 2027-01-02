@@ -32,7 +32,12 @@
           "id": "seven",
           "text": "7"
         }
-      ]
+      ],
+      "learningObjective": "ترتيب أربعة أعداد طبيعية تصاعدياً.",
+      "skill": "المقارنة العددية والترتيب التصاعدي.",
+      "ageBand": "6-8",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الاعتقاد أن ترتيب الأعداد يعتمد على شكل كتابتها لا على قيمتها العددية."
     },
     "hints": [
       {
@@ -54,15 +59,18 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "بالمقارنة العددية يكون الترتيب 5 ثم 7 ثم 12 ثم 19.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "تفاعل أصلي؛ يلزم اختبار الإجابة والترتيب أو المطابقة مستقلاً."
+        "reliabilityNote": "تفاعل أصلي؛ يلزم اختبار الإجابة والترتيب أو المطابقة مستقلاً. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "ترتيب أربعة أعداد صحيحة تصاعدياً.",
-      "estimatedSuccessRate": 0.9
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "contentTheme": "رياضيات: الأعداد والترتيب",
+    "curriculumTag": "MATH-NUM-ORDER"
   },
   {
     "contentId": "ENG-LG-MATCH-0001",
@@ -107,7 +115,12 @@
           "id": "nine",
           "text": "9"
         }
-      ]
+      ],
+      "learningObjective": "مطابقة كل عدد بنتيجة تربيعه.",
+      "skill": "حقائق الضرب والتربيع.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الخلط بين تربيع العدد ومضاعفته."
     },
     "hints": [
       {
@@ -129,14 +142,17 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "2×2=4، و3×3=9، و4×4=16؛ كل عملية تقابل ناتج ضرب العدد في نفسه.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "تفاعل أصلي؛ يلزم اختبار الإجابة والترتيب أو المطابقة مستقلاً."
+        "reliabilityNote": "تفاعل أصلي؛ يلزم اختبار الإجابة والترتيب أو المطابقة مستقلاً. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "حساب ثلاث عمليات ثم مطابقة كل ناتج.",
-      "estimatedSuccessRate": 0.75
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "contentTheme": "رياضيات: الضرب والتربيع",
+    "curriculumTag": "MATH-MULT-SQUARE"
   }
 ]
