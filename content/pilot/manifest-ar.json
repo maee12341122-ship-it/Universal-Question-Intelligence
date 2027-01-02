@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "status": "draft_only_not_imported",
+  "totalQuestions": 84,
+  "games": {
+    "little_genius": {
+      "target": 100000,
+      "draftQuestions": 43,
+      "categoryCounts": {
+        "science": 10,
+        "islamic": 5,
+        "puzzles": 17,
+        "culture": 5,
+        "football": 6
+      }
+    },
+    "world_alabqari": {
+      "target": 100000,
+      "draftQuestions": 41,
+      "categoryCounts": {
+        "science": 5,
+        "islamic": 5,
+        "puzzles": 17,
+        "culture": 8,
+        "football": 6
+      }
+    }
+  },
+  "typeCounts": {
+    "multiple_choice": 49,
+    "true_false": 16,
+    "short_answer": 19
+  },
+  "difficultyCounts": {
+    "1": 24,
+    "2": 33,
+    "3": 20,
+    "4": 5,
+    "5": 2
+  },
+  "interactionCounts": {
+    "matching": 2,
+    "sequence": 2,
+    "word_order": 0
+  },
+  "packs": [
+    {
+      "file": "science-nasa-ar-001.json",
+      "game": "little_genius",
+      "category": "science",
+      "count": 10
+    },
+    {
+      "file": "islamic-quran-index-ar-001.json",
+      "game": "little_genius",
+      "category": "islamic",
+      "count": 5
+    },
+    {
+      "file": "logic-puzzles-little-genius-ar-001.json",
+      "game": "little_genius",
+      "category": "puzzles",
+      "count": 10
+    },
+    {
+      "file": "culture-unesco-little-genius-ar-001.json",
+      "game": "little_genius",
+      "category": "culture",
+      "count": 5
+    },
+    {
+      "file": "football-ifab-little-genius-ar-001.json",
+      "game": "little_genius",
+      "category": "football",
+      "count": 6
+    },
+    {
+      "file": "advanced-interactions-little-genius-ar-001.json",
+      "game": "little_genius",
+      "category": "puzzles",
+      "count": 2
+    },
+    {
+      "file": "football-ifab-ar-001.json",
+      "game": "world_alabqari",
+      "category": "football",
+      "count": 6
+    },
+    {
+      "file": "yemen-heritage-ar-001.json",
+      "game": "world_alabqari",
+      "category": "culture",
+      "count": 8
+    },
+    {
+      "file": "logic-puzzles-world-abqari-ar-001.json",
+      "game": "world_alabqari",
+      "category": "puzzles",
+      "count": 10
+    },
+    {
+      "file": "science-sun-world-abqari-ar-001.json",
+      "game": "world_alabqari",
+      "category": "science",
+      "count": 5
+    },
+    {
+      "file": "islamic-quran-index-world-abqari-ar-001.json",
+      "game": "world_alabqari",
+      "category": "islamic",
+      "count": 5
+    },
+    {
+      "file": "advanced-interactions-world-abqari-ar-001.json",
+      "game": "world_alabqari",
+      "category": "puzzles",
+      "count": 2
+    },
+    {
+      "file": "logic-puzzles-little-genius-ar-002.json",
+      "game": "little_genius",
+      "category": "puzzles",
+      "count": 5
+    },
+    {
+      "file": "logic-puzzles-world-abqari-ar-002.json",
+      "game": "world_alabqari",
+      "category": "puzzles",
+      "count": 5
+    }
+  ],
+  "gates": [
+    "human_domain_review",
+    "child_family_safety_review",
+    "independent_verification",
+    "deduplication",
+    "stage_engine_compatibility"
+  ]
+}
