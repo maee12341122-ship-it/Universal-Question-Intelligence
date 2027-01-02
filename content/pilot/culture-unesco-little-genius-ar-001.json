@@ -73,7 +73,8 @@
       "misconceptionTargeted": "الخلط بين سنة اعتماد الاتفاقية وسنوات إدراج المواقع الأولى."
     },
     "contentTheme": "ثقافة: التراث العالمي واليونسكو",
-    "curriculumTag": "CULTURE-UNESCO-CONVENTION"
+    "curriculumTag": "CULTURE-UNESCO-CONVENTION",
+    "isSensitive": false
   },
   {
     "contentId": "CUL-LG-0002",
@@ -149,7 +150,8 @@
       "misconceptionTargeted": "اعتبار اتفاقية التراث العالمي مقتصرة على المباني والآثار فقط."
     },
     "contentTheme": "ثقافة: أنواع التراث العالمي",
-    "curriculumTag": "CULTURE-HERITAGE-TYPES"
+    "curriculumTag": "CULTURE-HERITAGE-TYPES",
+    "isSensitive": false
   },
   {
     "contentId": "CUL-LG-0003",
@@ -215,7 +217,8 @@
         "text": "خطأ",
         "isCorrect": false
       }
-    ]
+    ],
+    "isSensitive": false
   },
   {
     "contentId": "CUL-LG-0004",
@@ -281,7 +284,8 @@
         "text": "صح",
         "isCorrect": false
       }
-    ]
+    ],
+    "isSensitive": false
   },
   {
     "contentId": "CUL-LG-0005",
@@ -357,6 +361,7 @@
       "misconceptionTargeted": "اختزال دور البرنامج في الترويج السياحي دون الحماية والصون."
     },
     "contentTheme": "ثقافة: حماية التراث العالمي",
-    "curriculumTag": "CULTURE-HERITAGE-PROTECTION"
+    "curriculumTag": "CULTURE-HERITAGE-PROTECTION",
+    "isSensitive": false
   }
 ]
