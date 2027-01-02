@@ -46,6 +46,16 @@ Map<String, dynamic> validDraft() => {
   'ageMin': 9,
   'ageMax': 11,
   'contentSafetyStatus': 'unreviewed',
+  'isSensitive': false,
+  'contentTheme': 'علوم: المجموعة الشمسية',
+  'curriculumTag': 'SCI-SOLAR-SYSTEM',
+  'questionPayload': {
+    'learningObjective': 'تحديد عدد الكواكب في المجموعة الشمسية.',
+    'skill': 'استرجاع معلومة فلكية موثقة.',
+    'ageBand': '9-11',
+    'cognitiveProcess': 'تذكر',
+    'misconceptionTargeted': 'اعتبار بلوتو كوكباً رئيسياً.',
+  },
   'options': [
     {'order': 1, 'text': 'ثمانية', 'isCorrect': true},
     {'order': 2, 'text': 'سبعة', 'isCorrect': false},
@@ -101,6 +111,7 @@ void mainQualityValidationTests() {
       ..['questionType'] = 'short_answer'
       ..['correctAnswer'] = 'first,second,third';
     draft['questionPayload'] = {
+      ...Map<String, dynamic>.from(draft['questionPayload'] as Map),
       'interactionMode': 'sequence',
       'instructionAr': 'رتب العناصر حسب التسلسل الصحيح.',
       'items': [
@@ -117,6 +128,7 @@ void mainQualityValidationTests() {
       ..['questionType'] = 'short_answer'
       ..['correctAnswer'] = 'a=1,b=2';
     draft['questionPayload'] = {
+      ...Map<String, dynamic>.from(draft['questionPayload'] as Map),
       'interactionMode': 'matching',
       'leftItems': [
         {'id': 'a', 'text': 'العنصر أ'},
@@ -149,7 +161,9 @@ void mainQualityValidationTests() {
   });
 
   test('rejects batches over the RPC limit before submission', () {
-    final drafts = List.generate(51, (_) => validDraft());
+    final drafts = List.generate(51, (index) => validDraft()
+      ..['contentId'] = 'BATCH-$index'
+      ..['questionText'] = 'سؤال تدريبي مختلف رقم $index حول المجموعة الشمسية.');
     expect(validateQuestionDraftInput(drafts), isEmpty);
     expect(
       () => parseQuestionDraftInput(jsonEncode(drafts)),
