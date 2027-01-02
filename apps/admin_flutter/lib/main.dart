@@ -543,12 +543,76 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
   Future<void> _review(Map<String, dynamic> question, String decision) async {
     final id = question['id']?.toString();
     if (id == null || id.isEmpty) return;
+
+    final notes = TextEditingController();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (dialogContext, setDialogState) {
+          final ready = notes.text.trim().length >= 20;
+          final title = decision == 'approve'
+              ? 'اعتماد السؤال بعد المراجعة'
+              : decision == 'reject'
+                  ? 'رفض السؤال'
+                  : 'طلب تعديل السؤال';
+          final action = decision == 'approve'
+              ? 'تسجيل الاعتماد'
+              : decision == 'reject'
+                  ? 'تسجيل الرفض'
+                  : 'تسجيل طلب التعديل';
+          return AlertDialog(
+            title: Text(title),
+            content: SizedBox(
+              width: 480,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Text(
+                    'اكتب ملاحظات المراجعة والأدلة التي بنيت عليها القرار. '
+                    'يشترط 20 حرفاً على الأقل، ولا تعتمد سؤالاً لم تفحصه بنفسك.',
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: notes,
+                    minLines: 3,
+                    maxLines: 6,
+                    decoration: const InputDecoration(
+                      labelText: 'ملاحظات المراجع (20 حرفاً على الأقل)',
+                      border: OutlineInputBorder(),
+                    ),
+                    onChanged: (_) => setDialogState(() {}),
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: const Text('إلغاء'),
+              ),
+              FilledButton(
+                onPressed: ready
+                    ? () => Navigator.of(dialogContext).pop(true)
+                    : null,
+                child: Text(action),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    if (confirmed != true) {
+      notes.dispose();
+      return;
+    }
+
     setState(() { _busy = true; _error = null; });
     try {
       final result = _asMap(await widget.client.rpc('uqi_review_question', params: {
         'p_question_id': id,
         'p_decision': decision,
-        'p_notes': '',
+        'p_notes': notes.text.trim(),
       }));
       if (decision == 'approve' && mounted) {
         setState(() {
@@ -564,6 +628,7 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
     } catch (e) {
       if (mounted) setState(() => _error = 'تعذر حفظ المراجعة: $e');
     } finally {
+      notes.dispose();
       if (mounted) setState(() => _busy = false);
     }
   }
