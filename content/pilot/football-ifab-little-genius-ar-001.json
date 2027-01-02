@@ -76,7 +76,8 @@
       "misconceptionTargeted": "الخلط بين الفريق الذي أخرج الكرة والفريق الذي يحصل على الرمية."
     },
     "contentTheme": "رياضة: قوانين رمية التماس",
-    "curriculumTag": "FOOTBALL-THROW-IN"
+    "curriculumTag": "FOOTBALL-THROW-IN",
+    "isSensitive": false
   },
   {
     "contentId": "FB-LG-0002",
@@ -155,7 +156,8 @@
       "misconceptionTargeted": "الاعتقاد أن كل كرة تدخل المرمى تحتسب هدفاً مهما كان الاستئناف."
     },
     "contentTheme": "رياضة: قوانين رمية التماس",
-    "curriculumTag": "FOOTBALL-THROW-IN"
+    "curriculumTag": "FOOTBALL-THROW-IN",
+    "isSensitive": false
   },
   {
     "contentId": "FB-LG-0003",
@@ -224,7 +226,8 @@
         "text": "خطأ",
         "isCorrect": false
       }
-    ]
+    ],
+    "isSensitive": false
   },
   {
     "contentId": "FB-LG-0004",
@@ -303,7 +306,8 @@
       "misconceptionTargeted": "الخلط بين لمس المدافع ولمس المهاجم عند خروج الكرة من خط المرمى."
     },
     "contentTheme": "رياضة: قوانين الركلة الركنية",
-    "curriculumTag": "FOOTBALL-CORNER-KICK"
+    "curriculumTag": "FOOTBALL-CORNER-KICK",
+    "isSensitive": false
   },
   {
     "contentId": "FB-LG-0005",
@@ -382,7 +386,8 @@
       "misconceptionTargeted": "عكس شرط الركنية وضربة المرمى."
     },
     "contentTheme": "رياضة: قوانين ضربة المرمى",
-    "curriculumTag": "FOOTBALL-GOAL-KICK"
+    "curriculumTag": "FOOTBALL-GOAL-KICK",
+    "isSensitive": false
   },
   {
     "contentId": "FB-LG-0006",
@@ -451,6 +456,7 @@
         "text": "خطأ",
         "isCorrect": false
       }
-    ]
+    ],
+    "isSensitive": false
   }
 ]
