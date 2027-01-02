@@ -97,6 +97,9 @@ List<String> validateQuestionDraftInput(Object decoded) {
       ? decoded.cast<Map<String, dynamic>>()
       : <Map<String, dynamic>>[Map<String, dynamic>.from(decoded as Map)];
   final errors = <String>[];
+  if (questions.isEmpty || questions.length > 50) {
+    return ['حجم دفعة التأليف يجب أن يكون بين سؤال واحد و50 سؤالاً.'];
+  }
   const categories = {'culture', 'islamic', 'football', 'puzzles', 'science'};
   const types = {
     'multiple_choice',
