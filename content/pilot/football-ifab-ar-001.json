@@ -56,14 +56,15 @@
         "publisher": "The International Football Association Board (IFAB)",
         "type": "official",
         "evidenceExcerpt": "يحدد قانون اللاعبين حداً أقصى قدره أحد عشر لاعباً لكل فريق، ويجب أن يكون أحدهم حارس المرمى.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "النص الرسمي لقانون اللعبة 2026/27؛ يجب إعادة التحقق قبل انتهاء الصلاحية."
+        "reliabilityNote": "النص الرسمي لقانون اللعبة 2026/27؛ يجب إعادة التحقق قبل انتهاء الصلاحية. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "استدعاء قاعدة أساسية مباشرة.",
-      "estimatedSuccessRate": 0.9
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   },
   {
@@ -101,15 +102,28 @@
         "publisher": "The International Football Association Board (IFAB)",
         "type": "official",
         "evidenceExcerpt": "يقرر قانون اللاعبين أن المباراة لا تبدأ أو تستمر إذا كان أحد الفريقين أقل من سبعة لاعبين، مع استثناءات مؤقتة محددة.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "النص الرسمي لقانون اللعبة 2026/27؛ يجب إعادة التحقق قبل انتهاء الصلاحية."
+        "reliabilityNote": "النص الرسمي لقانون اللعبة 2026/27؛ يجب إعادة التحقق قبل انتهاء الصلاحية. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "فهم قاعدة مع الانتباه إلى الاستثناءات.",
-      "estimatedSuccessRate": 0.72
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "options": [
+      {
+        "order": 1,
+        "text": "صح",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "خطأ",
+        "isCorrect": false
+      }
+    ]
   },
   {
     "contentId": "FB-AR-0003",
@@ -146,15 +160,28 @@
         "publisher": "The International Football Association Board (IFAB)",
         "type": "official",
         "evidenceExcerpt": "ينص قانون التسلل صراحة على أن الوجود في موقف تسلل ليس مخالفة بحد ذاته.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "النص الرسمي لقانون اللعبة 2026/27؛ يجب إعادة التحقق قبل انتهاء الصلاحية."
+        "reliabilityNote": "النص الرسمي لقانون اللعبة 2026/27؛ يجب إعادة التحقق قبل انتهاء الصلاحية. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "تمييز مفهومين متقاربين.",
-      "estimatedSuccessRate": 0.88
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "options": [
+      {
+        "order": 1,
+        "text": "خطأ",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "صح",
+        "isCorrect": false
+      }
+    ]
   },
   {
     "contentId": "FB-AR-0004",
@@ -191,15 +218,28 @@
         "publisher": "The International Football Association Board (IFAB)",
         "type": "official",
         "evidenceExcerpt": "يستثني قانون التسلل اليدين والذراعين من أجزاء الجسم المستخدمة لتحديد موقف التسلل.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "النص الرسمي لقانون اللعبة 2026/27؛ يجب إعادة التحقق قبل انتهاء الصلاحية."
+        "reliabilityNote": "النص الرسمي لقانون اللعبة 2026/27؛ يجب إعادة التحقق قبل انتهاء الصلاحية. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "تطبيق استثناء محدد من قاعدة.",
-      "estimatedSuccessRate": 0.7
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "options": [
+      {
+        "order": 1,
+        "text": "خطأ",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "صح",
+        "isCorrect": false
+      }
+    ]
   },
   {
     "contentId": "FB-AR-0005",
@@ -258,14 +298,15 @@
         "publisher": "The International Football Association Board (IFAB)",
         "type": "official",
         "evidenceExcerpt": "يعرف القانون موقف التسلل بوجود اللاعب في نصف ملعب المنافس وتقدمه على الكرة وثاني آخر منافس باتجاه خط المرمى.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "النص الرسمي لقانون اللعبة 2026/27؛ يجب إعادة التحقق قبل انتهاء الصلاحية."
+        "reliabilityNote": "النص الرسمي لقانون اللعبة 2026/27؛ يجب إعادة التحقق قبل انتهاء الصلاحية. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 3,
       "rationale": "دمج عدة شروط مكانية في تعريف واحد.",
-      "estimatedSuccessRate": 0.55
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   },
   {
@@ -325,14 +366,15 @@
         "publisher": "The International Football Association Board (IFAB)",
         "type": "official",
         "evidenceExcerpt": "لا يعاقب اللاعب في موقف التسلل إلا عندما يصبح مشاركاً في اللعب النشط وفق الحالات المحددة.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "النص الرسمي لقانون اللعبة 2026/27؛ يجب إعادة التحقق قبل انتهاء الصلاحية."
+        "reliabilityNote": "النص الرسمي لقانون اللعبة 2026/27؛ يجب إعادة التحقق قبل انتهاء الصلاحية. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 3,
       "rationale": "تطبيق تعريف التسلل على حالة مركبة.",
-      "estimatedSuccessRate": 0.52
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   }
 ]
