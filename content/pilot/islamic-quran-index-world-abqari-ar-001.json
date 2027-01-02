@@ -82,7 +82,7 @@
     "questionType": "short_answer",
     "difficulty": 2,
     "language": "ar",
-    "questionText": "ما رقم سورة طه في ترتيب المصحف؟",
+    "questionText": "ترتيب سورة مريم هو 19؛ فما رقم السورة التي تليها مباشرة، طه؟",
     "correctAnswer": "20",
     "explanation": "يضع فهرس المصحف الإلكتروني سورة طه في المرتبة العشرين.",
     "targetAudience": "family",
