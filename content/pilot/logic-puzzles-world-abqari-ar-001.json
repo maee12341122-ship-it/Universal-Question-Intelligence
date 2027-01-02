@@ -72,7 +72,8 @@
       "misconceptionTargeted": "ضرب زمن الإنتاج في عدد الآلات بدلاً من فهم أنها تعمل بالتوازي."
     },
     "contentTheme": "ألغاز: الإنتاج المتوازي",
-    "curriculumTag": "PUZZLE-PARALLEL-RATES"
+    "curriculumTag": "PUZZLE-PARALLEL-RATES",
+    "isSensitive": false
   },
   {
     "contentId": "PUZ-WA-0002",
@@ -125,7 +126,8 @@
       "misconceptionTargeted": "استخدام مجموع العددين الطرفيين فقط أو نسيان تساوي الفروق."
     },
     "contentTheme": "ألغاز: الأعداد المتتالية",
-    "curriculumTag": "PUZZLE-CONSECUTIVE-NUMBERS"
+    "curriculumTag": "PUZZLE-CONSECUTIVE-NUMBERS",
+    "isSensitive": false
   },
   {
     "contentId": "PUZ-WA-0003",
@@ -200,7 +202,8 @@
       "misconceptionTargeted": "اعتبار الفروق المتزايدة أعداداً عشوائية بدلاً من ملاحظة المربعات."
     },
     "contentTheme": "ألغاز: المربعات الكاملة",
-    "curriculumTag": "PUZZLE-SQUARE-SEQUENCE"
+    "curriculumTag": "PUZZLE-SQUARE-SEQUENCE",
+    "isSensitive": false
   },
   {
     "contentId": "PUZ-WA-0004",
@@ -253,7 +256,8 @@
       "misconceptionTargeted": "التوقف عند أول عدد يحقق شرطاً واحداً دون التحقق من الشرط الآخر."
     },
     "contentTheme": "ألغاز: البواقي والقسمة",
-    "curriculumTag": "PUZZLE-MODULAR-ARITHMETIC"
+    "curriculumTag": "PUZZLE-MODULAR-ARITHMETIC",
+    "isSensitive": false
   },
   {
     "contentId": "PUZ-WA-0005",
@@ -328,7 +332,8 @@
       "misconceptionTargeted": "اعتبار المسافة بين الرقمين على الساعة عدداً من الدقائق لا زاوية."
     },
     "contentTheme": "ألغاز: الزوايا والساعة",
-    "curriculumTag": "PUZZLE-CLOCK-ANGLES"
+    "curriculumTag": "PUZZLE-CLOCK-ANGLES",
+    "isSensitive": false
   },
   {
     "contentId": "PUZ-WA-0006",
@@ -403,7 +408,8 @@
       "misconceptionTargeted": "جمع الأزمنة مباشرة بدلاً من جمع معدلات العمل."
     },
     "contentTheme": "ألغاز: المعدلات المشتركة",
-    "curriculumTag": "PUZZLE-COMBINED-RATES"
+    "curriculumTag": "PUZZLE-COMBINED-RATES",
+    "isSensitive": false
   },
   {
     "contentId": "PUZ-WA-0007",
@@ -478,7 +484,8 @@
       "misconceptionTargeted": "جمع طولي المسارين مباشرة بدلاً من حساب الوتر."
     },
     "contentTheme": "رياضيات: فيثاغورس",
-    "curriculumTag": "MATH-PYTHAGORAS"
+    "curriculumTag": "MATH-PYTHAGORAS",
+    "isSensitive": false
   },
   {
     "contentId": "PUZ-WA-0008",
@@ -543,7 +550,8 @@
       "misconceptionTargeted": "الخلط بين انتماء عنصر إلى مجموعة واشتراك مجموعتين في عناصر."
     },
     "contentTheme": "ألغاز: منطق المجموعات",
-    "curriculumTag": "PUZZLE-SET-LOGIC"
+    "curriculumTag": "PUZZLE-SET-LOGIC",
+    "isSensitive": false
   },
   {
     "contentId": "PUZ-WA-0009",
@@ -596,7 +604,8 @@
       "misconceptionTargeted": "نسيان طرح الشخص الذي تم احتسابه من الطرفين."
     },
     "contentTheme": "ألغاز: العد المزدوج",
-    "curriculumTag": "PUZZLE-DOUBLE-COUNT"
+    "curriculumTag": "PUZZLE-DOUBLE-COUNT",
+    "isSensitive": false
   },
   {
     "contentId": "PUZ-WA-0010",
@@ -671,6 +680,7 @@
       "misconceptionTargeted": "اعتبار فرق العددين مساوياً لفرق الرقمين دون مراعاة قيمة المنزلة."
     },
     "contentTheme": "ألغاز: الجبر والقيمة المنزلية",
-    "curriculumTag": "PUZZLE-DIGIT-ALGEBRA"
+    "curriculumTag": "PUZZLE-DIGIT-ALGEBRA",
+    "isSensitive": false
   }
 ]
