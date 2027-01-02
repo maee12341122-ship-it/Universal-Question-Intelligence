@@ -65,7 +65,18 @@
       "rationale": "استدعاء قاعدة أساسية مباشرة.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "تذكر الحد الأقصى للاعبي الفريق داخل الملعب وفق قانون كرة القدم.",
+      "skill": "قراءة القواعد الرياضية الأساسية.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين عدد اللاعبين الأساسيين وعدد البدلاء."
+    },
+    "contentTheme": "رياضة: قانون اللاعبين",
+    "curriculumTag": "SPORT-IFAB-PLAYERS"
   },
   {
     "contentId": "FB-AR-0002",
@@ -123,7 +134,18 @@
         "text": "خطأ",
         "isCorrect": false
       }
-    ]
+    ],
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "تحديد الحد الأدنى للاعبين اللازم لاستمرار المباراة مع مراعاة الاستثناءات القانونية.",
+      "skill": "تفسير شرط قانوني رياضي مع استثناءاته.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "اعتبار الحد الأدنى قاعدة مطلقة دون الاستثناءات الواردة في القانون."
+    },
+    "contentTheme": "رياضة: قانون اللاعبين واستمرار المباراة",
+    "curriculumTag": "SPORT-IFAB-PLAYERS"
   },
   {
     "contentId": "FB-AR-0003",
@@ -181,7 +203,18 @@
         "text": "صح",
         "isCorrect": false
       }
-    ]
+    ],
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "التمييز بين موقف التسلل وارتكاب مخالفة التسلل.",
+      "skill": "تحليل المشاركة في اللعب النشط.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "الاعتقاد أن مجرد الوقوف في موقف تسلل مخالفة تلقائية."
+    },
+    "contentTheme": "رياضة: قانون التسلل",
+    "curriculumTag": "SPORT-IFAB-OFFSIDE"
   },
   {
     "contentId": "FB-AR-0004",
@@ -239,7 +272,18 @@
         "text": "صح",
         "isCorrect": false
       }
-    ]
+    ],
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "تحديد أجزاء الجسم المستثناة عند تقييم موقف التسلل.",
+      "skill": "فهم حدود الذراع في قانون التسلل.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "احتساب الذراع واليد ضمن أجزاء الجسم التي تحدد موقف التسلل."
+    },
+    "contentTheme": "رياضة: قانون التسلل",
+    "curriculumTag": "SPORT-IFAB-OFFSIDE"
   },
   {
     "contentId": "FB-AR-0005",
@@ -307,7 +351,18 @@
       "rationale": "دمج عدة شروط مكانية في تعريف واحد.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "تطبيق الشروط المكانية الأساسية لتحديد موقف التسلل.",
+      "skill": "تحليل مواقع اللاعبين والكرة وخط المرمى.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "الاكتفاء بشرط التقدم على المدافع دون فحص موقع الكرة ونصف الملعب."
+    },
+    "contentTheme": "رياضة: قانون التسلل",
+    "curriculumTag": "SPORT-IFAB-OFFSIDE"
   },
   {
     "contentId": "FB-AR-0006",
@@ -375,6 +430,17 @@
       "rationale": "تطبيق تعريف التسلل على حالة مركبة.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "تحديد أثر عدم التدخل في اللعب عند وجود لاعب في موقف تسلل.",
+      "skill": "تطبيق مفهوم المشاركة في اللعب النشط.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "معاقبة اللاعب لمجرد وجوده في موقف تسلل حتى دون تأثير."
+    },
+    "contentTheme": "رياضة: قانون التسلل",
+    "curriculumTag": "SPORT-IFAB-OFFSIDE"
   }
 ]
