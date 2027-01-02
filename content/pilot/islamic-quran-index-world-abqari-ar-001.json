@@ -73,7 +73,8 @@
       "misconceptionTargeted": "الخلط بين ترتيب السورة في المصحف وترتيب نزولها."
     },
     "contentTheme": "ثقافة إسلامية: ترتيب السور",
-    "curriculumTag": "ISLAMIC-SURAH-ORDER"
+    "curriculumTag": "ISLAMIC-SURAH-ORDER",
+    "isSensitive": false
   },
   {
     "contentId": "ISL-WA-0002",
@@ -127,7 +128,8 @@
       "misconceptionTargeted": "الخلط بين رقم السورة ورقم الجزء الذي تقع فيه."
     },
     "contentTheme": "ثقافة إسلامية: ترتيب السور",
-    "curriculumTag": "ISLAMIC-SURAH-ORDER"
+    "curriculumTag": "ISLAMIC-SURAH-ORDER",
+    "isSensitive": false
   },
   {
     "contentId": "ISL-WA-0003",
@@ -203,7 +205,8 @@
       "misconceptionTargeted": "الخلط بين رقم السورة ورقم آية أو صفحة."
     },
     "contentTheme": "ثقافة إسلامية: أرقام السور",
-    "curriculumTag": "ISLAMIC-SURAH-NUMBERS"
+    "curriculumTag": "ISLAMIC-SURAH-NUMBERS",
+    "isSensitive": false
   },
   {
     "contentId": "ISL-WA-0004",
@@ -269,7 +272,8 @@
       "misconceptionTargeted": "الخلط بين ترتيب المصحف وترتيب النزول."
     },
     "contentTheme": "ثقافة إسلامية: ترتيب السور",
-    "curriculumTag": "ISLAMIC-SURAH-ORDER"
+    "curriculumTag": "ISLAMIC-SURAH-ORDER",
+    "isSensitive": false
   },
   {
     "contentId": "ISL-WA-0005",
@@ -345,6 +349,7 @@
       "misconceptionTargeted": "الانتقال إلى سورة تسبق النمل أو الخلط بينها وبين ترتيب النزول."
     },
     "contentTheme": "ثقافة إسلامية: ترتيب السور",
-    "curriculumTag": "ISLAMIC-SURAH-ORDER"
+    "curriculumTag": "ISLAMIC-SURAH-ORDER",
+    "isSensitive": false
   }
 ]
