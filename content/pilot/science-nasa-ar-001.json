@@ -478,13 +478,13 @@
     ],
     "sources": [
       {
-        "title": "Solar System Facts",
-        "url": "https://science.nasa.gov/solar-system/solar-system-facts/",
+        "title": "Chapter 1: The Solar System",
+        "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/",
         "publisher": "NASA",
         "type": "official",
-        "evidenceExcerpt": "تصف ناسا عطارد والزهرة والأرض والمريخ بأنها الكواكب الأرضية الأربعة الداخلية ذات الأسطح الصخرية.",
+        "evidenceExcerpt": "تذكر ناسا أن الكواكب الأربعة الداخلية صخرية وتُصنف ككواكب أرضية: عطارد والزهرة والأرض والمريخ.",
         "reviewStatus": "url_opened_claim_review_pending_independent_approval",
-        "reliabilityNote": "التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة."
+        "reliabilityNote": "المصدر الرسمي يدعم وصف الكواكب الداخلية بأنها صخرية؛ التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة."
       }
     ],
     "difficultyAssessment": {
