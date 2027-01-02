@@ -265,9 +265,9 @@
     "questionType": "multiple_choice",
     "difficulty": 5,
     "language": "ar",
-    "questionText": "عدد من رقمين. مجموع رقميه 9، ورقم العشرات أكبر من رقم الآحاد بثلاثة. ما العدد؟",
-    "correctAnswer": "63",
-    "explanation": "إذا كان الآحاد x فالعشرات x+3؛ إذن 2x+3=9، فيكون x=3 والعشرات 6، فالعدد 63.",
+    "questionText": "أربعة كتب مختلفة تُرتب في صف على رف. كم ترتيباً ممكناً إذا اشترطنا ألا يكون كتابا (أ) و(ب) متجاورين؟",
+    "correctAnswer": "12",
+    "explanation": "عدد الترتيبات الكلي 4!=24. إذا تجاور الكتابان (أ) و(ب) نعاملهما ككتلة واحدة وللكتلة اتجاهان؛ مع الكتابين الآخرين تصبح الحالات 3!×2=12. إذن الترتيبات التي لا يتجاور فيها الكتابان تساوي 24−12=12.",
     "targetAudience": "children",
     "ageMin": 12,
     "ageMax": 14,
@@ -275,37 +275,37 @@
     "options": [
       {
         "order": 1,
-        "text": "36",
+        "text": "8",
         "isCorrect": false
       },
       {
         "order": 2,
-        "text": "54",
+        "text": "10",
         "isCorrect": false
       },
       {
         "order": 3,
-        "text": "63",
+        "text": "12",
         "isCorrect": true
       },
       {
         "order": 4,
-        "text": "72",
+        "text": "16",
         "isCorrect": false
       }
     ],
     "hints": [
       {
         "order": 1,
-        "text": "حدد العلاقة بين رقمي العدد."
+        "text": "احسب جميع ترتيبات الكتب الأربعة دون أي قيد."
       },
       {
         "order": 2,
-        "text": "استخدم شرط أن مجموع الرقمين 9."
+        "text": "عدّ الحالات التي يكون فيها الكتابان المحددان متجاورين."
       },
       {
         "order": 3,
-        "text": "تحقق من مجموع الرقمين والفرق بينهما."
+        "text": "اطرح حالات التجاور من العدد الكلي للترتيبات."
       }
     ],
     "sources": [
@@ -313,26 +313,27 @@
         "title": "برهان الحل الأصلي",
         "publisher": "UQI Original Content",
         "type": "other",
-        "evidenceExcerpt": "إذا كان الآحاد x فالعشرات x+3؛ إذن 2x+3=9، فيكون x=3 والعشرات 6، فالعدد 63.",
-        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "evidenceExcerpt": "الترتيبات الكلية 4!=24. عند التجاور نعامل الكتابين ككتلة ذات اتجاهين، فيكون العدد 3!×2=12؛ وغير المتجاور 24−12=12.",
+        "reliabilityNote": "لغز أصلي؛ البرهان يوضح العد بالتباديل، وتبقى بحاجة إلى مراجعة مستقلة للتحقق من وضوح الشرط وعدم وجود تفسير بديل.",
         "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
-      "reasoningSteps": 4,
-      "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
+      "reasoningSteps": 5,
+      "rationale": "يحتاج الحل إلى حساب 4! ثم تمثيل الكتابين ككتلة ذات اتجاهين وحساب الحالات الممنوعة وطرحها من الإجمالي.",
+      "assumedKnowledge": "العاملية والتباديل ومبدأ العد.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
     },
     "questionPayload": {
-      "learningObjective": "حل عدد مجهول من شرط مجموع الرقمين والفرق بينهما.",
-      "skill": "حل معادلتين بسيطتين في رقمين.",
+      "learningObjective": "حساب عدد ترتيبات أربعة كتب مختلفة بشرط عدم تجاور كتابين معينين.",
+      "skill": "تعداد الترتيبات مع قيد التجاور.",
       "ageBand": "12-14",
-      "cognitiveProcess": "تحليل",
-      "misconceptionTargeted": "اعتبار مجموع الرقمين والفرق بينهما شرطاً مستقلاً لا يجتمعان."
+      "cognitiveProcess": "تحليل مركب",
+      "misconceptionTargeted": "نسيان اتجاهي ترتيب الكتابين داخل كتلة التجاور أو عدم طرح الحالات الممنوعة."
     },
-    "contentTheme": "ألغاز: الجبر والقيمة المنزلية",
-    "curriculumTag": "PUZZLE-DIGIT-ALGEBRA",
+    "contentTheme": "ألغاز: التباديل والقيود",
+    "curriculumTag": "PUZZLE-PERMUTATIONS-CONSTRAINTS",
     "isSensitive": false
   }
 ]
