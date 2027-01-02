@@ -61,7 +61,18 @@
       "rationale": "تحليل معدل إنتاج متوازٍ مع افتراض تماثل الآلات.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "تحليل الإنتاج المتوازي لآلات متماثلة باستخدام معدل ثابت لكل آلة.",
+      "skill": "النسب والتفكير في التوازي ومعدلات الإنتاج.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "ضرب زمن الإنتاج في عدد الآلات بدلاً من فهم أنها تعمل بالتوازي."
+    },
+    "contentTheme": "ألغاز: الإنتاج المتوازي",
+    "curriculumTag": "PUZZLE-PARALLEL-RATES"
   },
   {
     "contentId": "PUZ-WA-0002",
@@ -103,7 +114,18 @@
       "rationale": "تمثيل ثلاثة أعداد متتالية بمعادلة.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "إيجاد العدد الأوسط في ثلاثة أعداد زوجية متتالية من مجموعها.",
+      "skill": "المتوسط والتمثيل الجبري البسيط.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "استخدام مجموع العددين الطرفيين فقط أو نسيان تساوي الفروق."
+    },
+    "contentTheme": "ألغاز: الأعداد المتتالية",
+    "curriculumTag": "PUZZLE-CONSECUTIVE-NUMBERS"
   },
   {
     "contentId": "PUZ-WA-0003",
@@ -167,7 +189,18 @@
       "rationale": "اكتشاف نمط رياضي محدد.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "إكمال نمط يعتمد على مربعات الأعداد الطبيعية.",
+      "skill": "التعرف على الأنماط والتربيع.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "اعتبار الفروق المتزايدة أعداداً عشوائية بدلاً من ملاحظة المربعات."
+    },
+    "contentTheme": "ألغاز: المربعات الكاملة",
+    "curriculumTag": "PUZZLE-SQUARE-SEQUENCE"
   },
   {
     "contentId": "PUZ-WA-0004",
@@ -209,7 +242,18 @@
       "rationale": "تقاطع شرطين لباقي القسمة مع إثبات الأصغرية.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "إيجاد أصغر عدد يحقق شرطين لباقي القسمة معاً.",
+      "skill": "الحساب بت合同ات بسيطة والتحقق من الشروط.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "التوقف عند أول عدد يحقق شرطاً واحداً دون التحقق من الشرط الآخر."
+    },
+    "contentTheme": "ألغاز: البواقي والقسمة",
+    "curriculumTag": "PUZZLE-MODULAR-ARITHMETIC"
   },
   {
     "contentId": "PUZ-WA-0005",
@@ -273,7 +317,18 @@
       "rationale": "تحويل موضعين على الساعة إلى زاوية.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "حساب الزاوية الأصغر بين عقربي الساعة عند وقت محدد.",
+      "skill": "ربط مواضع الساعة بالزوايا والدوران.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "اعتبار المسافة بين الرقمين على الساعة عدداً من الدقائق لا زاوية."
+    },
+    "contentTheme": "ألغاز: الزوايا والساعة",
+    "curriculumTag": "PUZZLE-CLOCK-ANGLES"
   },
   {
     "contentId": "PUZ-WA-0006",
@@ -337,7 +392,18 @@
       "rationale": "جمع معدلات متزامنة ثم أخذ مقلوب المعدل.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "حساب زمن ملء خزان من معدلي تدفق متزامنين.",
+      "skill": "جمع المعدلات والعمل بالكسور.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "جمع الأزمنة مباشرة بدلاً من جمع معدلات العمل."
+    },
+    "contentTheme": "ألغاز: المعدلات المشتركة",
+    "curriculumTag": "PUZZLE-COMBINED-RATES"
   },
   {
     "contentId": "PUZ-WA-0007",
@@ -401,7 +467,18 @@
       "rationale": "تطبيق نظرية فيثاغورس على مسار مركب.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "إيجاد المسافة المستقيمة بين نقطتين عبر مسارين متعامدين.",
+      "skill": "تطبيق نظرية فيثاغورس على مثلث قائم.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "جمع طولي المسارين مباشرة بدلاً من حساب الوتر."
+    },
+    "contentTheme": "رياضيات: فيثاغورس",
+    "curriculumTag": "MATH-PYTHAGORAS"
   },
   {
     "contentId": "PUZ-WA-0008",
@@ -455,7 +532,18 @@
         "text": "خطأ",
         "isCorrect": false
       }
-    ]
+    ],
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "استنتاج نتيجة من احتواء مجموعة في أخرى وانفصال مجموعة ثالثة عنها.",
+      "skill": "الاستدلال بالمجموعات والاحتواء.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "الخلط بين انتماء عنصر إلى مجموعة واشتراك مجموعتين في عناصر."
+    },
+    "contentTheme": "ألغاز: منطق المجموعات",
+    "curriculumTag": "PUZZLE-SET-LOGIC"
   },
   {
     "contentId": "PUZ-WA-0009",
@@ -497,7 +585,18 @@
       "rationale": "دمج ترتيبين من طرفين مختلفين.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "حساب العدد الكلي في صف من ترتيبين متعاكسين مع منع العد المكرر.",
+      "skill": "العد من الطرفين وتصحيح التكرار.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "نسيان طرح الشخص الذي تم احتسابه من الطرفين."
+    },
+    "contentTheme": "ألغاز: العد المزدوج",
+    "curriculumTag": "PUZZLE-DOUBLE-COUNT"
   },
   {
     "contentId": "PUZ-WA-0010",
@@ -561,6 +660,17 @@
       "rationale": "حل نظام معادلتين بسيطتين لاستخراج الرقمين.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "حل عدد من رقمين باستخدام مجموع الرقمين والفرق الناتج عن عكس الترتيب.",
+      "skill": "صياغة معادلتين بسيطتين لحل رقمين مجهولين.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "اعتبار فرق العددين مساوياً لفرق الرقمين دون مراعاة قيمة المنزلة."
+    },
+    "contentTheme": "ألغاز: الجبر والقيمة المنزلية",
+    "curriculumTag": "PUZZLE-DIGIT-ALGEBRA"
   }
 ]
