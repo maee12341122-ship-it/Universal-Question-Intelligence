@@ -415,4 +415,7 @@ WHERE id IN (
 );
 SELECT
   1 / ((SELECT count(*) FROM uqi.questions)=0)::int AS disposable_questions_cleaned,
-  1 / ((SELECT count(*) FROM uqi.reviewer_profiles WHERE is_qualified=true)=0)::int AS disposable_reviewers_cleaned;
+  1 / ((SELECT count(*) FROM uqi.reviewer_profiles WHERE is_qualified=true)=0)::int AS disposable_reviewers_cleaned,
+  1 / ((SELECT count(*) FROM uqi.game_stage_questions)=0)::int AS disposable_stage_assignments_cleaned,
+  1 / ((SELECT count(*) FROM uqi.game_stages WHERE stage_status='legacy_preserved')=2000)::int AS legacy_stage_slots_unchanged,
+  1 / ((SELECT count(*) FROM uqi.game_stages WHERE stage_status='planned')=8000)::int AS planned_stage_slots_restored;
