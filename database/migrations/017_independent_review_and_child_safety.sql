@@ -26,7 +26,7 @@ create or replace function uqi.uqi_admin_review_child_safety(
 returns jsonb
 language plpgsql
 security definer
-set search_path = pg_catalog, public, uqi, auth
+set search_path = pg_catalog, uqi, auth, public
 as $function$
 declare
   v_uid uuid := auth.uid();
@@ -86,7 +86,7 @@ create or replace function uqi.uqi_admin_record_verification(
 returns jsonb
 language plpgsql
 security definer
-set search_path = pg_catalog, public, uqi, auth
+set search_path = pg_catalog, uqi, auth, public
 as $function$
 declare
   v_uid uuid := auth.uid();
@@ -173,7 +173,7 @@ create or replace function uqi.review_question(
 returns jsonb
 language plpgsql
 security definer
-set search_path = uqi, public, pg_catalog
+set search_path = pg_catalog, uqi, auth, public
 as $function$
 declare
   v_uid uuid := auth.uid();
