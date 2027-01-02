@@ -62,7 +62,18 @@
       "rationale": "استرجاع ترتيب سورة من الفهرس.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "استخراج رقم سورة الكهف من فهرس المصحف.",
+      "skill": "استخدام فهرس السور وتمييز رقم السورة.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين ترتيب السورة في المصحف وترتيب نزولها."
+    },
+    "contentTheme": "ثقافة إسلامية: ترتيب السور",
+    "curriculumTag": "ISLAMIC-SURAH-ORDER"
   },
   {
     "contentId": "ISL-WA-0002",
@@ -105,7 +116,18 @@
       "rationale": "استنتاج رقم من ترتيب متسلسل.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "استخراج رقم سورة طه من فهرس المصحف.",
+      "skill": "استخدام فهرس السور.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين رقم السورة ورقم الجزء الذي تقع فيه."
+    },
+    "contentTheme": "ثقافة إسلامية: ترتيب السور",
+    "curriculumTag": "ISLAMIC-SURAH-ORDER"
   },
   {
     "contentId": "ISL-WA-0003",
@@ -170,7 +192,18 @@
       "rationale": "ربط الرقم باسم السورة.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "تحديد اسم السورة التي تحمل الرقم 22 في ترتيب المصحف.",
+      "skill": "مطابقة رقم السورة باسمها في الفهرس.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين رقم السورة ورقم آية أو صفحة."
+    },
+    "contentTheme": "ثقافة إسلامية: أرقام السور",
+    "curriculumTag": "ISLAMIC-SURAH-NUMBERS"
   },
   {
     "contentId": "ISL-WA-0004",
@@ -225,7 +258,18 @@
         "text": "خطأ",
         "isCorrect": false
       }
-    ]
+    ],
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "التحقق من ترتيب سورتي الشعراء والنمل في فهرس المصحف.",
+      "skill": "مقارنة موضعين متتاليين في قائمة مرتبة.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الخلط بين ترتيب المصحف وترتيب النزول."
+    },
+    "contentTheme": "ثقافة إسلامية: ترتيب السور",
+    "curriculumTag": "ISLAMIC-SURAH-ORDER"
   },
   {
     "contentId": "ISL-WA-0005",
@@ -290,6 +334,17 @@
       "rationale": "استنتاج العنصر التالي من تسلسل موثق.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "تحديد السورة التي تلي سورة النمل مباشرة في ترتيب المصحف.",
+      "skill": "استخدام الترتيب المتتابع في الفهرس.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الانتقال إلى سورة تسبق النمل أو الخلط بينها وبين ترتيب النزول."
+    },
+    "contentTheme": "ثقافة إسلامية: ترتيب السور",
+    "curriculumTag": "ISLAMIC-SURAH-ORDER"
   }
 ]
