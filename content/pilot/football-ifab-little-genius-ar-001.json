@@ -58,15 +58,25 @@
         "publisher": "The International Football Association Board (IFAB)",
         "type": "official",
         "evidenceExcerpt": "تُمنح الرمية لمنافسي اللاعب الذي لمس الكرة أخيراً بعد تجاوز الكرة بكاملها خط التماس.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "قاعدة رسمية موسمية؛ راجع الإصدار الساري قبل الاعتماد."
+        "reliabilityNote": "قاعدة رسمية موسمية؛ راجع الإصدار الساري قبل الاعتماد. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "ربط خروج الكرة بآخر لاعب لمسها.",
-      "estimatedSuccessRate": 0.72
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تحديد الفريق الذي يستحق رمية التماس عند خروج الكرة.",
+      "skill": "تطبيق قاعدة آخر لاعب لمس الكرة.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الخلط بين الفريق الذي أخرج الكرة والفريق الذي يحصل على الرمية."
+    },
+    "contentTheme": "رياضة: قوانين رمية التماس",
+    "curriculumTag": "FOOTBALL-THROW-IN"
   },
   {
     "contentId": "FB-LG-0002",
@@ -127,15 +137,25 @@
         "publisher": "The International Football Association Board (IFAB)",
         "type": "official",
         "evidenceExcerpt": "لا يُسجل هدف مباشرة من رمية تماس؛ دخولها مرمى المنافس يؤدي إلى ضربة مرمى.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "قاعدة رسمية موسمية؛ راجع الإصدار الساري قبل الاعتماد."
+        "reliabilityNote": "قاعدة رسمية موسمية؛ راجع الإصدار الساري قبل الاعتماد. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "تطبيق قاعدة على حالة محددة.",
-      "estimatedSuccessRate": 0.72
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تحديد الاستئناف الصحيح إذا دخلت الكرة مرمى المنافس مباشرة من رمية تماس.",
+      "skill": "تطبيق قاعدة عدم التسجيل المباشر من رمية التماس.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الاعتقاد أن كل كرة تدخل المرمى تحتسب هدفاً مهما كان الاستئناف."
+    },
+    "contentTheme": "رياضة: قوانين رمية التماس",
+    "curriculumTag": "FOOTBALL-THROW-IN"
   },
   {
     "contentId": "FB-LG-0003",
@@ -174,15 +194,37 @@
         "publisher": "The International Football Association Board (IFAB)",
         "type": "official",
         "evidenceExcerpt": "يشترط قانون رمية التماس أن يقف المنافسون على بعد مترين على الأقل.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "قاعدة رسمية موسمية؛ راجع الإصدار الساري قبل الاعتماد."
+        "reliabilityNote": "قاعدة رسمية موسمية؛ راجع الإصدار الساري قبل الاعتماد. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "تذكر مسافة قانونية مباشرة.",
-      "estimatedSuccessRate": 0.9
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تذكر مسافة ابتعاد المنافس عن موضع تنفيذ رمية التماس.",
+      "skill": "تطبيق مسافات الاستئناف.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين مسافة المترين ومسافة أخرى مستخدمة في استئنافات مختلفة."
+    },
+    "contentTheme": "رياضة: قوانين رمية التماس",
+    "curriculumTag": "FOOTBALL-THROW-IN",
+    "options": [
+      {
+        "order": 1,
+        "text": "صح",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "خطأ",
+        "isCorrect": false
+      }
+    ]
   },
   {
     "contentId": "FB-LG-0004",
@@ -243,15 +285,25 @@
         "publisher": "The International Football Association Board (IFAB)",
         "type": "official",
         "evidenceExcerpt": "تُمنح الركنية إذا تجاوزت الكرة خط المرمى وكان آخر من لمسها لاعب مدافع ولم يُسجل هدف.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "قاعدة رسمية موسمية؛ راجع الإصدار الساري قبل الاعتماد."
+        "reliabilityNote": "قاعدة رسمية موسمية؛ راجع الإصدار الساري قبل الاعتماد. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "تمييز الركنية عن ضربة المرمى.",
-      "estimatedSuccessRate": 0.72
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تمييز الحالة التي تمنح فيها الركلة الركنية للفريق المهاجم.",
+      "skill": "تطبيق قاعدة آخر لمس للكرة عند خط المرمى.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الخلط بين لمس المدافع ولمس المهاجم عند خروج الكرة من خط المرمى."
+    },
+    "contentTheme": "رياضة: قوانين الركلة الركنية",
+    "curriculumTag": "FOOTBALL-CORNER-KICK"
   },
   {
     "contentId": "FB-LG-0005",
@@ -312,15 +364,25 @@
         "publisher": "The International Football Association Board (IFAB)",
         "type": "official",
         "evidenceExcerpt": "تُمنح ضربة المرمى إذا تجاوزت الكرة خط المرمى وكان آخر من لمسها لاعب مهاجم ولم يسجل هدف.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "قاعدة رسمية موسمية؛ راجع الإصدار الساري قبل الاعتماد."
+        "reliabilityNote": "قاعدة رسمية موسمية؛ راجع الإصدار الساري قبل الاعتماد. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "تطبيق القاعدة المقابلة للركنية.",
-      "estimatedSuccessRate": 0.72
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تحديد متى تمنح ضربة المرمى للفريق المدافع.",
+      "skill": "تطبيق قاعدة آخر لمس للكرة عند خط المرمى.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "عكس شرط الركنية وضربة المرمى."
+    },
+    "contentTheme": "رياضة: قوانين ضربة المرمى",
+    "curriculumTag": "FOOTBALL-GOAL-KICK"
   },
   {
     "contentId": "FB-LG-0006",
@@ -359,14 +421,36 @@
         "publisher": "The International Football Association Board (IFAB)",
         "type": "official",
         "evidenceExcerpt": "يسمح القانون بتسجيل هدف مباشرة من الركنية ضد الفريق المنافس فقط.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "قاعدة رسمية موسمية؛ راجع الإصدار الساري قبل الاعتماد."
+        "reliabilityNote": "قاعدة رسمية موسمية؛ راجع الإصدار الساري قبل الاعتماد. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "تمييز حالتين بحسب جهة المرمى.",
-      "estimatedSuccessRate": 0.7
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تمييز إمكانية التسجيل المباشر من الركلة الركنية على مرمى المنافس.",
+      "skill": "تذكر قاعدة احتساب الهدف من الركنية.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "الاعتقاد أن جميع استئنافات اللعب تمنع التسجيل المباشر."
+    },
+    "contentTheme": "رياضة: قوانين الركلة الركنية",
+    "curriculumTag": "FOOTBALL-CORNER-KICK",
+    "options": [
+      {
+        "order": 1,
+        "text": "صح",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "خطأ",
+        "isCorrect": false
+      }
+    ]
   }
 ]
