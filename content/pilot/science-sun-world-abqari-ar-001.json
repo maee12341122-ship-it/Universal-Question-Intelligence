@@ -62,7 +62,18 @@
       "rationale": "تصنيف الشمس ضمن الأجرام السماوية بحسب خصائصها الأساسية.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "تصنيف الشمس ضمن الأجرام النجمية.",
+      "skill": "التمييز بين النجوم والكواكب.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "اعتبار الشمس كوكباً لأنها تبدو جسماً مضيئاً في السماء."
+    },
+    "contentTheme": "علوم: الشمس والنجوم",
+    "curriculumTag": "SCI-SUN-STAR"
   },
   {
     "contentId": "SCI-WA-0002",
@@ -105,7 +116,18 @@
       "rationale": "استرجاع قيمة علمية ووحدتها والتمييز بين النواة والسطح.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "استرجاع درجة حرارة نواة الشمس التقريبية وفق NASA.",
+      "skill": "قراءة كمية علمية تقريبية بوحدة محددة.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين درجة حرارة النواة ودرجة حرارة الطبقة المرئية."
+    },
+    "contentTheme": "علوم: بنية الشمس وحرارتها",
+    "curriculumTag": "SCI-SUN-CORE"
   },
   {
     "contentId": "SCI-WA-0003",
@@ -160,7 +182,18 @@
         "text": "صح",
         "isCorrect": false
       }
-    ]
+    ],
+    "ageMin": 12,
+    "ageMax": 14,
+    "questionPayload": {
+      "learningObjective": "التمييز بين البلازما والسطح الصلب في وصف الشمس.",
+      "skill": "فهم حالات المادة في الأجرام النجمية.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "إسقاط خصائص سطح الأرض الصلب على الشمس."
+    },
+    "contentTheme": "علوم: تركيب الشمس",
+    "curriculumTag": "SCI-SUN-PLASMA"
   },
   {
     "contentId": "SCI-WA-0004",
@@ -225,7 +258,18 @@
       "rationale": "تمييز رتبة مقدار علمية.",
       "estimatedSuccessRate": null,
       "calibrationStatus": "initial_uncalibrated"
-    }
+    },
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "تذكر متوسط المسافة بين الأرض والشمس.",
+      "skill": "قراءة المسافات الفلكية والتقدير.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين المسافة الفلكية المتوسطة والمسافة اللحظية المتغيرة."
+    },
+    "contentTheme": "علوم: الأرض والشمس",
+    "curriculumTag": "SCI-EARTH-SUN-DISTANCE"
   },
   {
     "contentId": "SCI-WA-0005",
@@ -280,6 +324,17 @@
         "text": "خطأ",
         "isCorrect": false
       }
-    ]
+    ],
+    "ageMin": 9,
+    "ageMax": 11,
+    "questionPayload": {
+      "learningObjective": "تفسير أهمية طاقة الشمس لاستمرار معظم أشكال الحياة على الأرض.",
+      "skill": "ربط الطاقة الشمسية بالنظم الحياتية.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "اعتبار الشمس مصدراً للضوء فقط دون الحرارة والطاقة للنظم الطبيعية."
+    },
+    "contentTheme": "علوم: الطاقة والحياة",
+    "curriculumTag": "SCI-SOLAR-ENERGY"
   }
 ]
