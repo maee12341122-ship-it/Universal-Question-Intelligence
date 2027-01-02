@@ -85,3 +85,8 @@ The live project has 32 applied historical migrations and the repository still t
 - See [the child-learning curriculum, hint ladder and stage difficulty map](docs/child-learning-curriculum-ar.md).
 - The admin import runs a deterministic question-batch preflight before sending drafts to Supabase.
 - A draft is not approved by passing client checks. Evidence inspection, qualified independent verification and separate human approval remain mandatory.
+
+
+### Database child-safety gate
+
+Migration \`database/migrations/016_child_safe_question_content_gate.sql\` enforces the age, safety, curriculum metadata and qualified child-safety reviewer requirements inside PostgreSQL for child-game content and stages.
