@@ -42,15 +42,33 @@
     "hints": [
       {
         "order": 1,
-        "text": "ابدأ بتحديد أصغر قيمة بين الأعداد الأربعة."
+        "text": "ابدأ بتحديد أصغر قيمة بين الأعداد الأربعة.",
+        "payload": {
+          "action": "highlight_items",
+          "itemIds": [
+            "five"
+          ]
+        }
       },
       {
         "order": 2,
-        "text": "بعد وضع الأصغر، قارن القيم المتبقية لتختار الأصغر التالي."
+        "text": "بعد وضع الأصغر، قارن القيم المتبقية لتختار الأصغر التالي.",
+        "payload": {
+          "action": "highlight_items",
+          "itemIds": [
+            "seven"
+          ]
+        }
       },
       {
         "order": 3,
-        "text": "تحقق أن كل عدد أكبر من الذي يسبقه، وأنك استخدمت الأعداد كلها مرة واحدة."
+        "text": "تحقق أن كل عدد أكبر من الذي يسبقه، وأنك استخدمت الأعداد كلها مرة واحدة.",
+        "payload": {
+          "action": "highlight_items",
+          "itemIds": [
+            "twelve"
+          ]
+        }
       }
     ],
     "sources": [
@@ -126,15 +144,36 @@
     "hints": [
       {
         "order": 1,
-        "text": "احسب كل عملية بضرب العدد في نفسه."
+        "text": "احسب كل عملية بضرب العدد في نفسه.",
+        "payload": {
+          "action": "highlight_items",
+          "itemIds": [
+            "two"
+          ]
+        }
       },
       {
         "order": 2,
-        "text": "قارن ناتج كل عملية بالنتائج المتاحة التي لم تستخدمها."
+        "text": "قارن ناتج كل عملية بالنتائج المتاحة التي لم تستخدمها.",
+        "payload": {
+          "action": "restrict_matching_candidates",
+          "leftId": "two",
+          "allowedRightIds": [
+            "four",
+            "sixteen"
+          ]
+        }
       },
       {
         "order": 3,
-        "text": "راجع أن كل عملية لها ناتج واحد، وأن كل ناتج استُخدم مرة واحدة."
+        "text": "راجع أن كل عملية لها ناتج واحد، وأن كل ناتج استُخدم مرة واحدة.",
+        "payload": {
+          "action": "restrict_matching_candidates",
+          "leftId": "two",
+          "allowedRightIds": [
+            "four"
+          ]
+        }
       }
     ],
     "sources": [

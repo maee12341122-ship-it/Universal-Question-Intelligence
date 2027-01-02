@@ -34,9 +34,21 @@ Map<String, dynamic> validChildQuestion({
       {'order': 4, 'text': 'الثمرة', 'isCorrect': false},
     ],
     'hints': hints ?? [
-      {'order': 1, 'text': 'فكر في الجزء الموجود عادة تحت سطح التربة.'},
-      {'order': 2, 'text': 'هذا الجزء يثبت النبات ويساعده على امتصاص الماء.'},
-      {'order': 3, 'text': 'إنه ليس الورقة أو الزهرة، بل الجزء الذي يلامس التربة.'},
+      {
+        'order': 1,
+        'text': 'فكر في الجزء الموجود عادة تحت سطح التربة.',
+        'payload': {'action': 'eliminate_options', 'optionOrders': [2]},
+      },
+      {
+        'order': 2,
+        'text': 'هذا الجزء يثبت النبات ويساعده على امتصاص الماء.',
+        'payload': {'action': 'eliminate_options', 'optionOrders': [3]},
+      },
+      {
+        'order': 3,
+        'text': 'إنه ليس الورقة أو الزهرة، بل الجزء الذي يلامس التربة.',
+        'payload': {'action': 'eliminate_options', 'optionOrders': [4]},
+      },
     ],
     'sources': [
       {
@@ -87,6 +99,38 @@ void main() {
       ],
     );
     expect(validateQuestionDraftInput(question).join(' '), contains('يكشف الإجابة'));
+  });
+
+
+  test('rejects action payloads that expose an answer key', () {
+    final question = validChildQuestion();
+    final hints = question['hints'] as List;
+    (hints.first as Map)['payload'] = {
+      'action': 'eliminate_options',
+      'optionOrders': [2],
+      'correctAnswer': 'الجذر',
+    };
+    expect(validateQuestionDraftInput(question).join(' '), contains('مفتاح إجابة'));
+  });
+
+  test('rejects a hint action that removes all answer choices', () {
+    final question = validChildQuestion();
+    final hints = question['hints'] as List;
+    (hints.first as Map)['payload'] = {
+      'action': 'eliminate_options',
+      'optionOrders': [1, 2, 3, 4],
+    };
+    expect(validateQuestionDraftInput(question).join(' '), contains('يحذف كل الخيارات'));
+  });
+
+  test('rejects a hint action that points to an unknown item', () {
+    final question = validChildQuestion();
+    final hints = question['hints'] as List;
+    (hints.first as Map)['payload'] = {
+      'action': 'highlight_items',
+      'itemIds': ['not-in-the-question'],
+    };
+    expect(validateQuestionDraftInput(question).join(' '), contains('معرفات موجودة'));
   });
 
   test('rejects weak evidence and placeholder source URLs', () {

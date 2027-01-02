@@ -110,6 +110,28 @@ void main() {
     });
   });
 
+  group('UqiHintResult parsing', () {
+    test('preserves the structured visual action payload', () {
+      final hint = UqiHintResult.fromJson({
+        'hintOrder': 2,
+        'hintText': 'editorial text is not the player-facing hint',
+        'billingMode': 'free',
+        'coinCost': 0,
+        'hintPayload': {
+          'action': 'restrict_matching_candidates',
+          'leftId': 'two',
+          'allowedRightIds': ['four', 'sixteen'],
+        },
+      });
+
+      expect(hint.hintOrder, 2);
+      expect(hint.billingMode, 'free');
+      expect(hint.payload['action'], 'restrict_matching_candidates');
+      expect(hint.payload['leftId'], 'two');
+      expect(hint.payload['allowedRightIds'], ['four', 'sixteen']);
+    });
+  });
+
   group('UqiDifficulty progression', () {
     test('waits for five answers before changing level', () {
       final result = UqiDifficulty.recommendNext(
