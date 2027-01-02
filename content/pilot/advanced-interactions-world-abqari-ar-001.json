@@ -48,14 +48,15 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "نطرح 3 من الطرفين فنحصل على 2س=8، ثم نقسم الطرفين على 2 فنجد س=4.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "تفاعل أصلي؛ يلزم اختبار الإجابة والترتيب أو المطابقة مستقلاً."
+        "reliabilityNote": "تفاعل أصلي؛ يلزم اختبار الإجابة والترتيب أو المطابقة مستقلاً. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 3,
       "rationale": "تسلسل ثلاث عمليات جبرية مترابطة.",
-      "estimatedSuccessRate": 0.6
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   },
   {
@@ -121,14 +122,15 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "المثلث له 3 أضلاع، والمربع 4، والخماسي 5؛ لذلك تكون المطابقات محددة بلا تداخل.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "تفاعل أصلي؛ يلزم اختبار الإجابة والترتيب أو المطابقة مستقلاً."
+        "reliabilityNote": "تفاعل أصلي؛ يلزم اختبار الإجابة والترتيب أو المطابقة مستقلاً. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "مطابقة خصائص هندسية مباشرة مع التحقق من عدد الأضلاع.",
-      "estimatedSuccessRate": 0.75
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   }
 ]
