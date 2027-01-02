@@ -176,7 +176,8 @@ List<String> validateQuestionDraftInput(Object? decoded) {
               uri.host.isNotEmpty &&
               !const {'example.com', 'example.org', 'example.net'}.contains(uri.host.toLowerCase());
         }
-        if (title.isEmpty || publisher.isEmpty ||
+        if (title.isEmpty || publisher.isEmpty || _isPlaceholder(title) || _isPlaceholder(publisher) ||
+            _isPlaceholder(excerpt) ||
             !const {'official', 'academic', 'primary_text', 'reference', 'other'}.contains(sourceType)) {
           add('بيانات المصدر أو نوعه غير مكتملة.');
           break;
@@ -185,7 +186,7 @@ List<String> validateQuestionDraftInput(Object? decoded) {
           add('موثوقية المصدر يجب أن تكون بين 0.65 و1.');
           break;
         }
-        if (!urlValid && excerpt.length < 20) {
+        if (!urlValid || excerpt.length < 20 || _isPlaceholder(excerpt)) {
           add('المصدر يحتاج رابطاً حقيقياً أو مقتطف دليل محدداً (20 حرفاً على الأقل).');
           break;
         }
@@ -261,7 +262,8 @@ bool _isPlaceholder(String value) {
   final text = _normalize(value);
   return text.contains('اكتب') || text.contains('ضع نص') ||
       text.contains('اسم المصدر الحقيقي') || text.contains('الخيار الاول') ||
-      text.contains('الخيار الثاني') || text.contains('الاجابه الصحيحه') ||
+      text.contains('الخيار الثاني') || text.contains('الاجابة الصحيحة') ||
+      text.contains('الاجابه الصحيحه') ||
       text.contains('example.org') || text.contains('example.com') ||
       text.contains('lorem ipsum');
 }
