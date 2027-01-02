@@ -90,3 +90,8 @@ The live project has 32 applied historical migrations and the repository still t
 ### Database child-safety gate
 
 Migration \`database/migrations/016_child_safe_question_content_gate.sql\` enforces the age, safety, curriculum metadata and qualified child-safety reviewer requirements inside PostgreSQL for child-game content and stages.
+
+
+### Legacy content audit
+
+See [the Arabic read-only audit report](docs/legacy-content-audit-ar.md) for the existing Little Genius catalogue, the current 5,000-level World Genius/LUGHZ database, UQI mapping discrepancies, and security notes. No legacy player or level data was changed.
