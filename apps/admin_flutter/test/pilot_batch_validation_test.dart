@@ -24,6 +24,7 @@ void main() {
     var totalQuestions = 0;
     final seenContentIds = <String>{};
     final seenGameAssignments = <String, String>{};
+    final seenHintTexts = <String, String>{};
     final allQuestions = <Map<String, dynamic>>[];
 
     for (final pack in packs) {
@@ -62,6 +63,32 @@ void main() {
             reason: '$id must not contain an unassessed source score.',
           );
         }
+        final hints = (question['hints'] as List).cast<Map>();
+        expect(hints, hasLength(3), reason: id);
+        for (var hintIndex = 0; hintIndex < hints.length; hintIndex++) {
+          final hint = hints[hintIndex];
+          expect(hint['order'], hintIndex + 1, reason: id);
+          final normalizedHint = (hint['text']?.toString() ?? '')
+              .toLowerCase()
+              .replaceAll(RegExp(r'[\\u064B-\\u065F\\u0670\\u0640]'), '')
+              .replaceAll(RegExp(r'\\s+'), ' ')
+              .trim();
+          expect(normalizedHint, isNotEmpty, reason: id);
+          final previousQuestion = seenHintTexts[normalizedHint];
+          expect(
+            previousQuestion,
+            isNull,
+            reason: 'Hint text is reused by $previousQuestion and $id.',
+          );
+          seenHintTexts[normalizedHint] = id;
+          expect(
+            normalizedHint.contains('ابدأ بتحديد المطلوب في التعليمات') ||
+                normalizedHint.contains('افحص العناصر واحداً واحداً قبل ترتيبها أو مطابقتها') ||
+                normalizedHint.contains('راجع أن كل عنصر استُخدم مرة واحدة'),
+            isFalse,
+            reason: '$id contains a generic interaction hint.',
+          );
+        }
         expect(seenGameAssignments.putIfAbsent(id, () => game), game, reason: id);
       }
       totalQuestions += content.length;
@@ -70,6 +97,7 @@ void main() {
     expect(manifest['status'], 'draft_only_not_imported');
     expect(totalQuestions, 84);
     expect(seenContentIds, hasLength(84));
+    expect(seenHintTexts, hasLength(252));
     expect(
       findSemanticDuplicateIssues(allQuestions),
       isEmpty,
