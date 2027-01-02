@@ -55,15 +55,25 @@
         "url": "https://www.unesco.org/en/world-heritage",
         "type": "official",
         "evidenceExcerpt": "اعتمدت اتفاقية حماية التراث العالمي عام 1972.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "صفحة رسمية لليونسكو عن اتفاقية التراث العالمي."
+        "reliabilityNote": "صفحة رسمية لليونسكو عن اتفاقية التراث العالمي. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "استرجاع سنة واحدة من مرجع رسمي.",
-      "estimatedSuccessRate": 0.9
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تحديد سنة اعتماد اتفاقية التراث العالمي.",
+      "skill": "قراءة الحقائق التاريخية وربطها بالتاريخ.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين سنة اعتماد الاتفاقية وسنوات إدراج المواقع الأولى."
+    },
+    "contentTheme": "ثقافة: التراث العالمي واليونسكو",
+    "curriculumTag": "CULTURE-UNESCO-CONVENTION"
   },
   {
     "contentId": "CUL-LG-0002",
@@ -121,15 +131,25 @@
         "url": "https://www.unesco.org/en/world-heritage",
         "type": "official",
         "evidenceExcerpt": "تتعلق الاتفاقية بحماية التراث الثقافي والطبيعي ذي القيمة العالمية.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "صفحة رسمية لليونسكو عن اتفاقية التراث العالمي."
+        "reliabilityNote": "صفحة رسمية لليونسكو عن اتفاقية التراث العالمي. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "تصنيف مفهومين مرتبطين بالاتفاقية.",
-      "estimatedSuccessRate": 0.72
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تمييز التراث الثقافي عن التراث الطبيعي في نطاق الاتفاقية.",
+      "skill": "تصنيف أنواع التراث.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "اعتبار اتفاقية التراث العالمي مقتصرة على المباني والآثار فقط."
+    },
+    "contentTheme": "ثقافة: أنواع التراث العالمي",
+    "curriculumTag": "CULTURE-HERITAGE-TYPES"
   },
   {
     "contentId": "CUL-LG-0003",
@@ -165,15 +185,37 @@
         "url": "https://www.unesco.org/en/world-heritage",
         "type": "official",
         "evidenceExcerpt": "تصف اليونسكو التراث بأنه إرث من الماضي وما نعيشه اليوم وما نمرره للمستقبل.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "صفحة رسمية لليونسكو عن اتفاقية التراث العالمي."
+        "reliabilityNote": "صفحة رسمية لليونسكو عن اتفاقية التراث العالمي. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "فهم تعريف التراث وربطه باستمرار انتقاله بين الأجيال.",
-      "estimatedSuccessRate": 0.88
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "شرح معنى التراث بوصفه إرثاً ينتقل بين الأجيال.",
+      "skill": "فهم مفهوم الاستمرارية الثقافية.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "حصر التراث في الأشياء القديمة غير المستخدمة اليوم."
+    },
+    "contentTheme": "ثقافة: مفهوم التراث",
+    "curriculumTag": "CULTURE-HERITAGE-CONCEPT",
+    "options": [
+      {
+        "order": 1,
+        "text": "صح",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "خطأ",
+        "isCorrect": false
+      }
+    ]
   },
   {
     "contentId": "CUL-LG-0004",
@@ -209,15 +251,37 @@
         "url": "https://www.unesco.org/en/world-heritage",
         "type": "official",
         "evidenceExcerpt": "تؤكد اليونسكو أن مواقع التراث تخص شعوب العالم بصرف النظر عن موقعها الجغرافي.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "صفحة رسمية لليونسكو عن اتفاقية التراث العالمي."
+        "reliabilityNote": "صفحة رسمية لليونسكو عن اتفاقية التراث العالمي. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "تمييز النطاق العالمي عن الحدود المحلية.",
-      "estimatedSuccessRate": 0.72
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تفسير الصفة العالمية لمواقع التراث العالمي.",
+      "skill": "التمييز بين الملكية المحلية والقيمة الإنسانية المشتركة.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "اعتبار قيمة الموقع التراثي محصورة في حدود الدولة."
+    },
+    "contentTheme": "ثقافة: القيمة العالمية للتراث",
+    "curriculumTag": "CULTURE-UNIVERSAL-VALUE",
+    "options": [
+      {
+        "order": 1,
+        "text": "خطأ",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "صح",
+        "isCorrect": false
+      }
+    ]
   },
   {
     "contentId": "CUL-LG-0005",
@@ -275,14 +339,24 @@
         "url": "https://www.unesco.org/en/world-heritage",
         "type": "official",
         "evidenceExcerpt": "تذكر اليونسكو تحديد المواقع ذات القيمة العالمية الاستثنائية وحمايتها والحفاظ عليها.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "صفحة رسمية لليونسكو عن اتفاقية التراث العالمي."
+        "reliabilityNote": "صفحة رسمية لليونسكو عن اتفاقية التراث العالمي. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 3,
       "rationale": "استخلاص هدف من مجموعة أفعال مترابطة.",
-      "estimatedSuccessRate": 0.55
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تحديد غاية برنامج التراث العالمي لدى اليونسكو.",
+      "skill": "استخلاص الهدف من نص مرجعي.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "اختزال دور البرنامج في الترويج السياحي دون الحماية والصون."
+    },
+    "contentTheme": "ثقافة: حماية التراث العالمي",
+    "curriculumTag": "CULTURE-HERITAGE-PROTECTION"
   }
 ]
