@@ -81,3 +81,12 @@ Preflight validates supported question types, answer/option consistency, three d
 A qualified reviewer records an independent verification result (pass/fail/uncertain) with findings, a human-entered confidence value, and review notes. Passing verification requires at least 0.90 confidence and completion of the required checks. The person who created the question cannot verify or approve it, and the verifier cannot approve the same question. The internal review function that accepts a reviewer ID is not exposed for direct authenticated API calls; the public review facade binds identity to auth.uid(). A separate qualified reviewer must approve. AI confidence is not proof and the current Flutter/Supabase-only setup does not run a model provider inside the mobile client.
 
 For every children or family question, a qualified child-safety reviewer must independently approve the safety status before verification and approval can complete. The question remains unreviewed until that human decision is recorded. Never treat an example source URL in the JSON template as evidence; replace it with a real source and a meaningful excerpt.
+
+
+## 14. Database-enforced child content gates
+
+Migration `016_child_safe_question_content_gate.sql` adds a private PostgreSQL validator used by authoritative publication, assignment and stage-publication paths. The database requires a children/family audience, an approved safety status, non-sensitive content, an age range within 3–14, a matching supported age band, a learning objective, skill, cognitive process, misconception target, content theme and curriculum tag.
+
+The database also requires qualified child-safety expertise for verification and approval of child/family questions. Stage assignment is rejected when question language or target difficulty differs from its stage, or when the child-content gate fails. Stage publication rechecks this gate after assignment.
+
+These are enforcement checks, not content generation. They do not create questions, invent evidence, or waive human source inspection. They preserve old player data and legacy stage records.
