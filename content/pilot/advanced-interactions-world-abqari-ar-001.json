@@ -36,15 +36,33 @@
     "hints": [
       {
         "order": 1,
-        "text": "نفّذ العملية نفسها على طرفي المعادلة للمحافظة على التساوي."
+        "text": "نفّذ العملية نفسها على طرفي المعادلة للمحافظة على التساوي.",
+        "payload": {
+          "action": "highlight_items",
+          "itemIds": [
+            "subtract_three"
+          ]
+        }
       },
       {
         "order": 2,
-        "text": "للتخلص من +3، اطرح 3 من الطرفين أولاً."
+        "text": "للتخلص من +3، اطرح 3 من الطرفين أولاً.",
+        "payload": {
+          "action": "highlight_items",
+          "itemIds": [
+            "divide_two"
+          ]
+        }
       },
       {
         "order": 3,
-        "text": "بعد أن يصبح الحد 2س وحده، أزل معامله بالقسمة على 2."
+        "text": "بعد أن يصبح الحد 2س وحده، أزل معامله بالقسمة على 2.",
+        "payload": {
+          "action": "highlight_items",
+          "itemIds": [
+            "solution_four"
+          ]
+        }
       }
     ],
     "sources": [
@@ -120,15 +138,36 @@
     "hints": [
       {
         "order": 1,
-        "text": "عد أضلاع كل شكل، ولا تعتمد على حجمه أو اتجاهه."
+        "text": "عد أضلاع كل شكل، ولا تعتمد على حجمه أو اتجاهه.",
+        "payload": {
+          "action": "highlight_items",
+          "itemIds": [
+            "triangle"
+          ]
+        }
       },
       {
         "order": 2,
-        "text": "ابدأ بتمييز الشكل الذي له ثلاثة أضلاع، ثم الذي له خمسة."
+        "text": "ابدأ بتمييز الشكل الذي له ثلاثة أضلاع، ثم الذي له خمسة.",
+        "payload": {
+          "action": "restrict_matching_candidates",
+          "leftId": "triangle",
+          "allowedRightIds": [
+            "three",
+            "five"
+          ]
+        }
       },
       {
         "order": 3,
-        "text": "تحقق من عدد أضلاع الشكل المتبقي قبل إكمال الوصلات."
+        "text": "تحقق من عدد أضلاع الشكل المتبقي قبل إكمال الوصلات.",
+        "payload": {
+          "action": "restrict_matching_candidates",
+          "leftId": "triangle",
+          "allowedRightIds": [
+            "three"
+          ]
+        }
       }
     ],
     "sources": [
