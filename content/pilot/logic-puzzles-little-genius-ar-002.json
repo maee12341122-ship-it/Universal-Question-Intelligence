@@ -54,15 +54,25 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "يزيد كل عدد بمقدار 5؛ لذلك 20 + 5 = 25.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
-      "estimatedSuccessRate": 0.9
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "اكتشاف الزيادة الثابتة في متتالية عددية.",
+      "skill": "التعرف على النمط الجمعي.",
+      "ageBand": "6-8",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "الخلط بين الزيادة الثابتة والتضاعف."
+    },
+    "contentTheme": "ألغاز: المتتاليات العددية",
+    "curriculumTag": "PUZZLE-ADD-SEQUENCE"
   },
   {
     "contentId": "PUZ-LG-0012",
@@ -97,15 +107,25 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "18 − 5 = 13، ثم 13 + 3 = 16.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
-      "estimatedSuccessRate": 0.78
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "حساب كمية متبقية بعد عمليتي طرح وإضافة.",
+      "skill": "ترتيب العمليات اللفظية.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "نسيان أثر إحدى العمليتين أو عكس ترتيبها."
+    },
+    "contentTheme": "ألغاز: المسائل متعددة الخطوات",
+    "curriculumTag": "PUZZLE-MULTISTEP-ARITHMETIC"
   },
   {
     "contentId": "PUZ-LG-0013",
@@ -162,15 +182,25 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "الرقمان المتاحان اللذان مجموعهما 6 هما 2 و4، والرقمان اللذان مجموعهما 10 هما 4 و6؛ الرقم المشترك هو 4.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
-      "estimatedSuccessRate": 0.68
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "استنتاج العدد المشترك بين شرطين للمجموع.",
+      "skill": "تقاطع المجموعات بالاستدلال العددي.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "اختيار رقم يحقق شرطاً واحداً فقط بدلاً من الشرطين."
+    },
+    "contentTheme": "ألغاز: التقاطع والاستنتاج",
+    "curriculumTag": "PUZZLE-INTERSECTION"
   },
   {
     "contentId": "PUZ-LG-0014",
@@ -205,15 +235,25 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "العلاقات الثلاث تحدد ترتيباً واحداً: نورة قبل سليم، ثم هدى، ثم مازن.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 3,
       "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
-      "estimatedSuccessRate": 0.5
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "استخراج ترتيب وحيد من علاقات الأسبقية.",
+      "skill": "الاستدلال بالعلاقات المتسلسلة.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "اعتبار علاقات الأسبقية قابلة للتبديل رغم أنها تحدد ترتيباً."
+    },
+    "contentTheme": "ألغاز: ترتيب القيود",
+    "curriculumTag": "PUZZLE-CONSTRAINT-ORDER"
   },
   {
     "contentId": "PUZ-LG-0015",
@@ -270,14 +310,24 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "إذا كان الآحاد x فالعشرات x+3؛ إذن 2x+3=9، فيكون x=3 والعشرات 6، فالعدد 63.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة."
+        "reliabilityNote": "مسألة أصلية؛ البرهان يوضح الحل، وتبقى بحاجة إلى مراجعة مستقلة لاختبار الوضوح ووحدانية الإجابة. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 4,
       "rationale": "عدد الخطوات وطبيعة الاستدلال موضحان في برهان الحل.",
-      "estimatedSuccessRate": 0.3
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "حل عدد مجهول من شرط مجموع الرقمين والفرق بينهما.",
+      "skill": "حل معادلتين بسيطتين في رقمين.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "اعتبار مجموع الرقمين والفرق بينهما شرطاً مستقلاً لا يجتمعان."
+    },
+    "contentTheme": "ألغاز: الجبر والقيمة المنزلية",
+    "curriculumTag": "PUZZLE-DIGIT-ALGEBRA"
   }
 ]
