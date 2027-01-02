@@ -19,6 +19,7 @@ declare
   v_errors jsonb := '[]'::jsonb;
   v_count integer;
   v_correct integer;
+  v_option_unique integer;
   v_source_score numeric;
   v_payload jsonb;
   v_item_count integer;
@@ -57,11 +58,15 @@ begin
   end if;
 
   if v_question.question_type='multiple_choice' then
-    select count(*),count(*) filter(where is_correct)
-      into v_count,v_correct
+    select count(*),count(distinct lower(trim(option_text))),
+      count(*) filter(where is_correct)
+      into v_count,v_option_unique,v_correct
     from uqi.question_options where question_id=p_question_id;
     if v_count<>4 then
       v_errors := v_errors || jsonb_build_array('multiple_choice_requires_four_options');
+    end if;
+    if v_option_unique<>4 then
+      v_errors := v_errors || jsonb_build_array('multiple_choice_options_must_be_distinct');
     end if;
     if v_correct<>1 then
       v_errors := v_errors || jsonb_build_array('multiple_choice_requires_one_correct_option');
@@ -74,8 +79,22 @@ begin
       v_errors := v_errors || jsonb_build_array('answer_option_mismatch');
     end if;
   elsif v_question.question_type='true_false' then
-    if lower(trim(v_question.correct_answer)) not in ('صح','خطأ','true','false') then
+    select count(*),count(distinct lower(trim(option_text))),
+      count(*) filter(where is_correct)
+      into v_count,v_option_unique,v_correct
+    from uqi.question_options where question_id=p_question_id;
+    if v_count<>2 or v_option_unique<>2 or v_correct<>1 then
+      v_errors := v_errors || jsonb_build_array('true_false_requires_two_distinct_options_and_one_correct');
+    end if;
+    if lower(trim(v_question.correct_answer)) not in ('صح','صحيح','خطأ','خاطئ','true','false') then
       v_errors := v_errors || jsonb_build_array('true_false_answer_must_be_boolean');
+    end if;
+    if not exists(
+      select 1 from uqi.question_options
+      where question_id=p_question_id and is_correct
+        and lower(trim(option_text))=lower(trim(v_question.correct_answer))
+    ) then
+      v_errors := v_errors || jsonb_build_array('true_false_answer_option_mismatch');
     end if;
   end if;
 
