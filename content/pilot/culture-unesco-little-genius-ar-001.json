@@ -1,0 +1,367 @@
+[
+  {
+    "contentId": "CUL-LG-0001",
+    "category": "culture",
+    "questionType": "multiple_choice",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "في أي سنة اعتُمدت اتفاقية حماية التراث العالمي لدى اليونسكو؟",
+    "correctAnswer": "1972",
+    "explanation": "تذكر اليونسكو أن اتفاقية حماية التراث الثقافي والطبيعي اعتمدت سنة 1972.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "1950",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "1965",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "1972",
+        "isCorrect": true
+      },
+      {
+        "order": 4,
+        "text": "1990",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "السنة في القرن العشرين."
+      },
+      {
+        "order": 2,
+        "text": "تبدأ بسبعة وتنتهي باثنين."
+      },
+      {
+        "order": 3,
+        "text": "الصفحة تذكر تاريخ اعتماد الاتفاقية."
+      }
+    ],
+    "sources": [
+      {
+        "title": "World Heritage",
+        "publisher": "UNESCO",
+        "url": "https://www.unesco.org/en/world-heritage",
+        "type": "official",
+        "evidenceExcerpt": "اعتمدت اتفاقية حماية التراث العالمي عام 1972.",
+        "reliabilityNote": "صفحة رسمية لليونسكو عن اتفاقية التراث العالمي. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "استرجاع سنة واحدة من مرجع رسمي.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تحديد سنة اعتماد اتفاقية التراث العالمي.",
+      "skill": "قراءة الحقائق التاريخية وربطها بالتاريخ.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تذكر",
+      "misconceptionTargeted": "الخلط بين سنة اعتماد الاتفاقية وسنوات إدراج المواقع الأولى."
+    },
+    "contentTheme": "ثقافة: التراث العالمي واليونسكو",
+    "curriculumTag": "CULTURE-UNESCO-CONVENTION",
+    "isSensitive": false
+  },
+  {
+    "contentId": "CUL-LG-0002",
+    "category": "culture",
+    "questionType": "multiple_choice",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "ما النوعان الرئيسيان للتراث اللذان تتناولهما اتفاقية التراث العالمي؟",
+    "correctAnswer": "الثقافي والطبيعي",
+    "explanation": "تتناول الاتفاقية حماية التراث الثقافي والتراث الطبيعي ذي القيمة العالمية.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "الثقافي والطبيعي",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "الرياضي والتجاري",
+        "isCorrect": false
+      },
+      {
+        "order": 3,
+        "text": "الصناعي والرقمي",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "اللغوي والإعلامي",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "أحد النوعين يرتبط بالإنسان وتاريخه."
+      },
+      {
+        "order": 2,
+        "text": "النوع الآخر يرتبط بالطبيعة."
+      },
+      {
+        "order": 3,
+        "text": "اليونسكو تسميهما معاً."
+      }
+    ],
+    "sources": [
+      {
+        "title": "World Heritage",
+        "publisher": "UNESCO",
+        "url": "https://www.unesco.org/en/world-heritage",
+        "type": "official",
+        "evidenceExcerpt": "تتعلق الاتفاقية بحماية التراث الثقافي والطبيعي ذي القيمة العالمية.",
+        "reliabilityNote": "صفحة رسمية لليونسكو عن اتفاقية التراث العالمي. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "تصنيف مفهومين مرتبطين بالاتفاقية.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تمييز التراث الثقافي عن التراث الطبيعي في نطاق الاتفاقية.",
+      "skill": "تصنيف أنواع التراث.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "اعتبار اتفاقية التراث العالمي مقتصرة على المباني والآثار فقط."
+    },
+    "contentTheme": "ثقافة: أنواع التراث العالمي",
+    "curriculumTag": "CULTURE-HERITAGE-TYPES",
+    "isSensitive": false
+  },
+  {
+    "contentId": "CUL-LG-0003",
+    "category": "culture",
+    "questionType": "true_false",
+    "difficulty": 1,
+    "language": "ar",
+    "questionText": "التراث هو إرث من الماضي نعيشه اليوم وننقله إلى الأجيال القادمة.",
+    "correctAnswer": "صح",
+    "explanation": "تصف اليونسكو التراث بأنه إرث من الماضي نعيشه اليوم ونورثه للأجيال التالية.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "فكر في معنى كلمة إرث."
+      },
+      {
+        "order": 2,
+        "text": "التراث لا يقتصر على الماضي فقط."
+      },
+      {
+        "order": 3,
+        "text": "نحن نحافظ عليه لينتقل للمستقبل."
+      }
+    ],
+    "sources": [
+      {
+        "title": "World Heritage",
+        "publisher": "UNESCO",
+        "url": "https://www.unesco.org/en/world-heritage",
+        "type": "official",
+        "evidenceExcerpt": "تصف اليونسكو التراث بأنه إرث من الماضي وما نعيشه اليوم وما نمرره للمستقبل.",
+        "reliabilityNote": "صفحة رسمية لليونسكو عن اتفاقية التراث العالمي. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 1,
+      "rationale": "فهم تعريف التراث وربطه باستمرار انتقاله بين الأجيال.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "شرح معنى التراث بوصفه إرثاً ينتقل بين الأجيال.",
+      "skill": "فهم مفهوم الاستمرارية الثقافية.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "حصر التراث في الأشياء القديمة غير المستخدمة اليوم."
+    },
+    "contentTheme": "ثقافة: مفهوم التراث",
+    "curriculumTag": "CULTURE-HERITAGE-CONCEPT",
+    "options": [
+      {
+        "order": 1,
+        "text": "صح",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "خطأ",
+        "isCorrect": false
+      }
+    ],
+    "isSensitive": false
+  },
+  {
+    "contentId": "CUL-LG-0004",
+    "category": "culture",
+    "questionType": "true_false",
+    "difficulty": 2,
+    "language": "ar",
+    "questionText": "مواقع التراث العالمي تخص سكان الدولة التي تقع فيها فقط، ولا تعني بقية شعوب العالم.",
+    "correctAnswer": "خطأ",
+    "explanation": "توضح اليونسكو أن مواقع التراث العالمي تنتمي إلى شعوب العالم جميعاً بصرف النظر عن الإقليم الذي تقع فيه.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "hints": [
+      {
+        "order": 1,
+        "text": "انتبه لعبارة القيمة العالمية."
+      },
+      {
+        "order": 2,
+        "text": "الملكية المعنوية لا تقف عند حدود الدولة."
+      },
+      {
+        "order": 3,
+        "text": "اليونسكو تؤكد شمول الشعوب."
+      }
+    ],
+    "sources": [
+      {
+        "title": "World Heritage",
+        "publisher": "UNESCO",
+        "url": "https://www.unesco.org/en/world-heritage",
+        "type": "official",
+        "evidenceExcerpt": "تؤكد اليونسكو أن مواقع التراث تخص شعوب العالم بصرف النظر عن موقعها الجغرافي.",
+        "reliabilityNote": "صفحة رسمية لليونسكو عن اتفاقية التراث العالمي. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 2,
+      "rationale": "تمييز النطاق العالمي عن الحدود المحلية.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تفسير الصفة العالمية لمواقع التراث العالمي.",
+      "skill": "التمييز بين الملكية المحلية والقيمة الإنسانية المشتركة.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "اعتبار قيمة الموقع التراثي محصورة في حدود الدولة."
+    },
+    "contentTheme": "ثقافة: القيمة العالمية للتراث",
+    "curriculumTag": "CULTURE-UNIVERSAL-VALUE",
+    "options": [
+      {
+        "order": 1,
+        "text": "خطأ",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "صح",
+        "isCorrect": false
+      }
+    ],
+    "isSensitive": false
+  },
+  {
+    "contentId": "CUL-LG-0005",
+    "category": "culture",
+    "questionType": "multiple_choice",
+    "difficulty": 3,
+    "language": "ar",
+    "questionText": "ما الهدف الأساسي الذي تسعى إليه اليونسكو من خلال برنامج التراث العالمي؟",
+    "correctAnswer": "تحديد المواقع ذات القيمة الاستثنائية وحمايتها والحفاظ عليها",
+    "explanation": "تسعى اليونسكو إلى تشجيع تحديد المواقع ذات القيمة العالمية الاستثنائية وحمايتها وصونها.",
+    "targetAudience": "children",
+    "ageMin": 9,
+    "ageMax": 11,
+    "contentSafetyStatus": "unreviewed",
+    "options": [
+      {
+        "order": 1,
+        "text": "زيادة عدد المباني الحديثة",
+        "isCorrect": false
+      },
+      {
+        "order": 2,
+        "text": "تحديد المواقع ذات القيمة الاستثنائية وحمايتها والحفاظ عليها",
+        "isCorrect": true
+      },
+      {
+        "order": 3,
+        "text": "استبدال المواقع التاريخية بمراكز تجارية",
+        "isCorrect": false
+      },
+      {
+        "order": 4,
+        "text": "حصر التراث في المتاحف فقط",
+        "isCorrect": false
+      }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "text": "ابحث عن الأفعال الثلاثة في تعريف اليونسكو."
+      },
+      {
+        "order": 2,
+        "text": "الهدف هو الحماية والصون."
+      },
+      {
+        "order": 3,
+        "text": "يشمل المواقع الثقافية والطبيعية."
+      }
+    ],
+    "sources": [
+      {
+        "title": "World Heritage",
+        "publisher": "UNESCO",
+        "url": "https://www.unesco.org/en/world-heritage",
+        "type": "official",
+        "evidenceExcerpt": "تذكر اليونسكو تحديد المواقع ذات القيمة العالمية الاستثنائية وحمايتها والحفاظ عليها.",
+        "reliabilityNote": "صفحة رسمية لليونسكو عن اتفاقية التراث العالمي. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
+      }
+    ],
+    "difficultyAssessment": {
+      "reasoningSteps": 3,
+      "rationale": "استخلاص هدف من مجموعة أفعال مترابطة.",
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تحديد غاية برنامج التراث العالمي لدى اليونسكو.",
+      "skill": "استخلاص الهدف من نص مرجعي.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "فهم",
+      "misconceptionTargeted": "اختزال دور البرنامج في الترويج السياحي دون الحماية والصون."
+    },
+    "contentTheme": "ثقافة: حماية التراث العالمي",
+    "curriculumTag": "CULTURE-HERITAGE-PROTECTION",
+    "isSensitive": false
+  }
+]
