@@ -24,6 +24,7 @@ void main() {
     var totalQuestions = 0;
     final seenContentIds = <String>{};
     final seenGameAssignments = <String, String>{};
+    final allQuestions = <Map<String, dynamic>>[];
 
     for (final pack in packs) {
       final filename = pack['file'] as String;
@@ -43,6 +44,7 @@ void main() {
 
       for (final entry in content) {
         final question = Map<String, dynamic>.from(entry as Map);
+        allQuestions.add(question);
         final id = question['contentId']?.toString() ?? '';
         expect(id, isNotEmpty, reason: filename);
         expect(seenContentIds.add(id), isTrue, reason: 'Duplicate contentId: $id');
@@ -68,5 +70,18 @@ void main() {
     expect(manifest['status'], 'draft_only_not_imported');
     expect(totalQuestions, 84);
     expect(seenContentIds, hasLength(84));
+    expect(
+      findSemanticDuplicateIssues(allQuestions),
+      isEmpty,
+      reason: 'The full pilot set must not contain high-similarity question pairs.',
+    );
+  });
+
+  test('semantic duplicate preflight catches Arabic orthographic variants', () {
+    final questions = [
+      {'contentId': 'A', 'questionText': 'ما ترتيب الأرض من حيث القرب من الشمس؟'},
+      {'contentId': 'B', 'questionText': 'ما ترتيب الارض من حيث القرب من الشمس؟'},
+    ];
+    expect(findSemanticDuplicateIssues(questions), hasLength(1));
   });
 }
