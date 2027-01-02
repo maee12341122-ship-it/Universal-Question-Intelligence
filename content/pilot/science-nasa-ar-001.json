@@ -73,7 +73,8 @@
       "misconceptionTargeted": "احتساب الكواكب القزمة ضمن الكواكب الثمانية."
     },
     "contentTheme": "علوم: المجموعة الشمسية",
-    "curriculumTag": "SCI-SOLAR-PLANETS"
+    "curriculumTag": "SCI-SOLAR-PLANETS",
+    "isSensitive": false
   },
   {
     "contentId": "SCI-AR-0002",
@@ -149,7 +150,8 @@
       "misconceptionTargeted": "الخلط بين ترتيب الأرض وترتيبها من حيث الحجم."
     },
     "contentTheme": "علوم: ترتيب الكواكب",
-    "curriculumTag": "SCI-PLANET-ORDER"
+    "curriculumTag": "SCI-PLANET-ORDER",
+    "isSensitive": false
   },
   {
     "contentId": "SCI-AR-0003",
@@ -215,7 +217,8 @@
         "text": "خطأ",
         "isCorrect": false
       }
-    ]
+    ],
+    "isSensitive": false
   },
   {
     "contentId": "SCI-AR-0004",
@@ -291,7 +294,8 @@
       "misconceptionTargeted": "اعتبار تغير الفصول ناتجاً أساساً عن قرب الأرض وبعدها عن الشمس."
     },
     "contentTheme": "علوم: الفصول وميل المحور",
-    "curriculumTag": "SCI-EARTH-SEASONS"
+    "curriculumTag": "SCI-EARTH-SEASONS",
+    "isSensitive": false
   },
   {
     "contentId": "SCI-AR-0005",
@@ -367,7 +371,8 @@
       "misconceptionTargeted": "الخلط بين التبخر والتكاثف."
     },
     "contentTheme": "علوم: دورة الماء",
-    "curriculumTag": "SCI-WATER-EVAPORATION"
+    "curriculumTag": "SCI-WATER-EVAPORATION",
+    "isSensitive": false
   },
   {
     "contentId": "SCI-AR-0006",
@@ -421,7 +426,8 @@
       "misconceptionTargeted": "الخلط بين التكاثف والتبخر أو الهطول."
     },
     "contentTheme": "علوم: دورة الماء",
-    "curriculumTag": "SCI-WATER-CONDENSATION"
+    "curriculumTag": "SCI-WATER-CONDENSATION",
+    "isSensitive": false
   },
   {
     "contentId": "SCI-AR-0007",
@@ -497,7 +503,8 @@
       "misconceptionTargeted": "اعتبار الكواكب الغازية ضمن الكواكب الداخلية الصخرية."
     },
     "contentTheme": "علوم: الكواكب الأرضية",
-    "curriculumTag": "SCI-TERRESTRIAL-PLANETS"
+    "curriculumTag": "SCI-TERRESTRIAL-PLANETS",
+    "isSensitive": false
   },
   {
     "contentId": "SCI-AR-0008",
@@ -573,7 +580,8 @@
       "misconceptionTargeted": "الاعتقاد أن الكواكب تجمعت من كواكب مكتملة سابقة."
     },
     "contentTheme": "علوم: نشأة المجموعة الشمسية",
-    "curriculumTag": "SCI-SOLAR-FORMATION"
+    "curriculumTag": "SCI-SOLAR-FORMATION",
+    "isSensitive": false
   },
   {
     "contentId": "SCI-AR-0009",
@@ -639,7 +647,8 @@
         "text": "خطأ",
         "isCorrect": false
       }
-    ]
+    ],
+    "isSensitive": false
   },
   {
     "contentId": "SCI-AR-0010",
@@ -715,6 +724,7 @@
       "misconceptionTargeted": "الخلط بين ترتيب التبخر والتكاثف والهطول."
     },
     "contentTheme": "علوم: دورة الماء",
-    "curriculumTag": "SCI-WATER-CYCLE"
+    "curriculumTag": "SCI-WATER-CYCLE",
+    "isSensitive": false
   }
 ]
