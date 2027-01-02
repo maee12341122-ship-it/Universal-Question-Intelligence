@@ -156,4 +156,21 @@ void mainQualityValidationTests() {
       throwsFormatException,
     );
   });
+  test('allows repository draft import with reliability and calibration pending', () {
+    final draft = validDraft();
+    ((draft['sources'] as List).first as Map).remove('reliabilityScore');
+    (draft['difficultyAssessment'] as Map).remove('estimatedSuccessRate');
+    expect(validateQuestionDraftInput(draft), isEmpty);
+  });
+
+  test('still rejects numeric confidence values outside the supported range', () {
+    final draft = validDraft();
+    ((draft['sources'] as List).first as Map)['reliabilityScore'] = 1.5;
+    expect(validateQuestionDraftInput(draft), isNotEmpty);
+
+    final second = validDraft();
+    (second['difficultyAssessment'] as Map)['estimatedSuccessRate'] = -0.1;
+    expect(validateQuestionDraftInput(second), isNotEmpty);
+  });
+
 }
