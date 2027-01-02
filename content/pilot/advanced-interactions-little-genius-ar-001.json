@@ -70,7 +70,8 @@
       "calibrationStatus": "initial_uncalibrated"
     },
     "contentTheme": "رياضيات: الأعداد والترتيب",
-    "curriculumTag": "MATH-NUM-ORDER"
+    "curriculumTag": "MATH-NUM-ORDER",
+    "isSensitive": false
   },
   {
     "contentId": "ENG-LG-MATCH-0001",
@@ -153,6 +154,7 @@
       "calibrationStatus": "initial_uncalibrated"
     },
     "contentTheme": "رياضيات: الضرب والتربيع",
-    "curriculumTag": "MATH-MULT-SQUARE"
+    "curriculumTag": "MATH-MULT-SQUARE",
+    "isSensitive": false
   }
 ]
