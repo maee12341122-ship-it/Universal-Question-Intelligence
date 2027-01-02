@@ -73,7 +73,8 @@
       "misconceptionTargeted": "الخلط بين تاريخ المدينة وتاريخ إدراجها في قائمة التراث العالمي."
     },
     "contentTheme": "ثقافة يمنية: صنعاء القديمة",
-    "curriculumTag": "YEMEN-HERITAGE-SANAA"
+    "curriculumTag": "YEMEN-HERITAGE-SANAA",
+    "isSensitive": false
   },
   {
     "contentId": "CUL-AR-0002",
@@ -149,7 +150,8 @@
       "misconceptionTargeted": "اعتبار المباني التاريخية في صنعاء مبنية من مادة واحدة حديثة."
     },
     "contentTheme": "ثقافة يمنية: العمارة التقليدية",
-    "curriculumTag": "YEMEN-HERITAGE-ARCHITECTURE"
+    "curriculumTag": "YEMEN-HERITAGE-ARCHITECTURE",
+    "isSensitive": false
   },
   {
     "contentId": "CUL-AR-0003",
@@ -215,7 +217,8 @@
       "misconceptionTargeted": "الخلط بين التخطيط الرأسي والتوسع الأفقي للمدينة."
     },
     "contentTheme": "ثقافة يمنية: شبام التاريخية",
-    "curriculumTag": "YEMEN-HERITAGE-SHIBAM"
+    "curriculumTag": "YEMEN-HERITAGE-SHIBAM",
+    "isSensitive": false
   },
   {
     "contentId": "CUL-AR-0004",
@@ -291,7 +294,8 @@
       "misconceptionTargeted": "تعميم ارتفاع مبنى واحد على جميع البيوت دون الرجوع إلى الوصف."
     },
     "contentTheme": "ثقافة يمنية: عمارة شبام",
-    "curriculumTag": "YEMEN-HERITAGE-SHIBAM"
+    "curriculumTag": "YEMEN-HERITAGE-SHIBAM",
+    "isSensitive": false
   },
   {
     "contentId": "CUL-AR-0005",
@@ -367,7 +371,8 @@
       "misconceptionTargeted": "الخلط بين تاريخ المدينة المسوّرة والجذور الأقدم للاستيطان في الوادي."
     },
     "contentTheme": "ثقافة يمنية: تاريخ شبام",
-    "curriculumTag": "YEMEN-HERITAGE-SHIBAM"
+    "curriculumTag": "YEMEN-HERITAGE-SHIBAM",
+    "isSensitive": false
   },
   {
     "contentId": "CUL-AR-0006",
@@ -443,7 +448,8 @@
       "misconceptionTargeted": "الخلط بين قرون الازدهار الثقافي وفترة العاصمة السياسية."
     },
     "contentTheme": "ثقافة يمنية: تاريخ زبيد",
-    "curriculumTag": "YEMEN-HERITAGE-ZABID"
+    "curriculumTag": "YEMEN-HERITAGE-ZABID",
+    "isSensitive": false
   },
   {
     "contentId": "CUL-AR-0007",
@@ -509,7 +515,8 @@
       "misconceptionTargeted": "الخلط بين الساحل التهامي والمناطق الجبلية الداخلية."
     },
     "contentTheme": "جغرافيا وتراث اليمن: زبيد",
-    "curriculumTag": "YEMEN-HERITAGE-ZABID"
+    "curriculumTag": "YEMEN-HERITAGE-ZABID",
+    "isSensitive": false
   },
   {
     "contentId": "CUL-AR-0008",
@@ -585,6 +592,7 @@
       "misconceptionTargeted": "اختزال شهرة شبام إلى عمر المباني دون مراعاة نمط البناء الرأسي وموقع المدينة."
     },
     "contentTheme": "ثقافة يمنية: القيمة العمرانية لشبام",
-    "curriculumTag": "YEMEN-HERITAGE-SHIBAM"
+    "curriculumTag": "YEMEN-HERITAGE-SHIBAM",
+    "isSensitive": false
   }
 ]
