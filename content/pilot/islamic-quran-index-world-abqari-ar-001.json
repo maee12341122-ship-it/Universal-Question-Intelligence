@@ -53,14 +53,15 @@
         "publisher": "Quran.com — واجهة النص القرآني",
         "type": "primary_text",
         "evidenceExcerpt": "تعرض صفحة السورة رقمها واسمها في عنوان الصفحة مع نص السورة القرآني.",
-        "reliabilityScore": 0.98,
-        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص."
+        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "استرجاع ترتيب سورة من الفهرس.",
-      "estimatedSuccessRate": 0.9
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   },
   {
@@ -95,14 +96,15 @@
         "publisher": "Quran.com — واجهة النص القرآني",
         "type": "primary_text",
         "evidenceExcerpt": "تعرض صفحة السورة رقمها واسمها في عنوان الصفحة مع نص السورة القرآني.",
-        "reliabilityScore": 0.98,
-        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص."
+        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "استنتاج رقم من ترتيب متسلسل.",
-      "estimatedSuccessRate": 0.75
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   },
   {
@@ -159,14 +161,15 @@
         "publisher": "Quran.com — واجهة النص القرآني",
         "type": "primary_text",
         "evidenceExcerpt": "تعرض صفحة السورة رقمها واسمها في عنوان الصفحة مع نص السورة القرآني.",
-        "reliabilityScore": 0.98,
-        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص."
+        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "ربط الرقم باسم السورة.",
-      "estimatedSuccessRate": 0.72
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   },
   {
@@ -201,15 +204,28 @@
         "publisher": "Quran.com — واجهة النص القرآني",
         "type": "primary_text",
         "evidenceExcerpt": "تعرض صفحة السورة رقمها واسمها في عنوان الصفحة مع نص السورة القرآني.",
-        "reliabilityScore": 0.98,
-        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص."
+        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "التحقق من تسلسل سورتين.",
-      "estimatedSuccessRate": 0.72
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "options": [
+      {
+        "order": 1,
+        "text": "صح",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "خطأ",
+        "isCorrect": false
+      }
+    ]
   },
   {
     "contentId": "ISL-WA-0005",
@@ -265,14 +281,15 @@
         "publisher": "Quran.com — واجهة النص القرآني",
         "type": "primary_text",
         "evidenceExcerpt": "تعرض صفحة السورة رقمها واسمها في عنوان الصفحة مع نص السورة القرآني.",
-        "reliabilityScore": 0.98,
-        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص."
+        "reliabilityNote": "مصدر لعرض النص القرآني ورقم السورة؛ الاعتماد النهائي يتطلب مراجعة مختص. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "استنتاج العنصر التالي من تسلسل موثق.",
-      "estimatedSuccessRate": 0.55
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   }
 ]
