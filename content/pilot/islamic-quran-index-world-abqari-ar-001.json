@@ -5,7 +5,7 @@
     "questionType": "multiple_choice",
     "difficulty": 1,
     "language": "ar",
-    "questionText": "ما رقم سورة الكهف في ترتيب المصحف؟",
+    "questionText": "عند فتح فهرس القرآن على سورة الكهف، ما الرقم التسلسلي المعروض معها؟",
     "correctAnswer": "18",
     "explanation": "يعرض فهرس المصحف الإلكتروني سورة الكهف في المرتبة الثامنة عشرة.",
     "targetAudience": "family",
