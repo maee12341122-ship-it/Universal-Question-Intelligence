@@ -153,6 +153,74 @@ List<String> validateQuestionDraftInput(Object? decoded) {
       if (answer.isNotEmpty && hintTexts.any((hint) => _revealsAnswer(hint, answer))) {
         add('أحد التلميحات يكشف الإجابة مباشرة؛ أعد صياغته.');
       }
+
+      final questionPayload = _tryMap(item['questionPayload']) ?? <String, dynamic>{};
+      final interactionMode = _string(questionPayload['interactionMode']).isEmpty
+          ? (type == 'multiple_choice' ? 'multiple_choice' : type)
+          : _string(questionPayload['interactionMode']);
+      final optionOrders = options
+          .map((option) => _integer(option['order']))
+          .whereType<int>()
+          .toSet();
+      final sequenceItems = _mapList(questionPayload['items']);
+      final leftItems = _mapList(questionPayload['leftItems']);
+      final rightItems = _mapList(questionPayload['rightItems']);
+      final allItemIds = <String>{
+        ...sequenceItems.map((entry) => _string(entry['id'])).where((id) => id.isNotEmpty),
+        ...leftItems.map((entry) => _string(entry['id'])).where((id) => id.isNotEmpty),
+        ...rightItems.map((entry) => _string(entry['id'])).where((id) => id.isNotEmpty),
+      };
+      final leftIds = leftItems.map((entry) => _string(entry['id'])).where((id) => id.isNotEmpty).toSet();
+      final rightIds = rightItems.map((entry) => _string(entry['id'])).where((id) => id.isNotEmpty).toSet();
+
+      for (var hintIndex = 0; hintIndex < hints.length; hintIndex++) {
+        final payload = _tryMap(hints[hintIndex]['payload']);
+        if (payload == null || payload.isEmpty) {
+          add('التلميح ${hintIndex + 1} يحتاج payload يحوّله إلى إجراء مرئي داخل اللعبة.');
+          continue;
+        }
+        if (_containsPrivateHintKey(payload)) {
+          add('payload التلميح يحتوي مفتاح إجابة أو حقلاً خاصاً ممنوعاً.');
+          continue;
+        }
+        final action = _string(payload['action']);
+        if (action == 'eliminate_options') {
+          final rawOrders = payload['optionOrders'];
+          final removed = rawOrders is List
+              ? rawOrders.map(_integer).whereType<int>().toSet()
+              : <int>{};
+          if (interactionMode != 'multiple_choice' ||
+              removed.isEmpty ||
+              !optionOrders.containsAll(removed) ||
+              removed.length >= optionOrders.length) {
+            add('إجراء حذف الخيارات غير صالح لهذا النمط أو يحذف كل الخيارات.');
+          }
+        } else if (action == 'highlight_items') {
+          final rawIds = payload['itemIds'];
+          final highlighted = rawIds is List
+              ? rawIds.map((value) => value.toString()).toSet()
+              : <String>{};
+          if (!const {'sequence', 'word_order', 'matching'}.contains(interactionMode) ||
+              highlighted.isEmpty ||
+              !allItemIds.containsAll(highlighted)) {
+            add('إجراء تمييز العناصر يحتاج معرفات موجودة في questionPayload ونمطاً مدعوماً.');
+          }
+        } else if (action == 'restrict_matching_candidates') {
+          final leftId = _string(payload['leftId']);
+          final rawIds = payload['allowedRightIds'];
+          final allowed = rawIds is List
+              ? rawIds.map((value) => value.toString()).toSet()
+              : <String>{};
+          if (interactionMode != 'matching' ||
+              !leftIds.contains(leftId) ||
+              allowed.isEmpty ||
+              !rightIds.containsAll(allowed)) {
+            add('إجراء تضييق المطابقة يحتاج طرفاً أيسر ومعرفات يمين موجودة.');
+          }
+        } else {
+          add('نوع إجراء التلميح غير مدعوم؛ استخدم eliminate_options أو highlight_items أو restrict_matching_candidates.');
+        }
+      }
     }
 
     final sourcesValue = item['sources'];
@@ -246,6 +314,25 @@ Map<String, dynamic>? _tryMap(Object? value) {
 List<Map<String, dynamic>> _mapList(Object? value) {
   if (value is! List) return [];
   return value.map(_tryMap).whereType<Map<String, dynamic>>().toList();
+}
+
+bool _containsPrivateHintKey(Object? value) {
+  const forbidden = {
+    'answer', 'correctanswer', 'correct_answer', 'solution', 'answer_key',
+    'iscorrect', 'is_correct', 'correctoption', 'correct_option',
+    'correctorder', 'correct_order', 'answerindex', 'answer_index',
+  };
+  if (value is Map) {
+    for (final entry in value.entries) {
+      if (forbidden.contains(entry.key.toString().toLowerCase()) ||
+          _containsPrivateHintKey(entry.value)) {
+        return true;
+      }
+    }
+  } else if (value is List) {
+    return value.any(_containsPrivateHintKey);
+  }
+  return false;
 }
 
 String _string(Object? value) => value is String ? value.trim() : '';
