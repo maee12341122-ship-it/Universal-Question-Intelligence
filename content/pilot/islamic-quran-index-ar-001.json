@@ -73,7 +73,8 @@
       "misconceptionTargeted": "الخلط بين ترتيب السورة وعدد آياتها."
     },
     "contentTheme": "ثقافة إسلامية: ترتيب السور",
-    "curriculumTag": "ISLAMIC-SURAH-ORDER"
+    "curriculumTag": "ISLAMIC-SURAH-ORDER",
+    "isSensitive": false
   },
   {
     "contentId": "ISL-AR-0002",
@@ -127,7 +128,8 @@
       "misconceptionTargeted": "الخلط بين ترتيب السورة وموضعها في جزء من المصحف."
     },
     "contentTheme": "ثقافة إسلامية: ترتيب السور",
-    "curriculumTag": "ISLAMIC-SURAH-ORDER"
+    "curriculumTag": "ISLAMIC-SURAH-ORDER",
+    "isSensitive": false
   },
   {
     "contentId": "ISL-AR-0003",
@@ -203,7 +205,8 @@
       "misconceptionTargeted": "الخلط بين رقم السورة ورقم آية داخلها."
     },
     "contentTheme": "ثقافة إسلامية: أرقام السور",
-    "curriculumTag": "ISLAMIC-SURAH-NUMBERS"
+    "curriculumTag": "ISLAMIC-SURAH-NUMBERS",
+    "isSensitive": false
   },
   {
     "contentId": "ISL-AR-0004",
@@ -269,7 +272,8 @@
         "text": "خطأ",
         "isCorrect": false
       }
-    ]
+    ],
+    "isSensitive": false
   },
   {
     "contentId": "ISL-AR-0005",
@@ -345,6 +349,7 @@
       "misconceptionTargeted": "الخلط بين رقم السورة وترتيب نزولها."
     },
     "contentTheme": "ثقافة إسلامية: أرقام السور",
-    "curriculumTag": "ISLAMIC-SURAH-NUMBERS"
+    "curriculumTag": "ISLAMIC-SURAH-NUMBERS",
+    "isSensitive": false
   }
 ]
