@@ -53,14 +53,15 @@
         "url": "https://whc.unesco.org/en/list/385",
         "type": "official",
         "evidenceExcerpt": "تذكر اليونسكو أن صنعاء مأهولة منذ أكثر من 2500 سنة.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو."
+        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "استدعاء مدة تاريخية مباشرة.",
-      "estimatedSuccessRate": 0.9
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   },
   {
@@ -117,14 +118,15 @@
         "url": "https://whc.unesco.org/en/list/385",
         "type": "official",
         "evidenceExcerpt": "تصف اليونسكو أبراج صنعاء بأنها مبنية من الطين المدكوك والطوب المحروق.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو."
+        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "ربط مصطلح معماري بمادة البناء.",
-      "estimatedSuccessRate": 0.72
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   },
   {
@@ -159,15 +161,28 @@
         "url": "https://whc.unesco.org/en/list/192",
         "type": "official",
         "evidenceExcerpt": "تصف اليونسكو شبام بأنها من أفضل أمثلة التخطيط العمراني القائم على البناء الرأسي.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو."
+        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "تمييز سمة عمرانية واضحة.",
-      "estimatedSuccessRate": 0.88
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "options": [
+      {
+        "order": 1,
+        "text": "صح",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "خطأ",
+        "isCorrect": false
+      }
+    ]
   },
   {
     "contentId": "CUL-AR-0004",
@@ -223,14 +238,15 @@
         "url": "https://whc.unesco.org/en/list/192",
         "type": "official",
         "evidenceExcerpt": "تشير اليونسكو إلى أن بعض مباني شبام تصل إلى سبعة طوابق.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو."
+        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "استرجاع رقم محدد من مصدر.",
-      "estimatedSuccessRate": 0.7
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   },
   {
@@ -287,14 +303,15 @@
         "url": "https://whc.unesco.org/en/list/192",
         "type": "official",
         "evidenceExcerpt": "تصف اليونسكو شبام المسوّرة بأنها مدينة من القرن السادس عشر.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو."
+        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "ربط الموقع بفترة تاريخية.",
-      "estimatedSuccessRate": 0.68
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   },
   {
@@ -351,14 +368,15 @@
         "url": "https://whc.unesco.org/en/list/611",
         "type": "official",
         "evidenceExcerpt": "تذكر اليونسكو أن زبيد كانت عاصمة اليمن من القرن الثالث عشر إلى القرن الخامس عشر.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو."
+        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "تحديد فترة زمنية من مصدر موثوق.",
-      "estimatedSuccessRate": 0.7
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   },
   {
@@ -393,15 +411,28 @@
         "url": "https://whc.unesco.org/en/list/611",
         "type": "official",
         "evidenceExcerpt": "تحدد اليونسكو موقع زبيد في منطقة تهامة الساحلية غرب اليمن.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو."
+        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "تحديد موقع جغرافي مباشر.",
-      "estimatedSuccessRate": 0.9
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "options": [
+      {
+        "order": 1,
+        "text": "صح",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "خطأ",
+        "isCorrect": false
+      }
+    ]
   },
   {
     "contentId": "CUL-AR-0008",
@@ -457,14 +488,15 @@
         "url": "https://whc.unesco.org/en/list/192",
         "type": "official",
         "evidenceExcerpt": "تربط اليونسكو قيمة شبام بمنازل الطين متعددة الطوابق وموقعها في وادي حضرموت.",
-        "reliabilityScore": 0.99,
-        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو."
+        "reliabilityNote": "صفحة رسمية لمركز التراث العالمي لدى اليونسكو. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 3,
       "rationale": "دمج ثلاث قرائن في وصف مركب.",
-      "estimatedSuccessRate": 0.55
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   }
 ]
