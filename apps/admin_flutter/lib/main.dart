@@ -64,15 +64,27 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
   final _draftJson = TextEditingController(text: _draftTemplate);
 
   static const _draftTemplate = '''{
-  "category": "puzzles",
+  "category": "science",
   "questionType": "multiple_choice",
   "difficulty": 1,
   "language": "ar",
-  "questionText": "اكتب نص السؤال هنا",
-  "correctAnswer": "الإجابة الصحيحة",
-  "explanation": "اكتب شرحاً واضحاً يوضح سبب صحة الإجابة.",
-  "targetAudience": "general",
+  "questionText": "اكتب نص السؤال الحقيقي هنا",
+  "correctAnswer": "اكتب الإجابة الصحيحة",
+  "explanation": "اكتب شرحاً يوضح سبب صحة الإجابة.",
+  "targetAudience": "children",
   "contentSafetyStatus": "unreviewed",
+  "isSensitive": false,
+  "ageMin": 6,
+  "ageMax": 8,
+  "contentTheme": "plants",
+  "curriculumTag": "plant_basics",
+  "questionPayload": {
+    "learningObjective": "اكتب الهدف التعليمي المحدد",
+    "skill": "اكتب المهارة التي يتدرب عليها الطفل",
+    "ageBand": "6-8",
+    "cognitiveProcess": "فهم",
+    "misconceptionTargeted": "اكتب الفكرة الخاطئة التي يعالجها السؤال"
+  },
   "options": [
     {"order": 1, "text": "الخيار الأول", "isCorrect": true},
     {"order": 2, "text": "الخيار الثاني", "isCorrect": false},
@@ -81,23 +93,21 @@ class _UqiAdminPageState extends State<UqiAdminPage> {
   ],
   "hints": [
     {"order": 1, "text": "تلميح توجيهي لا يكشف الإجابة"},
-    {"order": 2, "text": "تلميح يضيّق نطاق التفكير"},
-    {"order": 3, "text": "تلميح أقوى دون ذكر الإجابة"}
+    {"order": 2, "text": "تلميح يوضح علاقة أو يضيّق الاحتمالات"},
+    {"order": 3, "text": "قرينة أقوى دون ذكر الإجابة"}
   ],
   "sources": [
     {
       "title": "اسم المصدر الحقيقي",
-      "url": "https://example.org",
+      "url": "",
       "publisher": "الجهة الناشرة",
       "type": "official",
-      "evidenceExcerpt": "اقتباس قصير أو دليل محدد من المصدر",
-      "reliabilityScore": 0.8
+      "evidenceExcerpt": "ضع مقتطفاً محدداً من المصدر يثبت المعلومة"
     }
   ],
   "difficultyAssessment": {
     "reasoningSteps": 1,
-    "rationale": "اشرح لماذا يناسب السؤال مستوى الصعوبة المحدد.",
-    "estimatedSuccessRate": 0.85
+    "rationale": "اشرح لماذا يناسب السؤال مستوى الصعوبة المحدد."
   }
 }''';
   Map<String, dynamic>? _overview;
