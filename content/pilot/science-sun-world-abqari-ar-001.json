@@ -53,14 +53,15 @@
         "publisher": "NASA",
         "type": "official",
         "evidenceExcerpt": "تصف ناسا الشمس بأنها نجم قزم أصفر.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "صفحة NASA الرسمية عن الشمس؛ يجب على المراجع مطابقة كل قيمة ووحدتها."
+        "reliabilityNote": "صفحة NASA الرسمية عن الشمس؛ يجب على المراجع مطابقة كل قيمة ووحدتها. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "تصنيف الشمس ضمن الأجرام السماوية بحسب خصائصها الأساسية.",
-      "estimatedSuccessRate": 0.9
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   },
   {
@@ -95,14 +96,15 @@
         "publisher": "NASA",
         "type": "official",
         "evidenceExcerpt": "تقدر ناسا حرارة نواة الشمس بنحو 15 مليون درجة مئوية.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "صفحة NASA الرسمية عن الشمس؛ يجب على المراجع مطابقة كل قيمة ووحدتها."
+        "reliabilityNote": "صفحة NASA الرسمية عن الشمس؛ يجب على المراجع مطابقة كل قيمة ووحدتها. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 3,
       "rationale": "استرجاع قيمة علمية ووحدتها والتمييز بين النواة والسطح.",
-      "estimatedSuccessRate": 0.55
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   },
   {
@@ -137,15 +139,28 @@
         "publisher": "NASA",
         "type": "official",
         "evidenceExcerpt": "توضح ناسا أن الشمس كرة من البلازما ولا تمتلك سطحاً صلباً.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "صفحة NASA الرسمية عن الشمس؛ يجب على المراجع مطابقة كل قيمة ووحدتها."
+        "reliabilityNote": "صفحة NASA الرسمية عن الشمس؛ يجب على المراجع مطابقة كل قيمة ووحدتها. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "تمييز البلازما عن السطح الصلب.",
-      "estimatedSuccessRate": 0.72
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "options": [
+      {
+        "order": 1,
+        "text": "خطأ",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "صح",
+        "isCorrect": false
+      }
+    ]
   },
   {
     "contentId": "SCI-WA-0004",
@@ -201,14 +216,15 @@
         "publisher": "NASA",
         "type": "official",
         "evidenceExcerpt": "تقدر ناسا المسافة بين الأرض والشمس بنحو 150 مليون كيلومتر.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "صفحة NASA الرسمية عن الشمس؛ يجب على المراجع مطابقة كل قيمة ووحدتها."
+        "reliabilityNote": "صفحة NASA الرسمية عن الشمس؛ يجب على المراجع مطابقة كل قيمة ووحدتها. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "تمييز رتبة مقدار علمية.",
-      "estimatedSuccessRate": 0.72
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
     }
   },
   {
@@ -243,14 +259,27 @@
         "publisher": "NASA",
         "type": "official",
         "evidenceExcerpt": "توضح ناسا أن طاقة الشمس ضرورية لمعظم أشكال الحياة على الأرض.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "صفحة NASA الرسمية عن الشمس؛ يجب على المراجع مطابقة كل قيمة ووحدتها."
+        "reliabilityNote": "صفحة NASA الرسمية عن الشمس؛ يجب على المراجع مطابقة كل قيمة ووحدتها. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "url_opened_claim_review_pending_independent_approval"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "ربط حقيقة علمية بالحياة اليومية.",
-      "estimatedSuccessRate": 0.9
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "options": [
+      {
+        "order": 1,
+        "text": "صح",
+        "isCorrect": true
+      },
+      {
+        "order": 2,
+        "text": "خطأ",
+        "isCorrect": false
+      }
+    ]
   }
 ]
