@@ -240,21 +240,24 @@ List<String> validateQuestionDraftInput(Object decoded) {
             !sourceTypes.contains(source['type'])) {
           errors.add('${prefix}أكمل عنوان المصدر والناشر ونوعه ومقتطف الدليل (20 حرفاً على الأقل).');
         }
+        // Draft imports may omit reliability scores until an independent reviewer
+        // assesses the source. The database defaults missing scores to 0.50 and the
+        // queue gate still requires >= 0.65, so this never enables review/publication.
         final score = source['reliabilityScore'];
-        if (score is! num || score < 0.65 || score > 1) {
-          errors.add('${prefix}درجة موثوقية المصدر يجب أن تكون بين 0.65 و1، ويؤكدها المراجع.');
+        if (score != null && (score is! num || score < 0 || score > 1)) {
+          errors.add('${prefix}درجة موثوقية المصدر إن وُجدت يجب أن تكون بين 0 و1.');
         }
       }
     }
 
     final assessment = q['difficultyAssessment'];
+    final estimatedSuccess = assessment is Map ? assessment['estimatedSuccessRate'] : null;
     if (assessment is! Map ||
         assessment['reasoningSteps'] is! num ||
         (assessment['rationale']?.toString().trim().length ?? 0) < 20 ||
-        assessment['estimatedSuccessRate'] is! num ||
-        (assessment['estimatedSuccessRate'] as num) < 0 ||
-        (assessment['estimatedSuccessRate'] as num) > 1) {
-      errors.add('${prefix}أكمل تقييم الصعوبة: خطوات التفكير ومبرر واضح ونسبة نجاح تقديرية.');
+        (estimatedSuccess != null &&
+            (estimatedSuccess is! num || estimatedSuccess < 0 || estimatedSuccess > 1))) {
+      errors.add('${prefix}تقييم الصعوبة يحتاج خطوات تفكير ومبرراً واضحاً؛ اترك معدل النجاح فارغاً حتى تتم معايرته.');
     }
   }
   return errors;
