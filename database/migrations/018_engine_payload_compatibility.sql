@@ -211,3 +211,7 @@ begin
   );
 end;
 $function$;
+
+-- Keep the SECURITY DEFINER assignment RPC behind authenticated reviewer checks.
+revoke all on function uqi.uqi_admin_assign_question_to_stage(uuid,uuid,smallint) from public,anon;
+grant execute on function uqi.uqi_admin_assign_question_to_stage(uuid,uuid,smallint) to authenticated;
