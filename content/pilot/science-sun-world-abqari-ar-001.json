@@ -73,7 +73,8 @@
       "misconceptionTargeted": "اعتبار الشمس كوكباً لأنها تبدو جسماً مضيئاً في السماء."
     },
     "contentTheme": "علوم: الشمس والنجوم",
-    "curriculumTag": "SCI-SUN-STAR"
+    "curriculumTag": "SCI-SUN-STAR",
+    "isSensitive": false
   },
   {
     "contentId": "SCI-WA-0002",
@@ -127,7 +128,8 @@
       "misconceptionTargeted": "الخلط بين درجة حرارة النواة ودرجة حرارة الطبقة المرئية."
     },
     "contentTheme": "علوم: بنية الشمس وحرارتها",
-    "curriculumTag": "SCI-SUN-CORE"
+    "curriculumTag": "SCI-SUN-CORE",
+    "isSensitive": false
   },
   {
     "contentId": "SCI-WA-0003",
@@ -193,7 +195,8 @@
       "misconceptionTargeted": "إسقاط خصائص سطح الأرض الصلب على الشمس."
     },
     "contentTheme": "علوم: تركيب الشمس",
-    "curriculumTag": "SCI-SUN-PLASMA"
+    "curriculumTag": "SCI-SUN-PLASMA",
+    "isSensitive": false
   },
   {
     "contentId": "SCI-WA-0004",
@@ -269,7 +272,8 @@
       "misconceptionTargeted": "الخلط بين المسافة الفلكية المتوسطة والمسافة اللحظية المتغيرة."
     },
     "contentTheme": "علوم: الأرض والشمس",
-    "curriculumTag": "SCI-EARTH-SUN-DISTANCE"
+    "curriculumTag": "SCI-EARTH-SUN-DISTANCE",
+    "isSensitive": false
   },
   {
     "contentId": "SCI-WA-0005",
@@ -335,6 +339,7 @@
       "misconceptionTargeted": "اعتبار الشمس مصدراً للضوء فقط دون الحرارة والطاقة للنظم الطبيعية."
     },
     "contentTheme": "علوم: الطاقة والحياة",
-    "curriculumTag": "SCI-SOLAR-ENERGY"
+    "curriculumTag": "SCI-SOLAR-ENERGY",
+    "isSensitive": false
   }
 ]
