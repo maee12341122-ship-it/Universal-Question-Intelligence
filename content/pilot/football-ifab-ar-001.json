@@ -76,7 +76,8 @@
       "misconceptionTargeted": "الخلط بين عدد اللاعبين الأساسيين وعدد البدلاء."
     },
     "contentTheme": "رياضة: قانون اللاعبين",
-    "curriculumTag": "SPORT-IFAB-PLAYERS"
+    "curriculumTag": "SPORT-IFAB-PLAYERS",
+    "isSensitive": false
   },
   {
     "contentId": "FB-AR-0002",
@@ -145,7 +146,8 @@
       "misconceptionTargeted": "اعتبار الحد الأدنى قاعدة مطلقة دون الاستثناءات الواردة في القانون."
     },
     "contentTheme": "رياضة: قانون اللاعبين واستمرار المباراة",
-    "curriculumTag": "SPORT-IFAB-PLAYERS"
+    "curriculumTag": "SPORT-IFAB-PLAYERS",
+    "isSensitive": false
   },
   {
     "contentId": "FB-AR-0003",
@@ -214,7 +216,8 @@
       "misconceptionTargeted": "الاعتقاد أن مجرد الوقوف في موقف تسلل مخالفة تلقائية."
     },
     "contentTheme": "رياضة: قانون التسلل",
-    "curriculumTag": "SPORT-IFAB-OFFSIDE"
+    "curriculumTag": "SPORT-IFAB-OFFSIDE",
+    "isSensitive": false
   },
   {
     "contentId": "FB-AR-0004",
@@ -283,7 +286,8 @@
       "misconceptionTargeted": "احتساب الذراع واليد ضمن أجزاء الجسم التي تحدد موقف التسلل."
     },
     "contentTheme": "رياضة: قانون التسلل",
-    "curriculumTag": "SPORT-IFAB-OFFSIDE"
+    "curriculumTag": "SPORT-IFAB-OFFSIDE",
+    "isSensitive": false
   },
   {
     "contentId": "FB-AR-0005",
@@ -362,7 +366,8 @@
       "misconceptionTargeted": "الاكتفاء بشرط التقدم على المدافع دون فحص موقع الكرة ونصف الملعب."
     },
     "contentTheme": "رياضة: قانون التسلل",
-    "curriculumTag": "SPORT-IFAB-OFFSIDE"
+    "curriculumTag": "SPORT-IFAB-OFFSIDE",
+    "isSensitive": false
   },
   {
     "contentId": "FB-AR-0006",
@@ -441,6 +446,7 @@
       "misconceptionTargeted": "معاقبة اللاعب لمجرد وجوده في موقف تسلل حتى دون تأثير."
     },
     "contentTheme": "رياضة: قانون التسلل",
-    "curriculumTag": "SPORT-IFAB-OFFSIDE"
+    "curriculumTag": "SPORT-IFAB-OFFSIDE",
+    "isSensitive": false
   }
 ]
