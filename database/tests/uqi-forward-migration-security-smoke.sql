@@ -262,6 +262,10 @@ END
 $assert_author_cannot_review_child_safety$;
 RESET ROLE;
 
+-- Revert the reviewable status used for self-review denial tests; queue RPC accepts drafts.
+UPDATE uqi.questions SET status='draft',updated_at=now()
+WHERE id=(SELECT question_id FROM test_created_questions WHERE label='child_mcq');
+
 -- A separate, qualified safety reviewer approves the child content.
 UPDATE uqi.question_sources
 SET reliability_score=0.90
