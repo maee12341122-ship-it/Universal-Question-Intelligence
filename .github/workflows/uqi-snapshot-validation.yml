@@ -12,6 +12,7 @@ on:
     paths:
       - "database/snapshots/**"
       - "database/migrations/**"
+      - "database/tests/**"
       - ".github/workflows/uqi-snapshot-validation.yml"
   workflow_dispatch:
 
