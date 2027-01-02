@@ -54,15 +54,25 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "كل عدد يساوي ضعف العدد السابق؛ لذلك 24 × 2 = 48.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل."
+        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "اكتشاف قاعدة تكرار واحدة.",
-      "estimatedSuccessRate": 0.9
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "اكتشاف قاعدة التضاعف وإكمال المتتالية.",
+      "skill": "التعرف على الأنماط العددية.",
+      "ageBand": "6-8",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "إضافة فرق ثابت بدلاً من ملاحظة التضاعف."
+    },
+    "contentTheme": "ألغاز: المتتاليات العددية",
+    "curriculumTag": "PUZZLE-NUM-SEQUENCE"
   },
   {
     "contentId": "PUZ-LG-0002",
@@ -97,15 +107,25 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "نعكس العملية: 19 − 7 = 12، وبالتحقق 12 + 7 = 19.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل."
+        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 1,
       "rationale": "خطوة حسابية عكسية واحدة.",
-      "estimatedSuccessRate": 0.9
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "إيجاد عدد مجهول باستخدام العملية العكسية للجمع.",
+      "skill": "الطرح والتحقق بالتعويض.",
+      "ageBand": "6-8",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "استخدام الجمع مرة أخرى بدلاً من عكس العملية."
+    },
+    "contentTheme": "ألغاز: العمليات العكسية",
+    "curriculumTag": "PUZZLE-INVERSE-OPERATIONS"
   },
   {
     "contentId": "PUZ-LG-0003",
@@ -162,15 +182,25 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "عندما تتجاوز صاحب المركز الثاني تأخذ مكانه؛ لا تتجاوز صاحب المركز الأول.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل."
+        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "فهم ترتيب نسبي دون افتراض تجاوز المتصدر.",
-      "estimatedSuccessRate": 0.75
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تحديد المركز الناتج عن تجاوز صاحب المركز الثاني.",
+      "skill": "فهم ترتيب المراكز في السباق.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "استدلال",
+      "misconceptionTargeted": "الاعتقاد أن تجاوز صاحب المركز الثاني يجعل المتسابق أولاً."
+    },
+    "contentTheme": "ألغاز: الاستدلال اللفظي",
+    "curriculumTag": "PUZZLE-ORDER-REASONING"
   },
   {
     "contentId": "PUZ-LG-0004",
@@ -227,15 +257,25 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "رقم الآحاد هو 4 − 2 = 2؛ إذن العدد 42.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل."
+        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "استخدام شرطين لتكوين عدد.",
-      "estimatedSuccessRate": 0.72
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تكوين عدد من رقمين وفق قيمة كل منزلة.",
+      "skill": "القيمة المنزلية للأرقام.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "تبديل منزلة العشرات والآحاد أو طرح الفرق من العدد كله."
+    },
+    "contentTheme": "ألغاز: القيمة المنزلية",
+    "curriculumTag": "PUZZLE-PLACE-VALUE"
   },
   {
     "contentId": "PUZ-LG-0005",
@@ -270,15 +310,25 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "للحصول على خمس قطع من حبل واحد نحتاج إلى أربع عمليات قطع مستقلة؛ كل قطع يزيد عدد القطع بواحدة، ولا يوجد طي أو قطع متعدد الطبقات.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل."
+        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "استنتاج العلاقة بين عدد القطع وعدد القطوع.",
-      "estimatedSuccessRate": 0.7
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "حساب عدد القطوع اللازمة للحصول على خمس قطع من قطعة واحدة.",
+      "skill": "ربط عدد القطوع بعدد القطع الناتجة.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "استدلال",
+      "misconceptionTargeted": "الاعتقاد أن عدد القطوع يساوي عدد القطع الناتجة."
+    },
+    "contentTheme": "ألغاز: العد والتقسيم",
+    "curriculumTag": "PUZZLE-CUT-COUNT"
   },
   {
     "contentId": "PUZ-LG-0006",
@@ -335,15 +385,25 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "هناك ثلاث بنات وأخ واحد مشترك بينهن؛ إذن المجموع أربعة أطفال.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل."
+        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 2,
       "rationale": "منع العد المكرر عند مشاركة فرد واحد.",
-      "estimatedSuccessRate": 0.72
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "حساب عدد أطفال الأسرة مع ملاحظة الأخ المشترك.",
+      "skill": "تمثيل العلاقات الأسرية دون تكرار العد.",
+      "ageBand": "9-11",
+      "cognitiveProcess": "استدلال",
+      "misconceptionTargeted": "عد الأخ مرة لكل أخت بدلاً من كونه شخصاً واحداً مشتركاً."
+    },
+    "contentTheme": "ألغاز: العد المنظم",
+    "curriculumTag": "PUZZLE-COUNTING"
   },
   {
     "contentId": "PUZ-LG-0007",
@@ -400,15 +460,25 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "أسوأ احتمال في أول ثلاث سحبات هو كرة من كل لون؛ السحبة الرابعة لا بد أن تطابق أحد الألوان الثلاثة.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل."
+        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 3,
       "rationale": "استخدام مبدأ الحمام مع أسوأ حالة.",
-      "estimatedSuccessRate": 0.55
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "تطبيق مبدأ الحمام لضمان تكرار لون عند السحب.",
+      "skill": "الاستدلال بأسوأ احتمال.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تحليل",
+      "misconceptionTargeted": "الاعتقاد أن ثلاث سحبات تكفي رغم وجود ثلاثة ألوان مختلفة."
+    },
+    "contentTheme": "ألغاز: مبدأ الحمام",
+    "curriculumTag": "PUZZLE-PIGEONHOLE"
   },
   {
     "contentId": "PUZ-LG-0008",
@@ -465,15 +535,25 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "نعد الأزواج المختلفة: 4 × 3 ÷ 2 = 6؛ القسمة على اثنين تمنع عد كل مصافحة مرتين.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل."
+        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 3,
       "rationale": "عد الأزواج دون تكرار.",
-      "estimatedSuccessRate": 0.55
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "حساب عدد المصافحات الفريدة بين أربعة أشخاص.",
+      "skill": "عد الأزواج دون تكرار.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "عد كل مصافحة مرتين عند احتسابها من منظور الطرفين."
+    },
+    "contentTheme": "ألغاز: التوافيق والعد",
+    "curriculumTag": "PUZZLE-COMBINATION-COUNT"
   },
   {
     "contentId": "PUZ-LG-0009",
@@ -508,15 +588,25 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "كل سبعة أيام تتكرر أيام الأسبوع؛ 100 = 14 × 7 + 2، وبعد يومين من الأربعاء يأتي الجمعة.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل."
+        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 3,
       "rationale": "اختزال مدة كبيرة إلى باقي القسمة على سبعة.",
-      "estimatedSuccessRate": 0.52
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "حساب يوم الأسبوع بعد عدد كبير من الأيام.",
+      "skill": "استخدام باقي القسمة على سبعة.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "إضافة الأيام كلها دون اختزال الدورات الأسبوعية."
+    },
+    "contentTheme": "ألغاز: البواقي والتقويم",
+    "curriculumTag": "PUZZLE-MODULAR-ARITHMETIC"
   },
   {
     "contentId": "PUZ-LG-0010",
@@ -573,14 +663,24 @@
         "publisher": "UQI Original Content",
         "type": "other",
         "evidenceExcerpt": "نحسب 7 + 9 ثم نطرح 1 لأن سليم نفسه عُدّ من الجهتين: 7 + 9 − 1 = 15.",
-        "reliabilityScore": 0.95,
-        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل."
+        "reliabilityNote": "لغز أصلي؛ الدليل هو برهان الحل المكتوب، ويجب على مراجع مستقل اختبار وحدانية الحل. التقييم الرقمي غير معتمد ومعلق إلى حين مراجعة مستقلة.",
+        "reviewStatus": "original_proof_pending_independent_solver_review"
       }
     ],
     "difficultyAssessment": {
       "reasoningSteps": 3,
       "rationale": "دمج ترتيبين مع إزالة العد المكرر.",
-      "estimatedSuccessRate": 0.55
-    }
+      "estimatedSuccessRate": null,
+      "calibrationStatus": "initial_uncalibrated"
+    },
+    "questionPayload": {
+      "learningObjective": "إيجاد العدد الكلي في صف من ترتيبين متعاكسين.",
+      "skill": "العد من الطرفين وتصحيح العد المكرر.",
+      "ageBand": "12-14",
+      "cognitiveProcess": "تطبيق",
+      "misconceptionTargeted": "جمع الترتيبين دون طرح الشخص الذي عُدّ مرتين."
+    },
+    "contentTheme": "ألغاز: العد من الطرفين",
+    "curriculumTag": "PUZZLE-DOUBLE-COUNT"
   }
 ]
