@@ -89,12 +89,51 @@ List<String> validateQuestionDraftInput(Object decoded) {
     if (q['contentSafetyStatus'] != 'unreviewed') {
       errors.add('${prefix}يجب أن تبقى حالة السلامة unreviewed حتى يراجعها مختص.');
     }
-    if (q['targetAudience'] == 'children') {
+    final needsChildGate =
+        q['targetAudience'] == 'children' || q['targetAudience'] == 'family';
+    if (needsChildGate) {
       final ageMin = q['ageMin'];
       final ageMax = q['ageMax'];
-      if (ageMin is! num || ageMax is! num || ageMin < 6 ||
-          ageMax > 14 || ageMin > ageMax) {
-        errors.add('${prefix}حدد شريحة عمرية واضحة للأطفال بين 6 و14 سنة.');
+      if (ageMin is! num || ageMax is! num ||
+          ageMin % 1 != 0 || ageMax % 1 != 0 ||
+          ageMin < 3 || ageMax > 14 || ageMin > ageMax) {
+        errors.add('${prefix}حدد نطاق عمر صحيحاً من 3 إلى 14 سنة لجمهور الأطفال/العائلة.');
+      }
+      if ((q['contentTheme']?.toString().trim().length ?? 0) < 2 ||
+          (q['curriculumTag']?.toString().trim().length ?? 0) < 2) {
+        errors.add('${prefix}محتوى الأطفال/العائلة يحتاج موضوعاً تعليمياً ووسماً منهجياً.');
+      }
+      if (q['isSensitive'] != false) {
+        errors.add('${prefix}لا يسمح المحتوى الحساس لجمهور الأطفال/العائلة.');
+      }
+      final payload = q['questionPayload'];
+      if (payload is! Map) {
+        errors.add('${prefix}محتوى الأطفال/العائلة يحتاج questionPayload تعليمياً.');
+      } else {
+        const learningFields = [
+          'learningObjective',
+          'skill',
+          'ageBand',
+          'cognitiveProcess',
+          'misconceptionTargeted',
+        ];
+        for (final field in learningFields) {
+          if ((payload[field]?.toString().trim().length ?? 0) < 3) {
+            errors.add('${prefix}بيانات التعلم ناقصة: $field.');
+          }
+        }
+        const bands = {
+          '3-5': [3, 5],
+          '6-8': [6, 8],
+          '9-11': [9, 11],
+          '12-14': [12, 14],
+        };
+        final band = bands[payload['ageBand']];
+        if (band == null ||
+            ageMin is! num || ageMax is! num ||
+            ageMin < band[0] || ageMax > band[1]) {
+          errors.add('${prefix}الفئة العمرية داخل questionPayload لا تطابق ageMin وageMax.');
+        }
       }
     }
     if (q['category'] == 'football') {
@@ -132,6 +171,31 @@ List<String> validateQuestionDraftInput(Object decoded) {
           final marked = options.firstWhere((o) => o['isCorrect'] == true)['text']
               .toString().trim().toLowerCase();
           if (answer != marked) errors.add('${prefix}الإجابة لا تطابق الخيار الصحيح المحدد.');
+        }
+      }
+    }
+
+    if (q['questionType'] == 'true_false') {
+      final options = q['options'];
+      if (options is! List || options.length != 2) {
+        errors.add('${prefix}سؤال الصح/الخطأ يتطلب خيارين بالضبط.');
+      } else {
+        final optionTexts = options
+            .map((o) => o is Map ? o['text']?.toString().trim() ?? '' : '')
+            .toList();
+        final correct = options.where((o) => o is Map && o['isCorrect'] == true).length;
+        if (optionTexts.any((text) => text.isEmpty) ||
+            optionTexts.map((text) => text.toLowerCase()).toSet().length != 2 ||
+            correct != 1) {
+          errors.add('${prefix}خيارا الصح/الخطأ يجب أن يكونا مختلفين مع إجابة صحيحة واحدة.');
+        } else {
+          final answer = q['correctAnswer']?.toString().trim().toLowerCase();
+          final marked = options
+              .firstWhere((o) => o['isCorrect'] == true)['text']
+              .toString().trim().toLowerCase();
+          if (answer != marked) {
+            errors.add('${prefix}الإجابة المعيارية لا تطابق خيار الصح/الخطأ المحدد.');
+          }
         }
       }
     }
@@ -251,13 +315,40 @@ List<String> validateQuestionDraftInput(Object decoded) {
     }
 
     final assessment = q['difficultyAssessment'];
-    final estimatedSuccess = assessment is Map ? assessment['estimatedSuccessRate'] : null;
+    final reasoningSteps = assessment is Map ? assessment['reasoningSteps'] : null;
+    final estimatedSuccess =
+        assessment is Map ? assessment['estimatedSuccessRate'] : null;
+    const reasoningRanges = {
+      1: [0, 1],
+      2: [1, 2],
+      3: [2, 3],
+      4: [3, 5],
+      5: [4, 8],
+    };
+    const successRanges = {
+      1: [0.80, 0.97],
+      2: [0.68, 0.88],
+      3: [0.48, 0.72],
+      4: [0.28, 0.55],
+      5: [0.10, 0.35],
+    };
+    final difficultyLevel = difficulty is num ? difficulty.toInt() : null;
+    final reasoningRange =
+        difficultyLevel == null ? null : reasoningRanges[difficultyLevel];
+    final successRange =
+        difficultyLevel == null ? null : successRanges[difficultyLevel];
     if (assessment is! Map ||
-        assessment['reasoningSteps'] is! num ||
+        reasoningSteps is! num ||
         (assessment['rationale']?.toString().trim().length ?? 0) < 20 ||
+        reasoningRange == null ||
+        reasoningSteps < reasoningRange[0] ||
+        reasoningSteps > reasoningRange[1] ||
         (estimatedSuccess != null &&
-            (estimatedSuccess is! num || estimatedSuccess < 0 || estimatedSuccess > 1))) {
-      errors.add('${prefix}تقييم الصعوبة يحتاج خطوات تفكير ومبرراً واضحاً؛ اترك معدل النجاح فارغاً حتى تتم معايرته.');
+            (estimatedSuccess is! num ||
+                successRange == null ||
+                estimatedSuccess < successRange[0] ||
+                estimatedSuccess > successRange[1]))) {
+      errors.add('${prefix}خطوات التفكير يجب أن تطابق مستوى الصعوبة ومبرره واضح؛ اترك معدل النجاح فارغاً حتى تتم معايرته.');
     }
   }
   return errors;
