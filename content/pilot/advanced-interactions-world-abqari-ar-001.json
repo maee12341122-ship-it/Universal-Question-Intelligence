@@ -66,7 +66,8 @@
     "ageMin": 12,
     "ageMax": 14,
     "contentTheme": "رياضيات: حل المعادلات",
-    "curriculumTag": "MATH-ALG-LINEAR"
+    "curriculumTag": "MATH-ALG-LINEAR",
+    "isSensitive": false
   },
   {
     "contentId": "ENG-WA-MATCH-0001",
@@ -149,6 +150,7 @@
     "ageMin": 9,
     "ageMax": 11,
     "contentTheme": "رياضيات: الأشكال الهندسية",
-    "curriculumTag": "MATH-GEOMETRY-POLYGONS"
+    "curriculumTag": "MATH-GEOMETRY-POLYGONS",
+    "isSensitive": false
   }
 ]
